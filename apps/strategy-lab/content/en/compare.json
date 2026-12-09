@@ -1,0 +1,25 @@
+{
+  "title": "Compare Casino Games: RTP, Cost and the Best Strategy Side by Side",
+  "description": "Add up to 6 casino games and compare RTP, what 100 bets cost, volatility and the best betting strategy the AI finds for each game.",
+  "h1": "Compare games",
+  "lead": "Add games from any card or game sheet and see them side by side: RTP, what 100 bets cost, the model, and the strategy the AI finds best in each one.",
+  "sections": [
+    {
+      "heading": "What is compared",
+      "body": [
+        "RTP and the house edge come from the game catalogue. The cost row is the house edge times 100 bets of your size.",
+        "The AI row plays every betting system with the default bet of each game on 2,000 sessions and shows the best one with its share of sessions that reach +50%."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many games can I compare?",
+      "answer": "Up to six at once. The list stays in this browser until you clear it."
+    },
+    {
+      "question": "How do I add a game?",
+      "answer": "Use the scale button on any game card, or \"Add to comparison\" in the game sheet."
+    }
+  ]
+}

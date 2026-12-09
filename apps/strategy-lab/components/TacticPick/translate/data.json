@@ -1,0 +1,26 @@
+{
+  "en": {
+    "ComponentsTacticPick.after_a_lo_d40d": "After a loss",
+    "ComponentsTacticPick.after_a_wi_84f2": "After a win",
+    "ComponentsTacticPick.change_eb39": "Change",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Choose a strategy",
+    "ComponentsTacticPick.close_716f": "Close",
+    "ComponentsTacticPick.each_one_i_22da": "Each one in a line; the full guide opens from the form.",
+    "ComponentsTacticPick.first_bet_8892": "First bet",
+    "ComponentsTacticPick.how_to_pla_a97d": "How to play it",
+    "ComponentsTacticPick.step_by_st_9673": "Step-by-step instruction",
+    "ComponentsTacticPick.strategy_c008": "Strategy"
+  },
+  "ru": {
+    "ComponentsTacticPick.after_a_lo_d40d": "После проигрыша",
+    "ComponentsTacticPick.after_a_wi_84f2": "После выигрыша",
+    "ComponentsTacticPick.change_eb39": "Изменить",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Выберите стратегию",
+    "ComponentsTacticPick.close_716f": "Закрыть",
+    "ComponentsTacticPick.each_one_i_22da": "Суть каждой — в одной строке, полный разбор открывается из формы.",
+    "ComponentsTacticPick.first_bet_8892": "Первая ставка",
+    "ComponentsTacticPick.how_to_pla_a97d": "Как играть",
+    "ComponentsTacticPick.step_by_st_9673": "Пошаговая инструкция",
+    "ComponentsTacticPick.strategy_c008": "Стратегия"
+  }
+}

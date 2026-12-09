@@ -1,0 +1,82 @@
+{
+  "bn": {
+    "ComponentsNumberField.decrease_b0fe": "কমান",
+    "ComponentsNumberField.increase_1119": "বাড়ান"
+  },
+  "cz": {
+    "ComponentsNumberField.decrease_b0fe": "Snížit",
+    "ComponentsNumberField.increase_1119": "Zvýšit"
+  },
+  "de": {
+    "ComponentsNumberField.decrease_b0fe": "Verringern",
+    "ComponentsNumberField.increase_1119": "Erhöhen"
+  },
+  "dk": {
+    "ComponentsNumberField.decrease_b0fe": "Sænk",
+    "ComponentsNumberField.increase_1119": "Øg"
+  },
+  "en": {
+    "ComponentsNumberField.decrease_b0fe": "Decrease",
+    "ComponentsNumberField.increase_1119": "Increase"
+  },
+  "es": {
+    "ComponentsNumberField.decrease_b0fe": "Reducir",
+    "ComponentsNumberField.increase_1119": "Aumentar"
+  },
+  "fi": {
+    "ComponentsNumberField.decrease_b0fe": "Vähennä",
+    "ComponentsNumberField.increase_1119": "Lisää"
+  },
+  "fr": {
+    "ComponentsNumberField.decrease_b0fe": "Diminuer",
+    "ComponentsNumberField.increase_1119": "Augmenter"
+  },
+  "hi": {
+    "ComponentsNumberField.decrease_b0fe": "घटाएँ",
+    "ComponentsNumberField.increase_1119": "बढ़ाएँ"
+  },
+  "hu": {
+    "ComponentsNumberField.decrease_b0fe": "Csökkentés",
+    "ComponentsNumberField.increase_1119": "Növelés"
+  },
+  "it": {
+    "ComponentsNumberField.decrease_b0fe": "Diminuisci",
+    "ComponentsNumberField.increase_1119": "Aumenta"
+  },
+  "nl": {
+    "ComponentsNumberField.decrease_b0fe": "Verlagen",
+    "ComponentsNumberField.increase_1119": "Verhogen"
+  },
+  "no": {
+    "ComponentsNumberField.decrease_b0fe": "Reduser",
+    "ComponentsNumberField.increase_1119": "Øk"
+  },
+  "pl": {
+    "ComponentsNumberField.decrease_b0fe": "Zmniejsz",
+    "ComponentsNumberField.increase_1119": "Zwiększ"
+  },
+  "pt": {
+    "ComponentsNumberField.decrease_b0fe": "Diminuir",
+    "ComponentsNumberField.increase_1119": "Aumentar"
+  },
+  "ro": {
+    "ComponentsNumberField.decrease_b0fe": "Scade",
+    "ComponentsNumberField.increase_1119": "Crește"
+  },
+  "ru": {
+    "ComponentsNumberField.decrease_b0fe": "Уменьшить",
+    "ComponentsNumberField.increase_1119": "Увеличить"
+  },
+  "se": {
+    "ComponentsNumberField.decrease_b0fe": "Minska",
+    "ComponentsNumberField.increase_1119": "Öka"
+  },
+  "si": {
+    "ComponentsNumberField.decrease_b0fe": "Zmanjšaj",
+    "ComponentsNumberField.increase_1119": "Povečaj"
+  },
+  "sk": {
+    "ComponentsNumberField.decrease_b0fe": "Znížiť",
+    "ComponentsNumberField.increase_1119": "Zvýšiť"
+  }
+}

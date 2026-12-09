@@ -1,0 +1,40 @@
+{
+  "bn": {},
+  "cz": {},
+  "de": {},
+  "dk": {},
+  "en": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI predictor",
+    "ComponentsAppHeader.comparison_347c": "Comparison",
+    "ComponentsAppHeader.comparison_7f7e": "Comparison: %s games",
+    "ComponentsAppHeader.games_9cfa": "Games",
+    "ComponentsAppHeader.main_navig_6545": "Main navigation",
+    "ComponentsAppHeader.strategies_cffb": "Strategies",
+    "ComponentsAppHeader.strategy_l_8d4c": "Strategy Lab home",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "es": {},
+  "fi": {},
+  "fr": {},
+  "hi": {},
+  "hu": {},
+  "it": {},
+  "nl": {},
+  "no": {},
+  "pl": {},
+  "pt": {},
+  "ro": {},
+  "ru": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI-предиктор",
+    "ComponentsAppHeader.comparison_347c": "Сравнение",
+    "ComponentsAppHeader.comparison_7f7e": "Сравнение: %s игр",
+    "ComponentsAppHeader.games_9cfa": "Игры",
+    "ComponentsAppHeader.main_navig_6545": "Основная навигация",
+    "ComponentsAppHeader.strategies_cffb": "Стратегии",
+    "ComponentsAppHeader.strategy_l_8d4c": "Главная Strategy Lab",
+    "ComponentsAppHeader.wagering_9f0d": "Вейджер"
+  },
+  "se": {},
+  "si": {},
+  "sk": {}
+}

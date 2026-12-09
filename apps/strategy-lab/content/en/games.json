@@ -1,0 +1,20 @@
+{
+  "title": "Casino Games Catalogue: RTP of 9,420 Games and Comparison",
+  "description": "Search 9,420 casino games by name, provider and category, sort by RTP and compare up to six games side by side.",
+  "h1": "All games and comparison",
+  "lead": "Search the catalogue, sort by RTP and add up to six games to the comparison. Games with a lab model open the AI strategy picker.",
+  "sections": [
+    {
+      "heading": "What the comparison shows",
+      "body": [
+        "RTP, the house share of every 100 staked, the volatility where the provider lists it and whether a demo exists. Add a bet to see what 100 bets of that size cost in each game."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which games have the highest RTP?",
+      "answer": "Sort the catalogue by Highest RTP. Most recommended games list 99%."
+    }
+  ]
+}

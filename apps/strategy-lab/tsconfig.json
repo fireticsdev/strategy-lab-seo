@@ -1,0 +1,13 @@
+{
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": false
+  },
+  "vueCompilerOptions": {
+    "strictTemplates": true,
+    "fallthroughAttributes": true,
+    "checkRequiredFallthroughAttributes": true,
+    "checkUnknownEvents": false,
+    "dataAttributes": ["data-*"]
+  }
+}

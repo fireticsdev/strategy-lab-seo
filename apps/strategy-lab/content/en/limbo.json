@@ -1,0 +1,20 @@
+{
+  "title": "Limbo Strategy: AI Picks the Best Target and Tactic",
+  "description": "Limbo strategy picked by AI: every tactic with targets from ×1.5 to ×10 on thousands of sessions, across four Limbo versions.",
+  "h1": "Limbo strategy: let the AI pick it",
+  "lead": "The AI tests every betting system with every target and compares Limbo versions from 96% to 99% return.",
+  "sections": [
+    {
+      "heading": "The odds",
+      "body": [
+        "With return R a target of ×M hits with chance R ÷ M: at 97%, ×2 hits in 48.5% of rounds."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best Limbo target?",
+      "answer": "Run the AI picker: it tests ×1.5, ×2, ×3 and ×10 with every betting system for your goal."
+    }
+  ]
+}

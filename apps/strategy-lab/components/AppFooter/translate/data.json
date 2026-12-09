@@ -1,0 +1,34 @@
+{
+  "en": {
+    "ComponentsAppFooter.ai_predict_cb16": "AI predictor",
+    "ComponentsAppFooter.ai_strateg_148b": "AI strategy picker",
+    "ComponentsAppFooter.ai_tools_t_9274": "AI tools to build a casino strategy and pick the games for it.",
+    "ComponentsAppFooter.all_games_56b9": "All games",
+    "ComponentsAppFooter.comparison_347c": "Comparison",
+    "ComponentsAppFooter.games_9cfa": "Games",
+    "ComponentsAppFooter.games_for__4bfa": "Games for my strategy",
+    "ComponentsAppFooter.predictors_9742": "Predictors",
+    "ComponentsAppFooter.results_ar_b7ca": "Results are simulations.",
+    "ComponentsAppFooter.s_predicto_7fef": "%s predictor",
+    "ComponentsAppFooter.strategy_a_b150": "Strategy analysis",
+    "ComponentsAppFooter.strategy_l_8d4c": "Strategy Lab home",
+    "ComponentsAppFooter.tools_4a93": "Tools",
+    "ComponentsAppFooter.wagering_c_1255": "Wagering calculator"
+  },
+  "ru": {
+    "ComponentsAppFooter.ai_predict_cb16": "AI-предиктор",
+    "ComponentsAppFooter.ai_strateg_148b": "AI-подбор стратегии",
+    "ComponentsAppFooter.ai_tools_t_9274": "AI-инструменты, чтобы собрать стратегию для казино и подобрать под неё игры.",
+    "ComponentsAppFooter.all_games_56b9": "Все игры",
+    "ComponentsAppFooter.comparison_347c": "Сравнение",
+    "ComponentsAppFooter.games_9cfa": "Игры",
+    "ComponentsAppFooter.games_for__4bfa": "Игры под мою стратегию",
+    "ComponentsAppFooter.predictors_9742": "Предикторы",
+    "ComponentsAppFooter.results_ar_b7ca": "Результаты — симуляции.",
+    "ComponentsAppFooter.s_predicto_7fef": "Предиктор %s",
+    "ComponentsAppFooter.strategy_a_b150": "Анализ стратегии",
+    "ComponentsAppFooter.strategy_l_8d4c": "Главная Strategy Lab",
+    "ComponentsAppFooter.tools_4a93": "Инструменты",
+    "ComponentsAppFooter.wagering_c_1255": "Калькулятор вейджера"
+  }
+}

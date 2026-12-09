@@ -1,0 +1,34 @@
+{
+  "en": {
+    "ComponentsGameCard.add_to_com_b845": "Add to comparison",
+    "ComponentsGameCard.crash_game_b1ae": "Crash game",
+    "ComponentsGameCard.dice_f916": "Dice",
+    "ComponentsGameCard.instant_ga_0dba": "Instant game",
+    "ComponentsGameCard.mines_1b62": "Mines",
+    "ComponentsGameCard.new_22af": "New",
+    "ComponentsGameCard.plinko_8352": "Plinko",
+    "ComponentsGameCard.popular_5fa3": "Popular",
+    "ComponentsGameCard.recommende_0aef": "Recommended",
+    "ComponentsGameCard.remove_fro_eb0f": "Remove from comparison",
+    "ComponentsGameCard.roulette_8d36": "Roulette",
+    "ComponentsGameCard.slot_5e97": "Slot",
+    "ComponentsGameCard.strategy_t_b0d1": "Strategy, test, compare",
+    "ComponentsGameCard.tower_game_4068": "Tower game"
+  },
+  "ru": {
+    "ComponentsGameCard.add_to_com_b845": "В сравнение",
+    "ComponentsGameCard.crash_game_b1ae": "Краш-игра",
+    "ComponentsGameCard.dice_f916": "Дайс",
+    "ComponentsGameCard.instant_ga_0dba": "Быстрая игра",
+    "ComponentsGameCard.mines_1b62": "Мины",
+    "ComponentsGameCard.new_22af": "Новинка",
+    "ComponentsGameCard.plinko_8352": "Плинко",
+    "ComponentsGameCard.popular_5fa3": "Хит",
+    "ComponentsGameCard.recommende_0aef": "Рекомендуем",
+    "ComponentsGameCard.remove_fro_eb0f": "Убрать из сравнения",
+    "ComponentsGameCard.roulette_8d36": "Рулетка",
+    "ComponentsGameCard.slot_5e97": "Слот",
+    "ComponentsGameCard.strategy_t_b0d1": "Стратегия, тест, сравнение",
+    "ComponentsGameCard.tower_game_4068": "Башня"
+  }
+}

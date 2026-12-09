@@ -1,0 +1,30 @@
+{
+  "title": "Mines Strategy: AI Picks the Best Board and Tactic",
+  "description": "Mines strategy picked by AI: boards with 3, 5 or 10 mines and every tactic tested on thousands of sessions. Odds calculator for every board.",
+  "h1": "Mines strategy: let the AI pick it",
+  "lead": "The AI tests every betting system on four boards, from 3 mines with 2 tiles to 10 mines with 3 tiles, and shows the three strategies that reach your goal most often.",
+  "sections": [
+    {
+      "heading": "The chance to open safe tiles",
+      "body": [
+        "A 5×5 board has 25 tiles. With 3 mines two safe tiles in a row come up in 77% of rounds, five in 49.6%. The payout is the return to player divided by that chance."
+      ]
+    },
+    {
+      "heading": "Mines and Tower",
+      "body": [
+        "Tower has the same step-by-step cash-out at 99%. The picker checks the top strategies there too."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best Mines strategy?",
+      "answer": "Run the AI picker with your budget and goal: it tests every board with every betting system."
+    },
+    {
+      "question": "How many tiles should I open?",
+      "answer": "Fewer tiles win more often and pay less. The odds calculator shows the exact chance for any board."
+    }
+  ]
+}

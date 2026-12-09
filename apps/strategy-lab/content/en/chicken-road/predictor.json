@@ -1,0 +1,20 @@
+{
+  "title": "Chicken Road Predictor: Forecast for the Next 10 Rounds",
+  "description": "Chicken Road predictor: plays the next 10 rounds 10,000 times for every cash-out and picks the best one. Then try the forecast.",
+  "h1": "Chicken Road predictor: the next 10 rounds",
+  "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out and recommends the one with the best chance to finish in profit.",
+  "sections": [
+    {
+      "heading": "How the forecast is made",
+      "body": [
+        "History, 10,000 runs of the next 10 rounds per cash-out, then the best one. Each card carries the chance of its round."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it know when the chicken is safe?",
+      "answer": "No: every step is random. It picks the cash-out with the best chance over the next 10 rounds."
+    }
+  ]
+}

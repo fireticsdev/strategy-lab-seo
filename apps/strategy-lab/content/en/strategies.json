@@ -1,0 +1,20 @@
+{
+  "title": "Betting Strategies: Find the Games Where Yours Works Best",
+  "description": "Pick a betting strategy (Martingale, Fibonacci, D'Alembert, Paroli and more) and get the games and versions where it reaches the goal most often.",
+  "h1": "Find the games for your strategy",
+  "lead": "Pick a betting system: the lab plays it in every version of every game and ranks the games by how often a session reaches your goal.",
+  "sections": [
+    {
+      "heading": "How the games are ranked",
+      "body": [
+        "The strategy plays 2,000 sessions in each version with the default bet of the game. Games are ranked by their best version; versions with a higher return to player rank higher with the same strategy."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which betting strategy is best?",
+      "answer": "It depends on the game and goal: run the AI picker for a game, or the game picker for a strategy."
+    }
+  ]
+}

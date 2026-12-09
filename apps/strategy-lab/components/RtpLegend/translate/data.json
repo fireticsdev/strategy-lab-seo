@@ -1,0 +1,14 @@
+{
+  "en": {
+    "ComponentsRtpLegend.below_s_89b6": "below %s",
+    "ComponentsRtpLegend.card_colou_5b00": "Card colour = RTP class",
+    "ComponentsRtpLegend.rtp_classe_f464": "RTP classes",
+    "ComponentsRtpLegend.s_and_up_491b": "%s and up"
+  },
+  "ru": {
+    "ComponentsRtpLegend.below_s_89b6": "ниже %s",
+    "ComponentsRtpLegend.card_colou_5b00": "Цвет карточки — класс RTP",
+    "ComponentsRtpLegend.rtp_classe_f464": "Классы RTP",
+    "ComponentsRtpLegend.s_and_up_491b": "от %s"
+  }
+}

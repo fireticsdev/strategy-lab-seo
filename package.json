@@ -1,0 +1,23 @@
+{
+  "name": "strategy-lab-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter strategy-lab dev",
+    "build": "pnpm --filter strategy-lab build",
+    "generate": "pnpm --filter strategy-lab generate",
+    "test": "pnpm --filter strategy-lab test",
+    "lint": "pnpm --filter \"./apps/**\" --workspace-concurrency=1 --stream lint",
+    "lint:fix": "pnpm --filter \"./apps/**\" --parallel --stream lint:fix",
+    "lint:css": "pnpm --filter \"./apps/**\" --parallel --stream lint:css",
+    "translate-sync": "brick translate-sync --dirs \"apps/*\"",
+    "translate-context": "bash -lc 'set -a && source ./.env && set +a && brick translate-context --product-context \"$TRANSLATE_PRODUCT_CONTEXT\" --api-key \"$TRANSLATE_API_KEY\" --context-model \"${TRANSLATE_CONTEXT_MODEL:-gemini-3.1-flash-lite-preview}\" \"$@\"' --",
+    "translate-data": "bash -lc 'set -a && source ./.env && set +a && brick translate --product-context \"$TRANSLATE_PRODUCT_CONTEXT\" --locales \"bn,cz,de,dk,en,es,fi,fr,hi,hu,it,nl,no,pl,pt,ro,ru,se,si,sk\" --api-key \"$TRANSLATE_API_KEY\" --context-model \"${TRANSLATE_CONTEXT_MODEL:-gemini-3.1-flash-lite-preview}\" \"$@\"' --",
+    "translate": "pnpm translate-sync && pnpm translate-context && pnpm translate-data",
+    "translate-content": "bash -lc 'set -a && source ./.env && set +a && node scripts/translate-content.mjs \"$@\"' --",
+    "types:icon": "brick types --path ./apps/strategy-lab/public/icon --type-name IconName --output-file ./apps/strategy-lab/types/icon.d.ts --replace-pattern /\\.svg$/"
+  },
+  "devDependencies": {
+    "@brickflow/cli": "0.0.72"
+  }
+}

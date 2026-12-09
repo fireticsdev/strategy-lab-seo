@@ -1,0 +1,508 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0d0f15;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
+
+const params = new URLSearchParams(location.search)
+const W = Number(params.get('w') ?? 1080)
+const H = Number(params.get('h') ?? 1080)
+const TAU = Math.PI * 2
+
+// ---------- seeded random ----------
+let seed = 7
+const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1)
+renderer.setSize(W, H)
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 0.88
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.appendChild(renderer.domElement)
+
+const BG = new THREE.Color('#0d0f15')
+const scene = new THREE.Scene()
+scene.background = BG
+const pmrem = new THREE.PMREMGenerator(renderer)
+// A dark studio with warm softboxes above, at the sides and behind: gold reads as gold with bright edges, and no
+// face turns white by mirroring a light behind the camera.
+const studio = new THREE.Scene()
+studio.background = new THREE.Color(0x030303)
+function softbox(w, h, pos, power) {
+  const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.86, 0.66).multiplyScalar(power), side: THREE.DoubleSide }))
+  box.position.set(...pos)
+  box.lookAt(0, 0, 0)
+  studio.add(box)
+}
+softbox(7, 2.2, [0, 9, -1], 5)
+softbox(1.6, 7, [-8, 2.5, -1.5], 3.2)
+softbox(1.6, 7, [8, 2.5, -1.5], 3.2)
+softbox(9, 1.6, [0, 3.5, -8], 2.4)
+softbox(6, 1.4, [-3, 1.5, 8], 0.9)
+softbox(2, 2, [5, 6, 6], 1.1)
+scene.environment = pmrem.fromScene(studio, 0.02).texture
+scene.environmentIntensity = 1.0
+scene.fog = new THREE.Fog(BG, 13, 24)
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100)
+
+// ---------- materials ----------
+const GOLD = new THREE.Color(1.0, 0.6, 0.2)
+const gold = new THREE.MeshPhysicalMaterial({ color: GOLD, metalness: 1, roughness: 0.27, clearcoat: 0.2, clearcoatRoughness: 0.2 })
+const goldBrushed = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.95, 0.58, 0.2), metalness: 1, roughness: 0.36 })
+const ink = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0c0e14'), metalness: 0.2, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08 })
+
+function canvasTexture(size, draw, srgb = true) {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const g = c.getContext('2d')
+  draw(g, size)
+  const tex = new THREE.CanvasTexture(c)
+  if (srgb) tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 8
+  return tex
+}
+
+// ---------- circuit board ----------
+const BOARD = 16 // units
+const TEX = 4096
+const PX = TEX / BOARD
+const toPx = (u) => TEX / 2 + u * PX
+const traces = []
+const PINS = 9
+const PIN_SPAN = 0.78
+for (let side = 0; side < 4; side++) {
+  for (let i = 0; i < PINS; i++) {
+    const along = -PIN_SPAN + (i / (PINS - 1)) * PIN_SPAN * 2
+    // local frame: out = direction away from the chip, tan = along the side
+    const out = [[1, 0], [0, 1], [-1, 0], [0, -1]][side]
+    const tan = [[0, 1], [-1, 0], [0, -1], [1, 0]][side]
+    let x = out[0] * 1.24 + tan[0] * along
+    let z = out[1] * 1.24 + tan[1] * along
+    const pts = [[x, z]]
+    // straight out, a 45° bend away from the middle, straight out again, sometimes a second bend
+    const spread = along / PIN_SPAN
+    const l1 = 0.35 + rand() * 0.5
+    x += out[0] * l1; z += out[1] * l1; pts.push([x, z])
+    const bend = Math.sign(spread || (rand() - 0.5)) * (0.4 + Math.abs(spread) * 1.6 + rand() * 0.6)
+    x += out[0] * Math.abs(bend) + tan[0] * bend; z += out[1] * Math.abs(bend) + tan[1] * bend; pts.push([x, z])
+    const l2 = 0.6 + rand() * 2.6
+    x += out[0] * l2; z += out[1] * l2; pts.push([x, z])
+    if (rand() > 0.45) {
+      const b2 = (rand() - 0.5) * 2.2
+      x += out[0] * Math.abs(b2) + tan[0] * b2; z += out[1] * Math.abs(b2) + tan[1] * b2; pts.push([x, z])
+      const l3 = 0.4 + rand() * 1.8
+      x += out[0] * l3; z += out[1] * l3; pts.push([x, z])
+    }
+    traces.push({ pts, offset: rand() })
+  }
+}
+// a few loose traces further out for texture
+for (let k = 0; k < 26; k++) {
+  const a = rand() * TAU
+  const r0 = 3.2 + rand() * 2.5
+  let x = Math.cos(a) * r0, z = Math.sin(a) * r0
+  const dir = [[1, 0], [0, 1], [-1, 0], [0, -1]][Math.floor(rand() * 4)]
+  const pts = [[x, z]]
+  const l = 0.8 + rand() * 2
+  x += dir[0] * l; z += dir[1] * l; pts.push([x, z])
+  const b = (rand() - 0.5) * 1.6
+  x += dir[0] * Math.abs(b) + dir[1] * b; z += dir[1] * Math.abs(b) + dir[0] * b; pts.push([x, z])
+  traces.push({ pts, offset: rand(), loose: true })
+}
+let maxLen = 0
+for (const tr of traces) {
+  let len = 0
+  for (let i = 1; i < tr.pts.length; i++) len += Math.hypot(tr.pts[i][0] - tr.pts[i - 1][0], tr.pts[i][1] - tr.pts[i - 1][1])
+  tr.len = len
+  maxLen = Math.max(maxLen, len)
+}
+// R = trace coverage, G = distance along the trace (premultiplied by coverage), B = per-trace phase offset
+const circuitTex = canvasTexture(TEX, (g) => {
+  g.fillStyle = '#000'
+  g.fillRect(0, 0, TEX, TEX)
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  for (const tr of traces) {
+    const w = (tr.loose ? 0.018 : 0.026) * PX
+    let dist = 0
+    for (let i = 1; i < tr.pts.length; i++) {
+      const [ax, az] = tr.pts[i - 1]
+      const [bx, bz] = tr.pts[i]
+      const segLen = Math.hypot(bx - ax, bz - az)
+      const steps = Math.max(1, Math.ceil((segLen * PX) / 6))
+      for (let s = 0; s < steps; s++) {
+        const t0 = s / steps, t1 = (s + 1) / steps
+        const d = (tr.loose ? 0.5 : 0) + (dist + segLen * t0) / maxLen
+        g.strokeStyle = `rgb(255, ${Math.round(Math.min(1, d) * 255)}, ${Math.round(tr.offset * 255)})`
+        g.lineWidth = w
+        g.beginPath()
+        g.moveTo(toPx(ax + (bx - ax) * t0), toPx(az + (bz - az) * t0))
+        g.lineTo(toPx(ax + (bx - ax) * t1), toPx(az + (bz - az) * t1))
+        g.stroke()
+      }
+      dist += segLen
+    }
+    // via pad at the end
+    const [ex, ez] = tr.pts[tr.pts.length - 1]
+    g.fillStyle = `rgb(255, 255, ${Math.round(tr.offset * 255)})`
+    g.beginPath(); g.arc(toPx(ex), toPx(ez), w * 2.1, 0, TAU); g.fill()
+    g.fillStyle = '#000'
+    g.beginPath(); g.arc(toPx(ex), toPx(ez), w * 1.0, 0, TAU); g.fill()
+  }
+}, false)
+circuitTex.generateMipmaps = true
+circuitTex.minFilter = THREE.LinearMipmapLinearFilter
+
+const board = new THREE.Mesh(
+  new THREE.PlaneGeometry(80, 80),
+  new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#07080c'), metalness: 0.1, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.12 }),
+)
+board.rotation.x = -Math.PI / 2
+board.receiveShadow = true
+scene.add(board)
+
+const pulseUniforms = { uTex: { value: circuitTex }, uTime: { value: 0 }, uColor: { value: new THREE.Color(1.0, 0.68, 0.2) } }
+const pulses = new THREE.Mesh(
+  new THREE.PlaneGeometry(BOARD, BOARD),
+  new THREE.ShaderMaterial({
+    uniforms: pulseUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `
+      uniform sampler2D uTex; uniform float uTime; uniform vec3 uColor; varying vec2 vUv;
+      void main(){
+        vec4 t = texture2D(uTex, vUv);
+        float m = t.r;
+        if (m < 0.002) discard;
+        float d = t.g / m;
+        float off = t.b / m;
+        // two pulses per trace per loop travel from the chip outwards
+        float p = fract(d * 1.6 - uTime * 2.0 + off);
+        float head = smoothstep(0.0, 0.015, p) * (1.0 - smoothstep(0.015, 0.16, p));
+        float r = length(vUv - 0.5) * 2.0;
+        float fade = 1.0 - smoothstep(0.18, 0.62, r);
+        float base = 0.09;
+        gl_FragColor = vec4(uColor * m * fade * (base + head * 3.2), 1.0);
+      }`,
+  }),
+)
+pulses.rotation.x = -Math.PI / 2
+pulses.position.y = 0.002
+scene.add(pulses)
+
+// ---------- the AI chip ----------
+const chip = new THREE.Group()
+const chipBody = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.2, 2.1, 4, 0.05), goldBrushed)
+chipBody.position.y = 0.16
+chipBody.castShadow = true
+chipBody.receiveShadow = true
+chip.add(chipBody)
+const plateTex = canvasTexture(1024, (g, s) => {
+  g.fillStyle = '#0c0e14'; g.fillRect(0, 0, s, s)
+  g.strokeStyle = '#d9a441'; g.lineWidth = 6
+  g.strokeRect(70, 70, s - 140, s - 140)
+  g.lineWidth = 2
+  for (let i = 0; i < 18; i++) { g.globalAlpha = 0.25; g.beginPath(); g.moveTo(110 + i * 45, 110); g.lineTo(110 + i * 45, 140); g.stroke(); g.beginPath(); g.moveTo(110 + i * 45, s - 110); g.lineTo(110 + i * 45, s - 140); g.stroke() }
+  g.globalAlpha = 1
+  g.fillStyle = '#ffd27a'
+  g.font = '800 420px Helvetica, Arial, sans-serif'
+  g.textAlign = 'center'; g.textBaseline = 'middle'
+  g.fillText('AI', s / 2, s / 2 + 24)
+})
+const plateGlow = canvasTexture(1024, (g, s) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, s, s)
+  g.fillStyle = '#ffb02e'
+  g.font = '800 420px Helvetica, Arial, sans-serif'
+  g.textAlign = 'center'; g.textBaseline = 'middle'
+  g.fillText('AI', s / 2, s / 2 + 24)
+})
+const plateMat = new THREE.MeshPhysicalMaterial({ map: plateTex, emissiveMap: plateGlow, emissive: new THREE.Color(1, 0.7, 0.25), emissiveIntensity: 1.0, metalness: 0.3, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 })
+const plate = new THREE.Mesh(new RoundedBoxGeometry(1.56, 0.06, 1.56, 3, 0.025), [ink, ink, plateMat, ink, ink, ink])
+plate.position.y = 0.27
+plate.castShadow = true
+chip.add(plate)
+const pinGeo = new RoundedBoxGeometry(0.07, 0.05, 0.22, 2, 0.015)
+for (let side = 0; side < 4; side++) {
+  for (let i = 0; i < PINS; i++) {
+    const along = -PIN_SPAN + (i / (PINS - 1)) * PIN_SPAN * 2
+    const pin = new THREE.Mesh(pinGeo, gold)
+    const out = [[1, 0], [0, 1], [-1, 0], [0, -1]][side]
+    const tan = [[0, 1], [-1, 0], [0, -1], [1, 0]][side]
+    pin.position.set(out[0] * 1.14 + tan[0] * along, 0.03, out[1] * 1.14 + tan[1] * along)
+    pin.rotation.y = side % 2 === 0 ? Math.PI / 2 : 0
+    pin.castShadow = true
+    chip.add(pin)
+  }
+}
+scene.add(chip)
+
+// ---------- the golden die ----------
+const die = new THREE.Group()
+const dieBody = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 8, 0.15), gold)
+dieBody.castShadow = true
+die.add(dieBody)
+const pipGeo = new THREE.SphereGeometry(0.102, 32, 16)
+const PIP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] }
+const faces = [
+  { n: 1, normal: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1] },
+  { n: 6, normal: [0, -1, 0], u: [1, 0, 0], v: [0, 0, 1] },
+  { n: 2, normal: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] },
+  { n: 5, normal: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] },
+  { n: 3, normal: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] },
+  { n: 4, normal: [0, 0, -1], u: [1, 0, 0], v: [0, 1, 0] },
+]
+for (const f of faces) {
+  for (const [a, b] of PIP[f.n]) {
+    const pip = new THREE.Mesh(pipGeo, ink)
+    const k = 0.235
+    pip.position.set(
+      f.normal[0] * 0.5 + f.u[0] * a * k + f.v[0] * b * k,
+      f.normal[1] * 0.5 + f.u[1] * a * k + f.v[1] * b * k,
+      f.normal[2] * 0.5 + f.u[2] * a * k + f.v[2] * b * k,
+    )
+    pip.position.addScaledVector(new THREE.Vector3(...f.normal), -0.028)
+    pip.scale.set(f.normal[0] ? 0.45 : 1, f.normal[1] ? 0.45 : 1, f.normal[2] ? 0.45 : 1)
+    die.add(pip)
+  }
+}
+scene.add(die)
+
+// ---------- casino chips and coins ----------
+function chipMaterials(dark) {
+  const body = dark ? '#11141b' : '#e0a83c'
+  const stripe = dark ? '#e7b14a' : '#11141b'
+  const side = canvasTexture(1024, (g, s) => {
+    g.fillStyle = body; g.fillRect(0, 0, s, s)
+    g.fillStyle = stripe
+    for (let i = 0; i < 8; i++) g.fillRect((i / 8) * s + s / 32, 0, s / 16, s)
+  })
+  const sideMetal = canvasTexture(1024, (g, s) => {
+    g.fillStyle = dark ? '#000' : '#fff'; g.fillRect(0, 0, s, s)
+    g.fillStyle = dark ? '#fff' : '#000'
+    for (let i = 0; i < 8; i++) g.fillRect((i / 8) * s + s / 32, 0, s / 16, s)
+  }, false)
+  const face = (metal) => canvasTexture(1024, (g, s) => {
+    const c = s / 2
+    const A = metal ? (dark ? '#000' : '#fff') : body
+    const B = metal ? (dark ? '#fff' : '#000') : stripe
+    g.fillStyle = A; g.fillRect(0, 0, s, s)
+    // edge inserts
+    g.fillStyle = B
+    for (let i = 0; i < 8; i++) {
+      g.save(); g.translate(c, c); g.rotate((i / 8) * TAU)
+      g.fillRect(-s * 0.05, -c, s * 0.1, s * 0.15)
+      g.restore()
+    }
+    // inner ring
+    g.strokeStyle = B; g.lineWidth = s * 0.018
+    g.beginPath(); g.arc(c, c, s * 0.31, 0, TAU); g.stroke()
+    g.setLineDash([s * 0.02, s * 0.025]); g.lineWidth = s * 0.012
+    g.beginPath(); g.arc(c, c, s * 0.27, 0, TAU); g.stroke(); g.setLineDash([])
+    g.fillStyle = B
+    g.font = `800 ${s * 0.22}px Helvetica, Arial, sans-serif`
+    g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.fillText('$', c, c + s * 0.012)
+  }, !metal)
+  const mk = (map, metalnessMap) => new THREE.MeshPhysicalMaterial({ map, metalnessMap, metalness: 1, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 1.6 })
+  const sideMat = mk(side, sideMetal)
+  const faceMat = mk(face(false), face(true))
+  return [sideMat, faceMat, faceMat]
+}
+const chipGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.1, 96, 1)
+const goldChipMats = chipMaterials(false)
+const darkChipMats = chipMaterials(true)
+const coinTex = canvasTexture(1024, (g, s) => {
+  const c = s / 2
+  g.fillStyle = '#808080'; g.fillRect(0, 0, s, s)
+  g.strokeStyle = '#ffffff'; g.lineWidth = s * 0.03
+  g.beginPath(); g.arc(c, c, s * 0.44, 0, TAU); g.stroke()
+  g.strokeStyle = '#303030'; g.lineWidth = s * 0.015
+  g.beginPath(); g.arc(c, c, s * 0.4, 0, TAU); g.stroke()
+  // star
+  g.fillStyle = '#ffffff'
+  g.beginPath()
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? s * 0.12 : s * 0.27
+    const a = (i / 10) * TAU - Math.PI / 2
+    g.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r)
+  }
+  g.closePath(); g.fill()
+}, false)
+const coinFace = new THREE.MeshPhysicalMaterial({ color: GOLD, metalness: 1, roughness: 0.36, bumpMap: coinTex, bumpScale: 2.2, envMapIntensity: 1.6 })
+const coinEdge = new THREE.MeshPhysicalMaterial({ color: GOLD, metalness: 1, roughness: 0.3, envMapIntensity: 1.4 })
+const coinGeo = new THREE.CylinderGeometry(0.27, 0.27, 0.04, 96, 1)
+
+const orbiters = []
+const ORBIT = [
+  { kind: 'chip', dark: false, r: 2.55, y: 1.25, a: 0.2, tilt: [0.5, 0.0], spin: [1, 2] },
+  { kind: 'chip', dark: true, r: 2.75, y: 2.3, a: 2.4, tilt: [-0.6, 0.3], spin: [2, 1] },
+  { kind: 'coin', r: 2.25, y: 2.05, a: 1.25, tilt: [0.9, 0.2], spin: [2, 3] },
+  { kind: 'coin', r: 2.95, y: 0.95, a: 3.6, tilt: [0.3, 0.8], spin: [3, 2] },
+  { kind: 'coin', r: 2.4, y: 2.75, a: 4.9, tilt: [1.1, -0.3], spin: [1, 3] },
+  { kind: 'chip', dark: false, r: 2.85, y: 1.85, a: 5.6, tilt: [0.2, -0.7], spin: [1, 1] },
+]
+for (const o of ORBIT) {
+  const mesh = o.kind === 'chip'
+    ? new THREE.Mesh(chipGeo, o.dark ? darkChipMats : goldChipMats)
+    : new THREE.Mesh(coinGeo, [coinEdge, coinFace, coinFace])
+  mesh.castShadow = true
+  scene.add(mesh)
+  orbiters.push({ ...o, mesh })
+}
+
+// ---------- gold dust ----------
+const DUST = 520
+const dustGeo = new THREE.BufferGeometry()
+const dustPos = new Float32Array(DUST * 3)
+const dustSeed = new Float32Array(DUST * 3)
+for (let i = 0; i < DUST; i++) {
+  const r = Math.sqrt(rand()) * 4.6
+  const a = rand() * TAU
+  dustPos[i * 3] = Math.cos(a) * r
+  dustPos[i * 3 + 1] = rand() * 5.5
+  dustPos[i * 3 + 2] = Math.sin(a) * r
+  dustSeed[i * 3] = rand()
+  dustSeed[i * 3 + 1] = 1 + Math.floor(rand() * 2)
+  dustSeed[i * 3 + 2] = 0.4 + rand() * 1.2
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3))
+dustGeo.setAttribute('seed', new THREE.BufferAttribute(dustSeed, 3))
+const dustUniforms = { uTime: { value: 0 }, uScale: { value: H / 1080 } }
+const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
+  uniforms: dustUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute vec3 seed; uniform float uTime; uniform float uScale; varying float vA;
+    void main(){
+      vec3 p = position;
+      // rises a whole number of heights per loop, so the loop is seamless
+      p.y = mod(p.y + uTime * seed.y * 5.5, 5.5);
+      p.x += sin((uTime * 2.0 + seed.x) * 6.2831) * 0.08;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float tw = 0.5 + 0.5 * sin((uTime * 3.0 + seed.x) * 6.2831);
+      vA = tw * smoothstep(0.0, 0.6, p.y) * (1.0 - smoothstep(4.2, 5.5, p.y));
+      gl_PointSize = seed.z * 26.0 * uScale / -mv.z;
+    }`,
+  fragmentShader: `
+    varying float vA;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.0, d);
+      gl_FragColor = vec4(vec3(1.0, 0.74, 0.3) * a * a * vA * 1.6, 1.0);
+    }`,
+}))
+scene.add(dust)
+
+// ---------- light beam from above ----------
+const beamGeo = new THREE.CylinderGeometry(0.35, 2.4, 8, 96, 1, true)
+beamGeo.translate(0, 4, 0)
+const beamUniforms = { uTime: { value: 0 } }
+const beam = new THREE.Mesh(beamGeo, new THREE.ShaderMaterial({
+  uniforms: beamUniforms,
+  transparent: true,
+  depthWrite: false,
+  side: THREE.DoubleSide,
+  blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vUv;
+    void main(){ vUv = uv; vY = position.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vUv; uniform float uTime;
+    void main(){
+      float facing = abs(dot(normalize(vN), normalize(vV)));
+      float edge = pow(facing, 2.2);
+      float h = smoothstep(8.0, 1.0, vY) * smoothstep(0.0, 1.2, vY);
+      float streak = 0.75 + 0.25 * sin(vUv.x * 6.2831 * 9.0 + uTime * 6.2831);
+      gl_FragColor = vec4(vec3(1.0, 0.78, 0.42) * edge * h * streak * 0.085, 1.0);
+    }`,
+}))
+scene.add(beam)
+
+// ---------- lights ----------
+const key = new THREE.SpotLight(new THREE.Color(1.0, 0.86, 0.62), 48, 30, 0.38, 0.7, 1.6)
+key.position.set(0.6, 9, 1.2)
+key.target.position.set(0, 0.8, 0)
+key.castShadow = true
+key.shadow.mapSize.set(2048, 2048)
+key.shadow.bias = -0.0004
+key.shadow.radius = 6
+scene.add(key, key.target)
+const rim = new THREE.PointLight(new THREE.Color(1.0, 0.7, 0.3), 14, 14, 1.8)
+rim.position.set(-3.2, 3.2, -3.6)
+scene.add(rim)
+const rim2 = new THREE.PointLight(new THREE.Color(1.0, 0.75, 0.4), 9, 12, 1.8)
+rim2.position.set(3.6, 2.2, -2.4)
+scene.add(rim2)
+
+// ---------- post ----------
+const target = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 })
+const composer = new EffectComposer(renderer, target)
+composer.addPass(new RenderPass(scene, camera))
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.42, 0.5, 0.9)
+composer.addPass(bloom)
+composer.addPass(new OutputPass())
+// vignette into the page background, so the frame has no visible edge
+composer.addPass(new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uBg: { value: new THREE.Vector3(13 / 255, 15 / 255, 21 / 255) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uBg; varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec2 q = vUv - 0.5;
+      float r = length(q * vec2(1.0, 1.08)) * 2.0;
+      float k = smoothstep(0.5, 1.04, r);
+      gl_FragColor = vec4(mix(c.rgb, uBg, k), 1.0);
+    }`,
+}))
+
+// ---------- animation, u in [0, 1) is one seamless loop ----------
+function pose(u) {
+  const w = u * TAU
+  camera.position.set(Math.sin(w) * 0.7, 6.4 + Math.sin(w * 2) * 0.1, 10.6 + Math.cos(w) * 0.3)
+  camera.lookAt(0, 1.25, 0)
+
+  die.position.set(0, 1.95 + Math.sin(w) * 0.12, 0)
+  die.rotation.set(0.62 + Math.sin(w) * 0.16, w, 0.42 + Math.cos(w) * 0.12)
+
+  plateMat.emissiveIntensity = 0.7 + 0.5 * (0.5 + 0.5 * Math.sin(w * 2))
+
+  for (const o of orbiters) {
+    const a = o.a + w
+    o.mesh.position.set(Math.cos(a) * o.r, o.y + Math.sin(w * 2 + o.a) * 0.14, Math.sin(a) * o.r)
+    o.mesh.rotation.set(o.tilt[0] + w * o.spin[0], 0, o.tilt[1] + w * o.spin[1])
+  }
+
+  pulseUniforms.uTime.value = u
+  dustUniforms.uTime.value = u
+  beamUniforms.uTime.value = u
+}
+
+window.frame = (u) => {
+  pose(u)
+  composer.render()
+  return renderer.domElement.toDataURL('image/png')
+}
+window.ready = true
+</script>
+</body>
+</html>

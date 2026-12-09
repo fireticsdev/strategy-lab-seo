@@ -1,0 +1,17 @@
+packages:
+  - 'apps/*'
+shamefullyHoist: true
+# vite 8.4 bundles rolldown 1.4, which breaks the Nuxt 4.6 SSR build (unctx external clash). Same line as xray-front.
+overrides:
+  vite: 8.3.8
+sharedWorkspaceLockfile: false
+verifyDepsBeforeRun: false
+allowBuilds:
+  '@google/genai': true
+  '@parcel/watcher': true
+  'es5-ext': true
+  protobufjs: true
+  'esbuild': true
+  nuxt-i18n-micro: true
+  'sharp': true
+  'ttf2woff2': true

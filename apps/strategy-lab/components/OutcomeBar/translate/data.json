@@ -1,0 +1,14 @@
+{
+  "en": {
+    "ComponentsOutcomeBar.played_all_44e6": "Played all %s rounds",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Ran out of chips",
+    "ComponentsOutcomeBar.reached_th_f436": "Reached the goal, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stopped at the loss limit"
+  },
+  "ru": {
+    "ComponentsOutcomeBar.played_all_44e6": "Сыграли все %s раундов",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Остались без фишек",
+    "ComponentsOutcomeBar.reached_th_f436": "Дошли до цели, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Остановились на лимите потерь"
+  }
+}

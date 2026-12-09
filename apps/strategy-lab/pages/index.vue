@@ -1,0 +1,342 @@
+<template>
+  <div :class="$style.page">
+    <section :class="$style.hero">
+      <div
+        class="lab-shell"
+        :class="$style.heroTop"
+      >
+        <div :class="$style.heroText">
+          <span
+            class="lab-chip"
+            :class="$style.pill"
+          >
+            <i
+              class="lab-live"
+              aria-hidden="true"
+            ></i>
+            {{ t('AI strategy lab · no sign-up') }}
+          </span>
+          <h1 class="text-display-lg tb:text-display-md mb:text-display-sm">{{ content.h1 }}</h1>
+          <p class="text-body-lg mb:text-body-md">{{ content.lead }}</p>
+          <dl :class="$style.stats">
+            <div>
+              <dt class="text-body-xs">{{ t('games in the catalogue') }}</dt>
+              <dd class="text-title-xl">{{ formatNumber(meta.total) }}</dd>
+            </div>
+            <div>
+              <dt class="text-body-xs">{{ t('betting systems') }}</dt>
+              <dd class="text-title-xl">{{ ALL_TACTICS.length }}</dd>
+            </div>
+            <div>
+              <dt class="text-body-xs">{{ t('sessions in every check') }}</dt>
+              <dd class="text-title-xl">{{ formatNumber(LAB_CHECK_SESSIONS) }}</dd>
+            </div>
+          </dl>
+        </div>
+        <LabHeroVideo :class="$style.visual" />
+      </div>
+      <div
+        class="lab-shell"
+        :class="$style.composer"
+      >
+        <LabStrategyPicker openPage />
+      </div>
+    </section>
+
+    <LabSection
+      :eyebrow="t('The lab tools')"
+      :title="t('Everything for a strategy in one place')"
+      testid="home-tools"
+    >
+      <LabToolGrid />
+    </LabSection>
+
+    <LabSection
+      band
+      :eyebrow="t('Popular')"
+      :title="t('Top games right now')"
+      :lead="
+        t('The games people play most at the moment. Tap one: AI strategy, a test of your tactic, comparison.')
+      "
+      :linkPath="localePath('/games')"
+      :linkLabel="t('All %s games', [formatNumber(meta.total)])"
+      testid="home-top"
+    >
+      <LabGameRail
+        :games="topGames"
+        ranked
+        hideProvider
+        testid="home-top-rail"
+      />
+    </LabSection>
+
+    <LabSection
+      :eyebrow="t('AI predictor')"
+      :title="t('Predictor: the next 10 rounds')"
+      :lead="
+        t(
+          'History, thousands of runs and the best cash-out for each of the next 10 rounds. Then try the forecast.',
+        )
+      "
+      :linkPath="localePath('/ai-predictor')"
+      :linkLabel="t('All predictors')"
+      testid="home-forecast"
+    >
+      <LabForecast />
+    </LabSection>
+
+    <section :class="$style.band">
+      <div class="lab-shell">
+        <LabDailyTops />
+      </div>
+    </section>
+
+    <LabSection
+      :eyebrow="t('Strategy first')"
+      :title="t('Pick a strategy, get the games')"
+      :lead="
+        t(
+          'Choose a betting system: the lab plays it in every game of its picks and ranks where it reaches the goal most often.',
+        )
+      "
+      :linkPath="localePath('/strategies')"
+      :linkLabel="t('How each strategy works')"
+      testid="home-game-picker"
+    >
+      <LabGamePicker hideProvider />
+    </LabSection>
+
+    <LabSection
+      band
+      :eyebrow="t('RTP rating')"
+      :title="t('Games with the highest RTP')"
+      :lead="t('RTP up to %s: the more a game returns, the longer a strategy lasts.', [topRtp])"
+      :linkPath="localePath('/games?sort=rtp')"
+      :linkLabel="t('View all')"
+      testid="home-rtp"
+    >
+      <LabRtpLegend />
+      <LabGameRail
+        :games="byRtp"
+        hideProvider
+        testid="home-rtp-rail"
+      />
+    </LabSection>
+
+    <LabPageArticle
+      :class="$style.article"
+      :content="content"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+  // The home page in the order a visitor needs it: build a strategy, see every tool, what is played now, the
+  // predictor, today's tops, a strategy first, the RTP rating, then the long read. No block names a brand.
+  import { FEATURED_GAMES, getGameRtp } from '@/data/catalog'
+  import meta from '@/data/catalog-meta.json'
+  import { ALL_TACTICS, LAB_CHECK_SESSIONS } from '@/data/lab'
+  import { getPopular } from '@/data/popular'
+
+  /** Places of the top list. */
+  const TOP = 10
+
+  const { localePath, t } = useLocale()
+  const { formatNumber, formatPercent } = useMarket()
+  const topGames = getPopular(TOP)
+  // The games the lab recommends by RTP, highest first.
+  const byRtp = FEATURED_GAMES.toSorted((left, right) => getGameRtp(right) - getGameRtp(left))
+  const topRtp = formatPercent(byRtp[0] ? getGameRtp(byRtp[0]) : 0, 1)
+  const config = useRuntimeConfig()
+  const content = await usePageContent('index')
+
+  useSeo({
+    content,
+    id: 'index',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        applicationCategory: 'EducationalApplication',
+        name: config.public.siteName,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+        operatingSystem: 'Any',
+      },
+    ],
+  })
+</script>
+
+<style module>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+
+    @media (max-width: 1024px) {
+      gap: 56px;
+    }
+
+    @media (max-width: 600px) {
+      gap: 40px;
+    }
+  }
+
+  .hero {
+    position: relative;
+    display: grid;
+    gap: 32px;
+    overflow-x: clip;
+    padding-top: 48px;
+
+    @media (max-width: 1024px) {
+      gap: 24px;
+      padding-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      gap: 20px;
+      padding-top: 20px;
+    }
+  }
+
+  .heroTop {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+
+  /* The video fades out on every side, so it may overlap the space around it. On one column it lies under the
+     text as a dimmed background, so the heading stays readable. */
+  .visual {
+    justify-self: end;
+    max-width: 520px;
+    margin-block: -72px -56px;
+
+    @media (max-width: 1024px) {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: min(100%, 520px);
+      max-width: none;
+      margin: 0;
+      opacity: 0.45;
+      transform: translateX(-50%);
+    }
+  }
+
+  .heroText {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+
+    h1 {
+      max-width: 17ch;
+      color: var(--lab-text);
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 58ch;
+      color: var(--lab-muted);
+    }
+
+    @media (max-width: 600px) {
+      gap: 14px;
+    }
+  }
+
+  .pill {
+    gap: 10px;
+    min-height: 32px;
+    padding: 0 14px 0 12px;
+    color: var(--lab-text);
+  }
+
+  /* Three numbers of the lab straight on the hero, no box: only hairlines between them. Labels sit on one line,
+     so the numbers stay on one baseline. */
+  .stats {
+    display: flex;
+    margin-top: 6px;
+
+    div {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      gap: 2px;
+      min-width: 0;
+      padding-inline: 28px;
+    }
+
+    div:first-child {
+      padding-left: 0;
+    }
+
+    div + div {
+      border-left: 1px solid var(--lab-line);
+    }
+
+    dd {
+      color: var(--lab-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    div:first-child dd {
+      color: var(--lab-accent);
+    }
+
+    dt {
+      color: var(--lab-muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+
+      div {
+        padding-inline: 12px;
+      }
+
+      dt {
+        white-space: normal;
+      }
+    }
+  }
+
+  .composer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .band {
+    padding-block: 56px;
+    border-block: 1px solid var(--lab-line-soft);
+    background: var(--lab-band);
+
+    @media (max-width: 600px) {
+      padding-block: 36px;
+    }
+  }
+
+  /* The article is a band too: it follows the RTP band without a gap. */
+  .article {
+    margin-top: -72px;
+
+    @media (max-width: 1024px) {
+      margin-top: -56px;
+    }
+
+    @media (max-width: 600px) {
+      margin-top: -40px;
+    }
+  }
+</style>

@@ -1,0 +1,258 @@
+<template>
+  <div
+    ref="rootRef"
+    :class="$style.root"
+    aria-hidden="true"
+  >
+    <!-- The light of the scene spills out of the frame: a gold halo reaching under the heading, slow rays, a flare
+         across the chip and sparks drifting up. One colour, gold, as everywhere on the site. -->
+    <i :class="$style.halo"></i>
+    <i :class="$style.rays"></i>
+    <i :class="$style.flare"></i>
+    <div :class="$style.frame">
+      <video
+        ref="videoRef"
+        :class="$style.video"
+        :poster="`${MEDIA}/hero-poster.webp`"
+        muted
+        loop
+        playsinline
+        disablePictureInPicture
+        preload="metadata"
+        data-testid="hero-video"
+      >
+        <source
+          :src="`${MEDIA}/hero-720.webm`"
+          type="video/webm"
+          media="(max-width: 1024px)"
+        />
+        <source
+          :src="`${MEDIA}/hero-720.mp4`"
+          type="video/mp4"
+          media="(max-width: 1024px)"
+        />
+        <source
+          :src="`${MEDIA}/hero.webm`"
+          type="video/webm"
+        />
+        <source
+          :src="`${MEDIA}/hero.mp4`"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+    <span :class="$style.sparks">
+      <i
+        v-for="spark in SPARKS"
+        :key="spark.id"
+        :style="spark.style"
+      ></i>
+    </span>
+  </div>
+</template>
+
+<script setup lang="ts">
+  // Decorative loop of the home hero: a golden AI chip on a circuit board with a die, casino chips and coins
+  // around it, rendered frame by frame in three.js (10 s, seamless), with its gold light spilling over the hero in
+  // CSS. It plays only while on screen and stays on its poster for visitors who ask for reduced motion.
+  const MEDIA = '/media'
+  const SPARK_COUNT = 22
+
+  /**
+   * Sparks drifting up through the light, the same on the server and in the browser: the place, size, speed and
+   * delay of each one come from its index (golden-ratio steps), not from Math.random.
+   */
+  const SPARKS = Array.from({ length: SPARK_COUNT }, (_, id) => {
+    const step = (id * 0.618_034) % 1
+    const wave = (id * 0.414_214) % 1
+    return {
+      id,
+      style: {
+        '--size': `${2 + Math.round(wave * 3)}px`,
+        animationDelay: `${-(step * 9).toFixed(2)}s`,
+        animationDuration: `${(6 + wave * 6).toFixed(2)}s`,
+        left: `${(-70 + step * 160).toFixed(1)}%`,
+        top: `${(30 + wave * 65).toFixed(1)}%`,
+      },
+    }
+  })
+
+  const rootRef = ref<HTMLElement>()
+  const videoRef = ref<HTMLVideoElement>()
+  let observer: IntersectionObserver | undefined
+
+  async function play(): Promise<void> {
+    try {
+      await videoRef.value?.play()
+    } catch {
+      // Autoplay refused (power saving, data saver): the poster stays.
+    }
+  }
+
+  onMounted(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        play()
+      } else {
+        videoRef.value?.pause()
+      }
+    })
+    if (rootRef.value) {
+      observer.observe(rootRef.value)
+    }
+  })
+
+  onBeforeUnmount(() => observer?.disconnect())
+</script>
+
+<style module>
+  /* The frame of the video fades into the page on every side; the light around it is not clipped. */
+  .root {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    isolation: isolate;
+  }
+
+  .frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    mask-image: radial-gradient(closest-side, #000000 72%, transparent 100%);
+  }
+
+  .video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* A wide gold halo: centred on the chip, it reaches left under the heading and the lead. */
+  .halo {
+    position: absolute;
+    z-index: 0;
+    inset: -40% -30% -40% -120%;
+    background:
+      radial-gradient(ellipse 30% 34% at 70% 50%, rgba(255, 196, 72, 0.34), transparent 70%),
+      radial-gradient(ellipse 58% 46% at 62% 52%, rgba(255, 176, 40, 0.16), transparent 72%);
+    filter: blur(12px);
+    animation: breathe 10s ease-in-out infinite;
+  }
+
+  /* Thin rays turning slowly around the chip, fading out before the edge. */
+  .rays {
+    position: absolute;
+    z-index: 1;
+    inset: -45%;
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 206, 110, 0.13) 0deg 1.6deg,
+      transparent 1.6deg 11deg
+    );
+    mask-image: radial-gradient(closest-side, #000000 18%, rgba(0, 0, 0, 0.5) 42%, transparent 72%);
+    mix-blend-mode: screen;
+    animation: spin 90s linear infinite;
+  }
+
+  /* An anamorphic flare across the chip, stretching under the text. */
+  .flare {
+    position: absolute;
+    z-index: 3;
+    top: 61%;
+    right: -12%;
+    left: -95%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 200, 96, 0.2) 35%,
+      rgba(255, 226, 160, 0.85) 72%,
+      rgba(255, 200, 96, 0.25) 88%,
+      transparent
+    );
+    box-shadow: 0 0 22px 5px rgba(255, 176, 40, 0.22);
+    mix-blend-mode: screen;
+    animation: flare 10s ease-in-out infinite;
+  }
+
+  .sparks {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    i {
+      position: absolute;
+      width: var(--size, 3px);
+      height: var(--size, 3px);
+      border-radius: 999px;
+      background: #ffd36b;
+      box-shadow: 0 0 10px 2px rgba(255, 190, 60, 0.75);
+      opacity: 0;
+      animation: drift linear infinite;
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.72;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes flare {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scaleX(0.9);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes drift {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+
+    15% {
+      opacity: 0.95;
+    }
+
+    80% {
+      opacity: 0.5;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-160px) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .halo,
+    .rays,
+    .flare,
+    .sparks i {
+      animation: none;
+    }
+
+    .sparks {
+      display: none;
+    }
+  }
+</style>

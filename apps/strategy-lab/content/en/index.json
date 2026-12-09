@@ -1,0 +1,41 @@
+{
+  "title": "Casino Strategy Builder: AI Picks the Best Strategy for Any Game",
+  "description": "AI strategy builder for Aviator, Mines, Plinko, Crash, Dice and Roulette: pick a game and get the best strategy, or pick a strategy and get the games.",
+  "h1": "Build the best strategy for any casino game",
+  "lead": "Pick a game and the AI tests every betting system with every bet on thousands of sessions. Or pick a strategy and get the games where it works best. Plus a forecast for the next 10 rounds.",
+  "sections": [
+    {
+      "heading": "How the AI picks a strategy",
+      "body": [
+        "For the game you choose, the AI combines every betting system (Martingale, Fibonacci, D'Alembert, Paroli and more) with every bet of the game: cash-out points, boards, risk levels. Each combination plays 2,000 simulated sessions on the game's real odds.",
+        "The three strategies that reach your goal most often are checked again on 10,000 new sessions, in the game you chose and in its other versions."
+      ]
+    },
+    {
+      "heading": "Strategy first, then the game",
+      "body": [
+        "Already have a favourite system? The game picker plays it in every version of every game and ranks them by how often a session reaches the goal. Versions with a higher return to player rank higher with the same strategy."
+      ]
+    },
+    {
+      "heading": "Top of the day",
+      "body": [
+        "Every day the lab runs the common tactics through all games on the date's seed and publishes the top tactics and top games of the day."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which casino strategy works best?",
+      "answer": "It depends on the game, the bet and the goal. The AI strategy picker tests all of them for your game and shows the three that reach your goal most often."
+    },
+    {
+      "question": "Where do the numbers come from?",
+      "answer": "From simulations on each game's published odds with a seeded generator: the same seed always gives the same result."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes, and there is no sign-up. Everything runs in your browser."
+    }
+  ]
+}

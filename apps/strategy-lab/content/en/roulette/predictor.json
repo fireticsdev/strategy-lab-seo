@@ -1,0 +1,20 @@
+{
+  "title": "Roulette Predictor: Forecast for the Next 10 Spins",
+  "description": "Roulette predictor: plays the next 10 spins 10,000 times for red, dozens and numbers and picks the bet with the best chance to finish in profit.",
+  "h1": "Roulette predictor: the next 10 spins",
+  "lead": "The predictor plays the next 10 spins 10,000 times for every bet and recommends the one with the best chance to finish in profit. Then try it.",
+  "sections": [
+    {
+      "heading": "How the forecast is made",
+      "body": [
+        "History, 10,000 runs of the next 10 spins per bet with your strategy, then the best bet. Each card shows its chance: 18/37, 12/37 or 1/37."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can it predict the next number?",
+      "answer": "No: every spin is random. It picks the bet with the best chance over the next 10 spins."
+    }
+  ]
+}

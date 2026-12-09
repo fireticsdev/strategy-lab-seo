@@ -1,0 +1,20 @@
+{
+  "title": "Fibonacci Betting Strategy: Best Games and Calculator",
+  "description": "Fibonacci betting strategy: the games where it reaches the goal most often, tested on thousands of sessions.",
+  "h1": "Fibonacci strategy: where it works best",
+  "lead": "Bets follow 1, 1, 2, 3, 5, 8… One step up after a loss, two back after a win. The lab finds the games where it reaches your goal most often.",
+  "sections": [
+    {
+      "heading": "How the sequence grows",
+      "body": [
+        "Slower than Martingale: after ten losses in a row the next bet is 89 chips and the run has cost 143."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Fibonacci better than Martingale?",
+      "answer": "Compare them on the same sessions in the analysis below."
+    }
+  ]
+}

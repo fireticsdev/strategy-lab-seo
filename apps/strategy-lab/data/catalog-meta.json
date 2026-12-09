@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-09",
+  "counts": {
+    "original": 12,
+    "casual": 352,
+    "crash": 133,
+    "instant": 1,
+    "slots": 8409,
+    "cards": 184,
+    "roulette": 154,
+    "poker": 31,
+    "craps": 13,
+    "lottery": 106,
+    "live_casino": 25
+  },
+  "providers": 93,
+  "source": "https://api.spinarium5.com/games",
+  "total": 9420
+}

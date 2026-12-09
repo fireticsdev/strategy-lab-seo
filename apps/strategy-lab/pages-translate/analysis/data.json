@@ -1,0 +1,16 @@
+{
+  "en": {
+    "analysis.home_106a": "Home",
+    "analysis.recommende_2d8d": "Recommended games",
+    "analysis.strategy_a_b150": "Strategy analysis",
+    "analysis.tap_a_game_1f2e": "Tap a game: test a strategy on it, let the AI pick one, or compare it.",
+    "analysis.view_all_06ab": "View all"
+  },
+  "ru": {
+    "analysis.home_106a": "Главная",
+    "analysis.recommende_2d8d": "Рекомендуемые",
+    "analysis.strategy_a_b150": "Анализ стратегии",
+    "analysis.tap_a_game_1f2e": "Нажмите на игру: проверьте на ней стратегию, доверьте выбор AI или сравните.",
+    "analysis.view_all_06ab": "Смотреть все"
+  }
+}

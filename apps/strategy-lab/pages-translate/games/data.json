@@ -1,0 +1,18 @@
+{
+  "en": {
+    "games.catalogue_a6f2": "Catalogue",
+    "games.eight_mech_98d7": "Eight mechanics with their own model: every bet of the game, its chance and the market versions.",
+    "games.games_9cfa": "Games",
+    "games.games_in_t_f880": "Games in the lab",
+    "games.home_106a": "Home",
+    "games.lab_models_f46c": "Lab models"
+  },
+  "ru": {
+    "games.catalogue_a6f2": "Каталог",
+    "games.eight_mech_98d7": "Восемь механик со своей моделью: каждая ставка игры, её шанс и версии на рынке.",
+    "games.games_9cfa": "Игры",
+    "games.games_in_t_f880": "Игры в лаборатории",
+    "games.home_106a": "Главная",
+    "games.lab_models_f46c": "Модели лаборатории"
+  }
+}

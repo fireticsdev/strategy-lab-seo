@@ -1,0 +1,68 @@
+{
+  "bn": {
+    "ComponentsAgeGate.no_7fa3": "না"
+  },
+  "cz": {
+    "ComponentsAgeGate.no_7fa3": "Ne"
+  },
+  "de": {
+    "ComponentsAgeGate.no_7fa3": "Nein"
+  },
+  "dk": {
+    "ComponentsAgeGate.no_7fa3": "Nej"
+  },
+  "en": {
+    "ComponentsAgeGate.are_you_s__ba20": "Are you %s or older?",
+    "ComponentsAgeGate.no_7fa3": "No",
+    "ComponentsAgeGate.the_game_o_8895": "The game opens in a real-money casino. Continue only if you are of legal gambling age and online casinos are allowed where you live.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Yes, I am %s+"
+  },
+  "es": {
+    "ComponentsAgeGate.no_7fa3": "No"
+  },
+  "fi": {
+    "ComponentsAgeGate.no_7fa3": "Ei"
+  },
+  "fr": {
+    "ComponentsAgeGate.no_7fa3": "Non"
+  },
+  "hi": {
+    "ComponentsAgeGate.no_7fa3": "नहीं"
+  },
+  "hu": {
+    "ComponentsAgeGate.no_7fa3": "Nem"
+  },
+  "it": {
+    "ComponentsAgeGate.no_7fa3": "No"
+  },
+  "nl": {
+    "ComponentsAgeGate.no_7fa3": "Nee"
+  },
+  "no": {
+    "ComponentsAgeGate.no_7fa3": "Nei"
+  },
+  "pl": {
+    "ComponentsAgeGate.no_7fa3": "Nie"
+  },
+  "pt": {
+    "ComponentsAgeGate.no_7fa3": "Não"
+  },
+  "ro": {
+    "ComponentsAgeGate.no_7fa3": "Nu"
+  },
+  "ru": {
+    "ComponentsAgeGate.are_you_s__ba20": "Вам уже есть %s?",
+    "ComponentsAgeGate.no_7fa3": "Нет",
+    "ComponentsAgeGate.the_game_o_8895": "Игра откроется в казино на реальные деньги. Продолжайте, только если вам уже можно играть и онлайн-казино разрешены там, где вы живёте.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Да, мне есть %s"
+  },
+  "se": {
+    "ComponentsAgeGate.no_7fa3": "Nej"
+  },
+  "si": {
+    "ComponentsAgeGate.no_7fa3": "Ne"
+  },
+  "sk": {
+    "ComponentsAgeGate.no_7fa3": "Nie"
+  }
+}

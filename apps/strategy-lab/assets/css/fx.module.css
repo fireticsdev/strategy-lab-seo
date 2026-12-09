@@ -1,0 +1,64 @@
+/* Shared decor for Strategy Lab, used as `fx.<name>` in :class. Layout and spacing stay in Tailwind classes. */
+.surface {
+  background: var(--lab-surface);
+  box-shadow: var(--lab-lift);
+}
+
+.surfaceHover {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+
+  &:hover {
+    background: var(--lab-surface-2);
+    transform: translateY(-3px);
+  }
+}
+
+.aiBorder {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-main-500) 85%, transparent),
+      color-mix(in srgb, var(--color-main-500) 10%, transparent) 50%,
+      color-mix(in srgb, var(--color-main-500) 35%, transparent)
+    );
+    pointer-events: none;
+    content: '';
+    mask:
+      linear-gradient(#000000 0 0) content-box,
+      linear-gradient(#000000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+.textGradient {
+  background: linear-gradient(105deg, var(--color-main-500), var(--color-main-600));
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.bgAi {
+  background: linear-gradient(100deg, var(--color-main-400), var(--color-main-500));
+}
+
+/* A blueprint dot grid for the page head band; mask it where it should fade. */
+.dotGrid {
+  background-image: radial-gradient(rgba(142, 168, 232, 0.16) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.scrollbarNone {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

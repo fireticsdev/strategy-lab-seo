@@ -1,0 +1,20 @@
+{
+  "title": "Bonus Wagering Calculator: What x35 Really Costs",
+  "description": "Wagering calculator: how much you must bet to clear a bonus and what it costs on average at the RTP of your game.",
+  "h1": "Bonus wagering calculator",
+  "lead": "Enter the bonus, the wagering and the RTP of the game. See how much you must bet and what clearing it costs on average.",
+  "sections": [
+    {
+      "heading": "What wagering means",
+      "body": [
+        "Wagering x35 on a $100 bonus means betting $3,500 before you can withdraw. At 96% RTP that costs $140 on average; at 99%, $35."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does wagering x40 mean?",
+      "answer": "You must bet 40 times the bonus before withdrawing it."
+    }
+  ]
+}

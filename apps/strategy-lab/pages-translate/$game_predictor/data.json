@@ -1,0 +1,18 @@
+{
+  "en": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy for %s",
+    "$game_predictor.for_a_whol_fd23": "For a whole session rather than 10 rounds: the AI picks the betting system and the bet.",
+    "$game_predictor.home_106a": "Home",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Whole session"
+  },
+  "ru": {
+    "$game_predictor.ai_predict_cb16": "AI-предиктор",
+    "$game_predictor.ai_strateg_f46f": "AI-стратегия для %s",
+    "$game_predictor.for_a_whol_fd23": "Для целой сессии, а не 10 раундов: AI подберёт систему ставок и ставку.",
+    "$game_predictor.home_106a": "Главная",
+    "$game_predictor.predictor_5da1": "Предиктор",
+    "$game_predictor.whole_sess_2903": "Вся сессия"
+  }
+}

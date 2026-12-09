@@ -1,0 +1,21 @@
+{
+  "ComponentsGameSelect.any_of_s_c_d005": "Any of %s catalogue games by name or provider",
+  "ComponentsGameSelect.choose_a_g_a1fb": "Choose a game",
+  "ComponentsGameSelect.close_716f": "Close",
+  "ComponentsGameSelect.find_a_gam_eda6": "Find a game",
+  "ComponentsGameSelect.game_lists_12c7": "Game lists",
+  "ComponentsGameSelect.games_9cfa": "Games",
+  "ComponentsGameSelect.highest_rt_623c": "Highest RTP",
+  "ComponentsGameSelect.loading_th_12a6": "Loading the catalogue…",
+  "ComponentsGameSelect.no_games_m_fcf3": "No games match. Try another name or provider.",
+  "ComponentsGameSelect.on_each_ti_0fbe": "On each tile: the RTP of the game",
+  "ComponentsGameSelect.quick_game_e984": "Quick games",
+  "ComponentsGameSelect.random_gam_106d": "Random game",
+  "ComponentsGameSelect.recommende_0aef": "Recommended",
+  "ComponentsGameSelect.s_more_gam_58d0": "%s more games match: type more of the name.",
+  "ComponentsGameSelect.search_s_g_8e82": "Search %s games",
+  "ComponentsGameSelect.slots_a8b7": "Slots",
+  "ComponentsGameSelect.the_catalo_c60e": "The catalogue did not load.",
+  "ComponentsGameSelect.top_now_db74": "Top now",
+  "ComponentsGameSelect.well_known_8998": "Well-known games"
+}

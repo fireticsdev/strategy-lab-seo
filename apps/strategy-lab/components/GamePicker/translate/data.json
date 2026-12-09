@@ -1,0 +1,42 @@
+{
+  "en": {
+    "ComponentsGamePicker.about_10_s_95d8": "About 10 seconds",
+    "ComponentsGamePicker.budget_2f21": "Budget",
+    "ComponentsGamePicker.change_eb39": "Change",
+    "ComponentsGamePicker.find_games_e947": "Find games for this strategy",
+    "ComponentsGamePicker.games_for__d09a": "Games for your strategy",
+    "ComponentsGamePicker.goal_a389": "Goal",
+    "ComponentsGamePicker.reach_the__a3a5": "reach the goal",
+    "ComponentsGamePicker.recommende_0aef": "Recommended",
+    "ComponentsGamePicker.s_of_s_gam_4a8a": "%s of %s games tested · %s sessions played",
+    "ComponentsGamePicker.s_works_be_56a9": "%s works best in %s: %s of sessions reach the goal.",
+    "ComponentsGamePicker.show_all_s_e5d4": "Show all %s games",
+    "ComponentsGamePicker.show_the_t_f05b": "Show the top %s",
+    "ComponentsGamePicker.simulation_45c8": "Simulation: %s sessions per game at its own RTP, the default bet of each game, seed %s.",
+    "ComponentsGamePicker.skip_to_th_b385": "Skip to the result",
+    "ComponentsGamePicker.testing_th_01f2": "Testing the strategy in every game",
+    "ComponentsGamePicker.try_s_in_s_4af8": "Try %s in %s",
+    "ComponentsGamePicker.view_all_g_7758": "View all games",
+    "ComponentsGamePicker.your_strat_7dc1": "Your strategy"
+  },
+  "ru": {
+    "ComponentsGamePicker.about_10_s_95d8": "Около 10 секунд",
+    "ComponentsGamePicker.budget_2f21": "Бюджет",
+    "ComponentsGamePicker.change_eb39": "Изменить",
+    "ComponentsGamePicker.find_games_e947": "Найти игры под стратегию",
+    "ComponentsGamePicker.games_for__d09a": "Игры под вашу стратегию",
+    "ComponentsGamePicker.goal_a389": "Цель",
+    "ComponentsGamePicker.reach_the__a3a5": "доходят до цели",
+    "ComponentsGamePicker.recommende_0aef": "Рекомендуем",
+    "ComponentsGamePicker.s_of_s_gam_4a8a": "Проверено %s из %s игр · сыграно %s сессий",
+    "ComponentsGamePicker.s_works_be_56a9": "%s лучше всего работает в %s: %s сессий доходят до цели.",
+    "ComponentsGamePicker.show_all_s_e5d4": "Показать все %s игр",
+    "ComponentsGamePicker.show_the_t_f05b": "Показать топ-%s",
+    "ComponentsGamePicker.simulation_45c8": "Симуляция: %s сессий на игру с её собственным RTP, базовая ставка каждой игры, зерно %s.",
+    "ComponentsGamePicker.skip_to_th_b385": "Сразу к результату",
+    "ComponentsGamePicker.testing_th_01f2": "Проверяем стратегию в каждой игре",
+    "ComponentsGamePicker.try_s_in_s_4af8": "Опробовать %s в %s",
+    "ComponentsGamePicker.view_all_g_7758": "Смотреть все игры",
+    "ComponentsGamePicker.your_strat_7dc1": "Ваша стратегия"
+  }
+}

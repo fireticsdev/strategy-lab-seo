@@ -1,0 +1,82 @@
+{
+  "bn": {
+    "ComponentsCurrencySwitcher.currency_1af0": "মুদ্রা",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "মুদ্রা খুঁজুন"
+  },
+  "cz": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Měna",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Hledat měnu"
+  },
+  "de": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Währung",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Währung suchen"
+  },
+  "dk": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Søg valuta"
+  },
+  "en": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Currency",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Search currency"
+  },
+  "es": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Moneda",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Buscar moneda"
+  },
+  "fi": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuutta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Hae valuuttaa"
+  },
+  "fr": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Devise",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Rechercher une devise"
+  },
+  "hi": {
+    "ComponentsCurrencySwitcher.currency_1af0": "मुद्रा",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "मुद्रा खोजें"
+  },
+  "hu": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Pénznem",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Pénznem keresése"
+  },
+  "it": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Cerca valuta"
+  },
+  "nl": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Valuta zoeken"
+  },
+  "no": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Søk etter valuta"
+  },
+  "pl": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Waluta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Szukaj waluty"
+  },
+  "pt": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Moeda",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Buscar moeda"
+  },
+  "ro": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Monedă",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Caută moneda"
+  },
+  "ru": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Валюта",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Поиск валюты"
+  },
+  "se": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Sök valuta"
+  },
+  "si": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Valuta",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Poišči valuto"
+  },
+  "sk": {
+    "ComponentsCurrencySwitcher.currency_1af0": "Mena",
+    "ComponentsCurrencySwitcher.search_cur_7fe5": "Hľadať menu"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "en": {
+    "ComponentsTacticSheet.close_716f": "Close",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Pick a game and play",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Play %s with this strategy",
+    "ComponentsTacticSheet.watch_out_c7ff": "Watch out",
+    "ComponentsTacticSheet.what_it_gi_715a": "What it gives"
+  },
+  "ru": {
+    "ComponentsTacticSheet.close_716f": "Закрыть",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Выбрать игру и играть",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Играть в %s по этой стратегии",
+    "ComponentsTacticSheet.watch_out_c7ff": "Осторожно",
+    "ComponentsTacticSheet.what_it_gi_715a": "Что это даёт"
+  }
+}

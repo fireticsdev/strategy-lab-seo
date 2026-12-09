@@ -1,0 +1,20 @@
+{
+  "title": "Dice Strategy: AI Picks the Best Chance and Tactic",
+  "description": "Dice strategy picked by AI: every tactic with payouts from ×2 to ×10 on thousands of sessions, in Dice by Spribe, Hacksaw and the recommended Dice.",
+  "h1": "Dice strategy: let the AI pick it",
+  "lead": "The AI tests every betting system with every payout and compares three Dice versions on the same rolls.",
+  "sections": [
+    {
+      "heading": "Chance and payout",
+      "body": [
+        "The payout is the return divided by the chance: at 97% a 48.5% chance pays ×2, a 9.7% chance pays ×10."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best dice strategy?",
+      "answer": "Run the AI picker above with your budget and goal."
+    }
+  ]
+}

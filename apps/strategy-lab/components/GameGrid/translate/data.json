@@ -1,0 +1,26 @@
+{
+  "en": {
+    "ComponentsGameGrid.cash_out_b_3066": "Cash out before the curve crashes",
+    "ComponentsGameGrid.cash_out_b_da51": "Cash out before the plane flies away",
+    "ComponentsGameGrid.open_safe__e040": "Open safe tiles, avoid the mines",
+    "ComponentsGameGrid.others_s_3600": "others %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Pick a chance, roll under it",
+    "ComponentsGameGrid.recommende_e679": "Recommended %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Red, a dozen or one number",
+    "ComponentsGameGrid.set_a_targ_a99c": "Set a target, the round lands above or below",
+    "ComponentsGameGrid.step_by_st_8b6e": "Step by step, cash out before a trap",
+    "ComponentsGameGrid.the_ball_b_724a": "The ball bounces down to a multiplier"
+  },
+  "ru": {
+    "ComponentsGameGrid.cash_out_b_3066": "Заберите до того, как график рухнет",
+    "ComponentsGameGrid.cash_out_b_da51": "Заберите до того, как самолёт улетит",
+    "ComponentsGameGrid.open_safe__e040": "Открывайте безопасные клетки, обходите мины",
+    "ComponentsGameGrid.others_s_3600": "другие %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Выберите шанс и бросайте ниже него",
+    "ComponentsGameGrid.recommende_e679": "Рекомендуемая %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Красное, дюжина или одно число",
+    "ComponentsGameGrid.set_a_targ_a99c": "Задайте цель — раунд выпадет выше или ниже",
+    "ComponentsGameGrid.step_by_st_8b6e": "Шаг за шагом, заберите до ловушки",
+    "ComponentsGameGrid.the_ball_b_724a": "Шарик скачет вниз к множителю"
+  }
+}

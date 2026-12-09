@@ -1,0 +1,20 @@
+{
+  "title": "Mines Predictor: Forecast for the Next 10 Rounds",
+  "description": "Mines predictor: tests every board over the next 10 rounds 10,000 times and picks the one with the best chance to finish in profit.",
+  "h1": "Mines predictor: the next 10 rounds",
+  "lead": "The predictor tests four boards over the next 10 rounds, 10,000 runs each, and recommends the board with the best chance to finish in profit. Then try it.",
+  "sections": [
+    {
+      "heading": "How the forecast is made",
+      "body": [
+        "History, then 10,000 runs of the next 10 rounds per board with your strategy, then the board with the highest chance to end ahead. Each card shows its chance per round."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Mines predictor show where the mines are?",
+      "answer": "No: mines are placed at random. It picks the board and strategy with the best chance over the next 10 rounds."
+    }
+  ]
+}

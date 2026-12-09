@@ -1,0 +1,20 @@
+{
+  "title": "D'Alembert Strategy: Best Games and Calculator",
+  "description": "D'Alembert strategy: the games where it reaches the goal most often, tested on thousands of sessions.",
+  "h1": "D'Alembert strategy: where it works best",
+  "lead": "Add one chip after a loss, take one away after a win. The lab finds the games where it reaches your goal most often.",
+  "sections": [
+    {
+      "heading": "How it behaves",
+      "body": [
+        "Bets grow by one chip per loss, so a losing run costs far less than with Martingale."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does D'Alembert work best?",
+      "answer": "Run the game picker above with your budget and goal."
+    }
+  ]
+}

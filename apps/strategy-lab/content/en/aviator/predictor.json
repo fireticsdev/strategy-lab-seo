@@ -1,0 +1,31 @@
+{
+  "title": "Aviator Predictor: Forecast for the Next 10 Rounds",
+  "description": "Aviator predictor: reads the history, plays the next 10 rounds 10,000 times for every cash-out and gives the best one with its chance. Then try it.",
+  "h1": "Aviator predictor: the next 10 rounds",
+  "lead": "The predictor reads the history, plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance to finish in profit. Then try the forecast on 10 rounds.",
+  "sections": [
+    {
+      "heading": "How the forecast is made",
+      "body": [
+        "Step one reads the last rounds of the game model. Step two plays the next 10 rounds 10,000 times for ×1.5, ×2, ×3 and ×10 with your strategy. Step three keeps the cash-out with the highest chance to finish the 10 rounds in profit.",
+        "Each of the 10 cards shows the action and its chance: 0.97 ÷ the multiplier."
+      ]
+    },
+    {
+      "heading": "Try the forecast",
+      "body": [
+        "The button plays 10 new rounds with the forecast and shows each result, then the total."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the Aviator predictor work?",
+      "answer": "It computes the chance of every cash-out over the next 10 rounds and recommends the best one. It does not see future multipliers: they are random."
+    },
+    {
+      "question": "Which cash-out does it pick with flat bets?",
+      "answer": "×1.5: seven hits of ten finish ahead, and that happens in about half of all 10-round runs (50.5%)."
+    }
+  ]
+}

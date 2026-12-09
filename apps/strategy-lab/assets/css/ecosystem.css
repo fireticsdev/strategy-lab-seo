@@ -1,0 +1,444 @@
+:root {
+  /* Strategy Lab tokens: midnight navy with one brand colour, gold, in the spirit of CS2 skin sites. Depth comes
+     from tonal steps of the same navy, not from borders or glows:
+     base    = the page
+     band    = a full-width strip behind a section, the page head and the footer
+     surface = a card or a panel; surface-2 = a tile inside a card
+     raised / high = a tint over any of them: controls, hover, active neutral states
+     sunken  = a well: inputs and tracks
+     Colour always means something:
+     accent      = links, active, highlighted and focused states: gold
+     accent-fill = primary actions (try, run, choose, play): a gold button with dark text (--lab-ink)
+     gain (green) = only numbers and charts of a result; never a block background, border or button
+     rarity-*    = the RTP class of a game, from industrial (lowest) to gold (99% and up), like skin rarity
+     sim / data  = virtual model output / platform facts with a source and a date
+     gain / warn / loss = signals: ahead or recommended, risky, not recommended */
+  --lab-base: #080b15;
+  --lab-band: #0c111f;
+  --lab-surface: #121a2c;
+  --lab-surface-2: #19223a;
+  --lab-raised: rgba(142, 168, 232, 0.09);
+  --lab-high: rgba(142, 168, 232, 0.17);
+  --lab-sunken: rgba(2, 4, 10, 0.55);
+  --lab-line: rgba(142, 168, 232, 0.17);
+  --lab-line-soft: rgba(142, 168, 232, 0.09);
+  --lab-text: #f3f6ff;
+  --lab-muted: #9ca8c6;
+  --lab-faint: #6a7699;
+  --lab-accent: #ffc53d;
+  --lab-accent-fill: linear-gradient(180deg, #ffd869 0%, #ffb41f 100%);
+  --lab-accent-soft: rgba(255, 197, 61, 0.12);
+  --lab-accent-line: rgba(255, 197, 61, 0.42);
+  --lab-ink: #1b1200;
+  --lab-rarity-consumer: #b0c3d9;
+  --lab-rarity-industrial: #5e98d9;
+  --lab-rarity-milspec: #4b69ff;
+  --lab-rarity-restricted: #8847ff;
+  --lab-rarity-classified: #d32ce6;
+  --lab-rarity-covert: #eb4b4b;
+  --lab-rarity-gold: #ffc53d;
+  --lab-sim: #5b7cff;
+  --lab-sim-soft: rgba(91, 124, 255, 0.14);
+  --lab-data: #6ea8ee;
+  --lab-data-soft: rgba(110, 168, 238, 0.12);
+  --lab-bust: #8a94b0;
+  --lab-win: #ffc53d;
+  --lab-gain: #3ddc84;
+  --lab-gain-soft: rgba(61, 220, 132, 0.14);
+  --lab-warn: #ff9f1a;
+  --lab-loss: #f05252;
+
+  /* The middle of a data scale (utils/scale.ts): between gain (best third) and loss (worst third). */
+  --lab-mid: #ffd23f;
+  --lab-radius: 16px;
+  --lab-radius-sm: 12px;
+  --lab-radius-lg: 24px;
+  --lab-tap: 48px;
+  --lab-shell: 1272px;
+  --lab-gutter: 24px;
+  --lab-focus: 0 0 0 3px rgba(255, 197, 61, 0.45);
+
+  /* A card lifts with one soft shadow and a hairline of light on its top edge. */
+  --lab-lift: inset 0 1px 0 rgba(180, 200, 255, 0.07), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --lab-glass: linear-gradient(160deg, rgba(160, 185, 245, 0.08), rgba(160, 185, 245, 0.015) 55%);
+  --lab-glass-edge:
+    inset 0 1px 0 rgba(180, 200, 255, 0.14), inset 0 -1px 0 rgba(180, 200, 255, 0.03),
+    0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  --lab-glass-blur: blur(18px) saturate(150%);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --lab-gutter: 16px;
+  }
+}
+
+body {
+  background: var(--lab-base);
+}
+
+/* Gilroy covers Latin and Cyrillic; Hindi and Bengali fall back to the system Noto fonts. */
+html[lang='hi'] body,
+html[lang='bn'] body {
+  font-family: Gilroy, 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--lab-focus);
+}
+
+/* No underline on hover anywhere: links change colour instead. */
+a,
+a:hover {
+  text-decoration: none;
+}
+
+/* A data scale of a comparison (utils/scale.ts): green for the best third, yellow for the middle, red for the worst. */
+[data-scale='high'] {
+  --scale: var(--lab-gain);
+}
+
+[data-scale='mid'] {
+  --scale: var(--lab-mid);
+}
+
+[data-scale='low'] {
+  --scale: var(--lab-loss);
+}
+
+/* Rarity colour of an RTP class (utils/rarity.ts): set data-rarity, read var(--rarity). */
+[data-rarity] {
+  --rarity: var(--lab-rarity-consumer);
+}
+
+[data-rarity='industrial'] {
+  --rarity: var(--lab-rarity-industrial);
+}
+
+[data-rarity='milspec'] {
+  --rarity: var(--lab-rarity-milspec);
+}
+
+[data-rarity='restricted'] {
+  --rarity: var(--lab-rarity-restricted);
+}
+
+[data-rarity='classified'] {
+  --rarity: var(--lab-rarity-classified);
+}
+
+[data-rarity='covert'] {
+  --rarity: var(--lab-rarity-covert);
+}
+
+[data-rarity='gold'] {
+  --rarity: var(--lab-rarity-gold);
+}
+
+/* Align the Brickflow components and the Tailwind ramps with the lab palette. */
+.lab-layout {
+  --color-plain-50: #080b15;
+  --color-plain-100: #0c111f;
+  --color-plain-150: #121a2c;
+  --color-plain-200: #19223a;
+  --color-plain-250: #1f2a45;
+  --color-plain-300: #263351;
+  --color-plain-350: #2d3b5d;
+  --color-plain-400: #35446a;
+  --color-plain-450: #3d4d77;
+  --color-plain-500: #465784;
+  --color-plain-550: #516393;
+  --color-plain-600: #6071a0;
+  --color-plain-650: #6a7699;
+  --color-plain-700: #8491b2;
+  --color-plain-750: #9ca8c6;
+  --color-plain-800: #aeb8d2;
+  --color-plain-850: #c5cde1;
+  --color-plain-900: #d7ddec;
+  --color-plain-925: #e4e9f4;
+  --color-plain-950: #f3f6ff;
+  --color-main-50: #241a04;
+  --color-main-100: #382907;
+  --color-main-200: #5c430c;
+  --color-main-300: #8c6712;
+  --color-main-400: #c7931c;
+  --color-main-500: #ffc53d;
+  --color-main-600: #ffd466;
+  --color-main-650: #ffe08f;
+  color: var(--lab-text);
+  letter-spacing: 0.005em;
+}
+
+/* --- Shared primitives. One look for every page: components compose these instead of redrawing them. --- */
+
+/* The content column. */
+.lab-shell {
+  width: min(100%, var(--lab-shell));
+  margin-inline: auto;
+  padding-inline: var(--lab-gutter);
+}
+
+/* A small uppercase label over a heading. */
+.lab-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lab-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* A card: a tonal surface, no outline. `--hover` lifts it under the pointer. */
+.lab-card {
+  border-radius: var(--lab-radius-lg);
+  background: var(--lab-surface);
+  box-shadow: var(--lab-lift);
+}
+
+.lab-card--hover {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lab-card--hover:hover {
+  background: var(--lab-surface-2);
+  transform: translateY(-2px);
+}
+
+/* An inner page: the head band, then sections and bands at one rhythm. */
+.lab-page {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+@media (max-width: 1024px) {
+  .lab-page {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lab-page {
+    gap: 36px;
+  }
+}
+
+/* A pill with a fact: a number, a class, a state. */
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--lab-raised);
+  color: var(--lab-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.lab-chip--accent {
+  background: var(--lab-accent-soft);
+  color: var(--lab-accent);
+}
+
+/* A pulsing dot: something is counted or running right now. */
+.lab-live {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lab-accent);
+}
+
+.lab-live::after {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: var(--lab-accent);
+  animation: labLive 1.8s ease-out infinite;
+  content: '';
+  opacity: 0.45;
+}
+
+@keyframes labLive {
+  from {
+    opacity: 0.45;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Buttons: gold for the one main action of a block, ghost for everything next to it. */
+.lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 10px;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--lab-accent-fill);
+  color: var(--lab-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 28px -16px rgba(255, 180, 31, 0.75);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.lab-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.lab-btn:active {
+  transform: translateY(0);
+}
+
+.lab-btn--ghost {
+  background: var(--lab-raised);
+  color: var(--lab-text);
+  box-shadow: inset 0 0 0 1px var(--lab-line-soft);
+}
+
+.lab-btn--ghost:hover {
+  background: var(--lab-high);
+  filter: none;
+}
+
+/* A target action takes the whole width of its block. */
+.lab-btn--wide {
+  width: 100%;
+  min-height: 56px;
+}
+
+.lab-btn--sm {
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* The route to Spinarium ("play"): the primary gold button. */
+.lab-spinarium-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 10px;
+  min-height: 56px;
+  width: 100%;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--lab-accent-fill);
+  color: var(--lab-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 28px -16px rgba(255, 180, 31, 0.75);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.lab-spinarium-action:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .lab-spinarium-action {
+    width: 100%;
+  }
+}
+
+.lab-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lab-text);
+  white-space: nowrap;
+}
+
+.lab-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--lab-accent-fill);
+  color: var(--lab-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 480px) {
+  .lab-brand {
+    gap: 8px;
+  }
+
+  .lab-brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.lab-route-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: calc(var(--z-header) + 1);
+  overflow: hidden;
+  height: 3px;
+  background: var(--lab-line);
+}
+
+.lab-route-loading::after {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--lab-accent);
+  animation: labRouteProgress 0.85s ease-in-out infinite alternate;
+  content: '';
+}
+
+@keyframes labRouteProgress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(285%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-live::after {
+    animation: none;
+  }
+}

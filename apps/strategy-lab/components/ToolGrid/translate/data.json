@@ -1,0 +1,30 @@
+{
+  "en": {
+    "ComponentsToolGrid.a_plan_of__38c5": "A plan of 10 bets for the next 10 rounds, with the chance of each one.",
+    "ComponentsToolGrid.ai_predict_cb16": "AI predictor",
+    "ComponentsToolGrid.ai_strateg_148b": "AI strategy picker",
+    "ComponentsToolGrid.every_bett_2167": "Every betting system with every bet of the game on thousands of sessions: the three that fit.",
+    "ComponentsToolGrid.game_compa_9ac2": "Game comparison",
+    "ComponentsToolGrid.how_much_t_2281": "How much to wager for a bonus and what it costs on average.",
+    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, the cost of 100 bets and the best strategy of three games side by side.",
+    "ComponentsToolGrid.s_sessions_6185": "%s sessions of your tactic: chances, the balance chart, other systems.",
+    "ComponentsToolGrid.s_systems__a8ab": "%s systems step by step and the games where each one works best.",
+    "ComponentsToolGrid.strategies_8df3": "Strategies and games for them",
+    "ComponentsToolGrid.strategy_a_b150": "Strategy analysis",
+    "ComponentsToolGrid.wagering_c_1255": "Wagering calculator"
+  },
+  "ru": {
+    "ComponentsToolGrid.a_plan_of__38c5": "План из 10 ставок на следующие 10 раундов с шансом каждой.",
+    "ComponentsToolGrid.ai_predict_cb16": "AI-предиктор",
+    "ComponentsToolGrid.ai_strateg_148b": "AI-подбор стратегии",
+    "ComponentsToolGrid.every_bett_2167": "Каждая система ставок с каждой ставкой игры на тысячах сессий: три лучшие под вашу цель.",
+    "ComponentsToolGrid.game_compa_9ac2": "Сравнение игр",
+    "ComponentsToolGrid.how_much_t_2281": "Сколько нужно поставить для отыгрыша бонуса и во сколько это обходится в среднем.",
+    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, цена 100 ставок и лучшая стратегия трёх игр рядом.",
+    "ComponentsToolGrid.s_sessions_6185": "%s сессий вашей тактики: шансы, график баланса, другие системы.",
+    "ComponentsToolGrid.s_systems__a8ab": "%s систем по шагам и игры, где каждая работает лучше всего.",
+    "ComponentsToolGrid.strategies_8df3": "Стратегии и игры под них",
+    "ComponentsToolGrid.strategy_a_b150": "Анализ стратегии",
+    "ComponentsToolGrid.wagering_c_1255": "Калькулятор вейджера"
+  }
+}

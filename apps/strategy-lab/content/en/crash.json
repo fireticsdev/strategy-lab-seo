@@ -1,0 +1,20 @@
+{
+  "title": "Crash Game Strategy: AI Picks the Cash-Out and Tactic",
+  "description": "Crash game strategy picked by AI: every tactic with every cash-out on thousands of sessions, and the chance of any multiplier.",
+  "h1": "Crash game strategy: let the AI pick it",
+  "lead": "The AI tests every betting system with cash-outs from ×1.5 to ×10 and compares crash games with 97% and 99% return.",
+  "sections": [
+    {
+      "heading": "The chance to reach a multiplier",
+      "body": [
+        "With return R a round reaches ×M with chance R ÷ M: at 99%, ×2 hits in 49.5% of rounds; at 97%, in 48.5%. Over a session that gap shows in how often the goal is reached."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What cash-out is best in a crash game?",
+      "answer": "It depends on the goal and the betting system; the AI picker tests them all."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "en": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s on %s, budget %s, goal %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s of 100 sessions reach the goal in %s and %s of 100 in %s, where the RTP is higher.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s of 100 sessions reach the goal in %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulated sessions per version · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Short answer"
+  },
+  "ru": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s на %s, бюджет %s, цель %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s из 100 сессий доходят до цели в %s и %s из 100 в %s, где RTP выше.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s из 100 сессий доходят до цели в %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s виртуальных сессий на версию · зерно %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Коротко"
+  }
+}

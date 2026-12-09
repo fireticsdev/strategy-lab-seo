@@ -1,0 +1,21 @@
+{
+  "ComponentsStrategyPicker.about_10_s_95d8": "About 10 seconds",
+  "ComponentsStrategyPicker.ai_is_test_5bf4": "AI is testing strategies",
+  "ComponentsStrategyPicker.another_ai_bdeb": "Another AI strategy",
+  "ComponentsStrategyPicker.best_strat_0bed": "Best strategies",
+  "ComponentsStrategyPicker.best_strat_fbd9": "Best strategy",
+  "ComponentsStrategyPicker.bet_in_the_eb6e": "Bet in the game:",
+  "ComponentsStrategyPicker.budget_2f21": "Budget",
+  "ComponentsStrategyPicker.checking_t_605e": "Checking the top 3 on new sessions",
+  "ComponentsStrategyPicker.find_the_b_021e": "Find the best strategy",
+  "ComponentsStrategyPicker.goal_a389": "Goal",
+  "ComponentsStrategyPicker.in_s_s_rtp_746f": "In %s (%s, RTP %s)",
+  "ComponentsStrategyPicker.instructio_39cc": "Instruction",
+  "ComponentsStrategyPicker.leader_so__bfcf": "Leader so far",
+  "ComponentsStrategyPicker.play_a3b3": "Play",
+  "ComponentsStrategyPicker.s_of_s_str_36f6": "%s of %s strategies",
+  "ComponentsStrategyPicker.s_sessions_14e3": "%s sessions played",
+  "ComponentsStrategyPicker.simulation_cdae": "Simulation: %s sessions per strategy in the search, %s in the final check · RTP %s · seed %s",
+  "ComponentsStrategyPicker.skip_to_th_b385": "Skip to the result",
+  "ComponentsStrategyPicker.strategies_ba31": "Strategies tested so far"
+}
