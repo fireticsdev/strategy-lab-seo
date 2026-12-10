@@ -117,6 +117,19 @@ export default defineNuxtConfig({
     },
   },
 
+  // Pages are prerendered and served as files; a page the server renders on request is cached for an hour and
+  // refreshed in the background (errors are not cached). Hashed /_nuxt files are immutable already; public files
+  // keep their names across builds, so browsers reuse them for a day and refresh them in the background for a week.
+  routeRules: {
+    '/**': { swr: 3600 },
+    ...Object.fromEntries(
+      ['/art/**', '/data/**', '/fonts/**', '/icon/**', '/media/**'].map((path) => [
+        path,
+        { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } },
+      ]),
+    ),
+  },
+
   runtimeConfig: {
     contentIndex,
     public: {
