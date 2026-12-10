@@ -7,6 +7,8 @@
     "build": "pnpm --filter strategy-lab build",
     "start": "pnpm --filter strategy-lab start",
     "generate": "pnpm --filter strategy-lab generate",
+    "content-dates": "node scripts/content-dates.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test": "pnpm --filter strategy-lab test",
     "lint": "pnpm --filter \"./apps/**\" --workspace-concurrency=1 --stream lint",
     "lint:fix": "pnpm --filter \"./apps/**\" --parallel --stream lint:fix",

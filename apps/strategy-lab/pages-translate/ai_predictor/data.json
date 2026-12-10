@@ -1,10 +1,142 @@
 {
+  "bn": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "হোম",
+    "ai_predictor.one_game_d016": "একটি গেম",
+    "ai_predictor.predictor__c285": "Predictor পেজ",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "cz": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Domů",
+    "ai_predictor.one_game_d016": "Jedna hra",
+    "ai_predictor.predictor__c285": "Stránky Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "de": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Startseite",
+    "ai_predictor.one_game_d016": "Ein Spiel",
+    "ai_predictor.predictor__c285": "Predictor-Seiten",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "dk": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Hjem",
+    "ai_predictor.one_game_d016": "Et spil",
+    "ai_predictor.predictor__c285": "Predictor-sider",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
   "en": {
     "ai_predictor.ai_predict_cb16": "AI predictor",
-    "ai_predictor.home_106a": "Home"
+    "ai_predictor.home_106a": "Home",
+    "ai_predictor.one_game_d016": "One game",
+    "ai_predictor.predictor__c285": "Predictor pages",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "es": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Inicio",
+    "ai_predictor.one_game_d016": "Un juego",
+    "ai_predictor.predictor__c285": "Páginas de Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "fi": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Etusivu",
+    "ai_predictor.one_game_d016": "Yksi peli",
+    "ai_predictor.predictor__c285": "Predictor-sivut",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "fr": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Accueil",
+    "ai_predictor.one_game_d016": "Un jeu",
+    "ai_predictor.predictor__c285": "Pages Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "hi": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "होम",
+    "ai_predictor.one_game_d016": "एक गेम",
+    "ai_predictor.predictor__c285": "Predictor पेज",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "hu": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Kezdőlap",
+    "ai_predictor.one_game_d016": "Egy játék",
+    "ai_predictor.predictor__c285": "Predictor oldalak",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "it": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Home",
+    "ai_predictor.one_game_d016": "Una partita",
+    "ai_predictor.predictor__c285": "Pagine Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "nl": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Home",
+    "ai_predictor.one_game_d016": "Eén spel",
+    "ai_predictor.predictor__c285": "Predictor-pagina's",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "no": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Hjem",
+    "ai_predictor.one_game_d016": "Ett spill",
+    "ai_predictor.predictor__c285": "Predictor-sider",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "pl": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Strona główna",
+    "ai_predictor.one_game_d016": "Jedna gra",
+    "ai_predictor.predictor__c285": "Strony Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "pt": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Início",
+    "ai_predictor.one_game_d016": "Um jogo",
+    "ai_predictor.predictor__c285": "Páginas do Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "ro": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Acasă",
+    "ai_predictor.one_game_d016": "Un joc",
+    "ai_predictor.predictor__c285": "Pagini Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
   },
   "ru": {
     "ai_predictor.ai_predict_cb16": "AI-предиктор",
-    "ai_predictor.home_106a": "Главная"
+    "ai_predictor.home_106a": "Главная",
+    "ai_predictor.one_game_d016": "Одна игра",
+    "ai_predictor.predictor__c285": "Страницы предикторов",
+    "ai_predictor.s_predicto_7fef": "Предиктор %s"
+  },
+  "se": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Hem",
+    "ai_predictor.one_game_d016": "Ett spel",
+    "ai_predictor.predictor__c285": "Predictor-sidor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "si": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Domov",
+    "ai_predictor.one_game_d016": "Ena igra",
+    "ai_predictor.predictor__c285": "Strani Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "sk": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Domov",
+    "ai_predictor.one_game_d016": "Jedna hra",
+    "ai_predictor.predictor__c285": "Stránky Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
   }
 }

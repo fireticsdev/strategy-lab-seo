@@ -6,10 +6,19 @@ import {
   FEATURED_GAMES,
   getGameRtp,
   getPredictorGame,
+  getPredictorPath,
   PREDICTOR_ORIGINALS,
   toPlayGame,
 } from '../data/catalog'
-import { getDefaultPlan, getLabConfig, getPrimary, getTargetChance, LAB_GAMES, PREDICTOR_GAMES } from '../data/lab'
+import {
+  getDefaultPlan,
+  getLabConfig,
+  getPrimary,
+  getTargetChance,
+  LAB_GAMES,
+  MERGED_PREDICTOR_GAMES,
+  PREDICTOR_GAMES,
+} from '../data/lab'
 import { getDefaultGame, getPopular } from '../data/popular'
 import popular from '../data/popular.json'
 import { getPredictorBets, getRouletteSpot, PLAN_TIERS } from '../data/predictor'
@@ -446,14 +455,19 @@ describe('predictor games', () => {
   })
 
   it('every predictor page plays its own Spinarium Original', () => {
-    expect(PREDICTOR_GAMES.map((id) => getPredictorGame(id)?.alias)).toEqual([
-      'aviaspin',
-      'tower',
-      'tower',
-      'roulette',
-    ])
+    expect(PREDICTOR_GAMES.map((id) => getPredictorGame(id)?.alias)).toEqual(['aviaspin', 'tower'])
+    // Merged landings redirect to the game page; their Original is still forecast on the hub.
+    expect(MERGED_PREDICTOR_GAMES.map((id) => getPredictorGame(id)?.alias)).toEqual(['tower', 'roulette'])
     expect(getPredictorGame('crash')?.alias).toBe('crash')
     expect(getPredictorGame('keno')).toBeUndefined()
+  })
+
+  it('links an Original to its predictor landing, else to the hub', () => {
+    const path = (alias: string): string | undefined => getPredictorPath({ alias })
+    expect(path('aviaspin')).toBe('/aviator/predictor')
+    expect(path('tower')).toBe('/mines/predictor')
+    expect(path('roulette')).toBe('/ai-predictor?game=roulette')
+    expect(path('keno')).toBeUndefined()
   })
 })
 

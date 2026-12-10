@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsNewBadge.new_22af": "নতুন"
+  },
+  "cz": {
+    "ComponentsNewBadge.new_22af": "NOVINKA"
+  },
+  "de": {
+    "ComponentsNewBadge.new_22af": "NEU"
+  },
+  "dk": {
+    "ComponentsNewBadge.new_22af": "NY"
+  },
   "en": {
     "ComponentsNewBadge.new_22af": "NEW"
   },
+  "es": {
+    "ComponentsNewBadge.new_22af": "NUEVO"
+  },
+  "fi": {
+    "ComponentsNewBadge.new_22af": "UUSI"
+  },
+  "fr": {
+    "ComponentsNewBadge.new_22af": "NOUVEAU"
+  },
+  "hi": {
+    "ComponentsNewBadge.new_22af": "नया"
+  },
+  "hu": {
+    "ComponentsNewBadge.new_22af": "ÚJ"
+  },
+  "it": {
+    "ComponentsNewBadge.new_22af": "NUOVO"
+  },
+  "nl": {
+    "ComponentsNewBadge.new_22af": "NIEUW"
+  },
+  "no": {
+    "ComponentsNewBadge.new_22af": "NY"
+  },
+  "pl": {
+    "ComponentsNewBadge.new_22af": "NOWE"
+  },
+  "pt": {
+    "ComponentsNewBadge.new_22af": "NOVO"
+  },
+  "ro": {
+    "ComponentsNewBadge.new_22af": "NOU"
+  },
   "ru": {
     "ComponentsNewBadge.new_22af": "NEW"
+  },
+  "se": {
+    "ComponentsNewBadge.new_22af": "NY"
+  },
+  "si": {
+    "ComponentsNewBadge.new_22af": "NOVO"
+  },
+  "sk": {
+    "ComponentsNewBadge.new_22af": "NOVINKA"
   }
 }

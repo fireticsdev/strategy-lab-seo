@@ -1,8 +1,40 @@
 {
-  "bn": {},
-  "cz": {},
-  "de": {},
-  "dk": {},
+  "bn": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI প্রিডিক্টর",
+    "ComponentsAppHeader.comparison_347c": "তুলনা",
+    "ComponentsAppHeader.comparison_7f7e": "তুলনা: %s গেম",
+    "ComponentsAppHeader.games_9cfa": "গেমস",
+    "ComponentsAppHeader.main_navig_6545": "প্রধান নেভিগেশন",
+    "ComponentsAppHeader.strategies_cffb": "কৌশলসমূহ",
+    "ComponentsAppHeader.wagering_9f0d": "ওয়াগারিং"
+  },
+  "cz": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI prediktor",
+    "ComponentsAppHeader.comparison_347c": "Porovnání",
+    "ComponentsAppHeader.comparison_7f7e": "Porovnání: %s her",
+    "ComponentsAppHeader.games_9cfa": "Hry",
+    "ComponentsAppHeader.main_navig_6545": "Hlavní navigace",
+    "ComponentsAppHeader.strategies_cffb": "Strategie",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "de": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI Prädiktor",
+    "ComponentsAppHeader.comparison_347c": "Vergleich",
+    "ComponentsAppHeader.comparison_7f7e": "Vergleich: %s Spiele",
+    "ComponentsAppHeader.games_9cfa": "Spiele",
+    "ComponentsAppHeader.main_navig_6545": "Hauptnavigation",
+    "ComponentsAppHeader.strategies_cffb": "Strategien",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "dk": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI forudsigelse",
+    "ComponentsAppHeader.comparison_347c": "Sammenligning",
+    "ComponentsAppHeader.comparison_7f7e": "Sammenligning: %s spil",
+    "ComponentsAppHeader.games_9cfa": "Spil",
+    "ComponentsAppHeader.main_navig_6545": "Hovednavigation",
+    "ComponentsAppHeader.strategies_cffb": "Strategier",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
   "en": {
     "ComponentsAppHeader.ai_predict_cb16": "AI predictor",
     "ComponentsAppHeader.comparison_347c": "Comparison",
@@ -10,20 +42,107 @@
     "ComponentsAppHeader.games_9cfa": "Games",
     "ComponentsAppHeader.main_navig_6545": "Main navigation",
     "ComponentsAppHeader.strategies_cffb": "Strategies",
-    "ComponentsAppHeader.strategy_l_8d4c": "Strategy Lab home",
     "ComponentsAppHeader.wagering_9f0d": "Wagering"
   },
-  "es": {},
-  "fi": {},
-  "fr": {},
-  "hi": {},
-  "hu": {},
-  "it": {},
-  "nl": {},
-  "no": {},
-  "pl": {},
-  "pt": {},
-  "ro": {},
+  "es": {
+    "ComponentsAppHeader.ai_predict_cb16": "Predictor IA",
+    "ComponentsAppHeader.comparison_347c": "Comparación",
+    "ComponentsAppHeader.comparison_7f7e": "Comparación: %s juegos",
+    "ComponentsAppHeader.games_9cfa": "Juegos",
+    "ComponentsAppHeader.main_navig_6545": "Navegación principal",
+    "ComponentsAppHeader.strategies_cffb": "Estrategias",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "fi": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI-ennuste",
+    "ComponentsAppHeader.comparison_347c": "Vertailu",
+    "ComponentsAppHeader.comparison_7f7e": "Vertailu: %s peliä",
+    "ComponentsAppHeader.games_9cfa": "Pelit",
+    "ComponentsAppHeader.main_navig_6545": "Päävalikko",
+    "ComponentsAppHeader.strategies_cffb": "Strategiat",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "fr": {
+    "ComponentsAppHeader.ai_predict_cb16": "Prédicteur IA",
+    "ComponentsAppHeader.comparison_347c": "Comparaison",
+    "ComponentsAppHeader.comparison_7f7e": "Comparaison : %s jeux",
+    "ComponentsAppHeader.games_9cfa": "Jeux",
+    "ComponentsAppHeader.main_navig_6545": "Navigation principale",
+    "ComponentsAppHeader.strategies_cffb": "Stratégies",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "hi": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI प्रेडिक्टर",
+    "ComponentsAppHeader.comparison_347c": "तुलना",
+    "ComponentsAppHeader.comparison_7f7e": "तुलना: %s गेम्स",
+    "ComponentsAppHeader.games_9cfa": "गेम्स",
+    "ComponentsAppHeader.main_navig_6545": "मुख्य नेविगेशन",
+    "ComponentsAppHeader.strategies_cffb": "रणनीतियाँ",
+    "ComponentsAppHeader.wagering_9f0d": "वेजरिंग"
+  },
+  "hu": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI előrejelző",
+    "ComponentsAppHeader.comparison_347c": "Összehasonlítás",
+    "ComponentsAppHeader.comparison_7f7e": "Összehasonlítás: %s játék",
+    "ComponentsAppHeader.games_9cfa": "Játékok",
+    "ComponentsAppHeader.main_navig_6545": "Fő navigáció",
+    "ComponentsAppHeader.strategies_cffb": "Stratégiák",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "it": {
+    "ComponentsAppHeader.ai_predict_cb16": "Predittore IA",
+    "ComponentsAppHeader.comparison_347c": "Confronto",
+    "ComponentsAppHeader.comparison_7f7e": "Confronto: %s giochi",
+    "ComponentsAppHeader.games_9cfa": "Giochi",
+    "ComponentsAppHeader.main_navig_6545": "Navigazione principale",
+    "ComponentsAppHeader.strategies_cffb": "Strategie",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "nl": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI voorspeller",
+    "ComponentsAppHeader.comparison_347c": "Vergelijking",
+    "ComponentsAppHeader.comparison_7f7e": "Vergelijking: %s spellen",
+    "ComponentsAppHeader.games_9cfa": "Spellen",
+    "ComponentsAppHeader.main_navig_6545": "Hoofdnavigatie",
+    "ComponentsAppHeader.strategies_cffb": "Strategieën",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "no": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI-prediktor",
+    "ComponentsAppHeader.comparison_347c": "Sammenligning",
+    "ComponentsAppHeader.comparison_7f7e": "Sammenligning: %s spill",
+    "ComponentsAppHeader.games_9cfa": "Spill",
+    "ComponentsAppHeader.main_navig_6545": "Hovednavigasjon",
+    "ComponentsAppHeader.strategies_cffb": "Strategier",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "pl": {
+    "ComponentsAppHeader.ai_predict_cb16": "Predyktor AI",
+    "ComponentsAppHeader.comparison_347c": "Porównanie",
+    "ComponentsAppHeader.comparison_7f7e": "Porównanie: %s gier",
+    "ComponentsAppHeader.games_9cfa": "Gry",
+    "ComponentsAppHeader.main_navig_6545": "Główna nawigacja",
+    "ComponentsAppHeader.strategies_cffb": "Strategie",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "pt": {
+    "ComponentsAppHeader.ai_predict_cb16": "Preditor IA",
+    "ComponentsAppHeader.comparison_347c": "Comparação",
+    "ComponentsAppHeader.comparison_7f7e": "Comparação: %s jogos",
+    "ComponentsAppHeader.games_9cfa": "Jogos",
+    "ComponentsAppHeader.main_navig_6545": "Navegação principal",
+    "ComponentsAppHeader.strategies_cffb": "Estratégias",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "ro": {
+    "ComponentsAppHeader.ai_predict_cb16": "Predicție AI",
+    "ComponentsAppHeader.comparison_347c": "Comparație",
+    "ComponentsAppHeader.comparison_7f7e": "Comparație: %s jocuri",
+    "ComponentsAppHeader.games_9cfa": "Jocuri",
+    "ComponentsAppHeader.main_navig_6545": "Navigare principală",
+    "ComponentsAppHeader.strategies_cffb": "Strategii",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
   "ru": {
     "ComponentsAppHeader.ai_predict_cb16": "AI-предиктор",
     "ComponentsAppHeader.comparison_347c": "Сравнение",
@@ -31,10 +150,33 @@
     "ComponentsAppHeader.games_9cfa": "Игры",
     "ComponentsAppHeader.main_navig_6545": "Основная навигация",
     "ComponentsAppHeader.strategies_cffb": "Стратегии",
-    "ComponentsAppHeader.strategy_l_8d4c": "Главная Strategy Lab",
     "ComponentsAppHeader.wagering_9f0d": "Вейджер"
   },
-  "se": {},
-  "si": {},
-  "sk": {}
+  "se": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI-prediktor",
+    "ComponentsAppHeader.comparison_347c": "Jämförelse",
+    "ComponentsAppHeader.comparison_7f7e": "Jämförelse: %s spel",
+    "ComponentsAppHeader.games_9cfa": "Spel",
+    "ComponentsAppHeader.main_navig_6545": "Huvudnavigering",
+    "ComponentsAppHeader.strategies_cffb": "Strategier",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "si": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI prediktor",
+    "ComponentsAppHeader.comparison_347c": "Primerjava",
+    "ComponentsAppHeader.comparison_7f7e": "Primerjava: %s iger",
+    "ComponentsAppHeader.games_9cfa": "Igre",
+    "ComponentsAppHeader.main_navig_6545": "Glavna navigacija",
+    "ComponentsAppHeader.strategies_cffb": "Strategije",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  },
+  "sk": {
+    "ComponentsAppHeader.ai_predict_cb16": "AI prediktor",
+    "ComponentsAppHeader.comparison_347c": "Porovnanie",
+    "ComponentsAppHeader.comparison_7f7e": "Porovnanie: %s hier",
+    "ComponentsAppHeader.games_9cfa": "Hry",
+    "ComponentsAppHeader.main_navig_6545": "Hlavná navigácia",
+    "ComponentsAppHeader.strategies_cffb": "Stratégie",
+    "ComponentsAppHeader.wagering_9f0d": "Wagering"
+  }
 }

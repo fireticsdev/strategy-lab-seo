@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsSearchField.clear_01bc": "মুছুন"
+  },
+  "cz": {
+    "ComponentsSearchField.clear_01bc": "Vymazat"
+  },
+  "de": {
+    "ComponentsSearchField.clear_01bc": "Löschen"
+  },
+  "dk": {
+    "ComponentsSearchField.clear_01bc": "Ryd"
+  },
   "en": {
     "ComponentsSearchField.clear_01bc": "Clear"
   },
+  "es": {
+    "ComponentsSearchField.clear_01bc": "Borrar"
+  },
+  "fi": {
+    "ComponentsSearchField.clear_01bc": "Tyhjennä"
+  },
+  "fr": {
+    "ComponentsSearchField.clear_01bc": "Effacer"
+  },
+  "hi": {
+    "ComponentsSearchField.clear_01bc": "साफ़ करें"
+  },
+  "hu": {
+    "ComponentsSearchField.clear_01bc": "Törlés"
+  },
+  "it": {
+    "ComponentsSearchField.clear_01bc": "Cancella"
+  },
+  "nl": {
+    "ComponentsSearchField.clear_01bc": "Wissen"
+  },
+  "no": {
+    "ComponentsSearchField.clear_01bc": "Slett"
+  },
+  "pl": {
+    "ComponentsSearchField.clear_01bc": "Wyczyść"
+  },
+  "pt": {
+    "ComponentsSearchField.clear_01bc": "Limpar"
+  },
+  "ro": {
+    "ComponentsSearchField.clear_01bc": "Șterge"
+  },
   "ru": {
     "ComponentsSearchField.clear_01bc": "Очистить"
+  },
+  "se": {
+    "ComponentsSearchField.clear_01bc": "Rensa"
+  },
+  "si": {
+    "ComponentsSearchField.clear_01bc": "Počisti"
+  },
+  "sk": {
+    "ComponentsSearchField.clear_01bc": "Vymazať"
   }
 }

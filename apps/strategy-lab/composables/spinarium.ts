@@ -1,6 +1,6 @@
 // Every link to Spinarium goes through here: 18+ gate, UTM tags, analytics. The gate dialog itself is
 // LabAgeGate in the default layout, driven by the pending link below.
-import { getPageId, SPINARIUM_LOCALES } from '@/data/site'
+import { getPageIdOfPath, SPINARIUM_LOCALES } from '@/data/site'
 
 export interface Spinarium {
   cancel: () => void
@@ -13,6 +13,8 @@ export interface Spinarium {
 }
 
 interface SpinariumLink {
+  /** Alias of the Spinarium game the link opens (the last part of its path). */
+  game: string
   href: string
   pageId: string
   target: string
@@ -20,7 +22,7 @@ interface SpinariumLink {
 
 export function useSpinarium(): Spinarium {
   const config = useRuntimeConfig()
-  const { availableLocale, locale } = useLocale()
+  const { locale } = useLocale()
   const route = useRoute()
   const { track } = useAnalytics()
   const { isAgeConfirmed, restoreAgeConfirmed, setAgeConfirmed } = useAgeGate()
@@ -39,19 +41,13 @@ export function useSpinarium(): Spinarium {
     url.searchParams.set('utm_medium', 'referral')
     url.searchParams.set('utm_campaign', 'seo')
     url.searchParams.set('utm_content', pageId)
+    // The language of the page the visitor came from, so registrations can be split by locale as well as by page.
+    url.searchParams.set('utm_term', locale.value)
     return url.toString()
   }
 
-  function currentPageId(): string {
-    const parts = route.path.split('/').filter(Boolean)
-    if (parts[0] && availableLocale.includes(parts[0])) {
-      parts.shift()
-    }
-    return getPageId(parts.join('/'))
-  }
-
   function go(link: SpinariumLink): void {
-    track({ event: 'spinarium_click', page_id: link.pageId, target: link.target })
+    track({ event: 'spinarium_click', game: link.game, page_id: link.pageId, target: link.target })
     window.open(link.href, '_blank', 'noopener')
   }
 
@@ -59,7 +55,7 @@ export function useSpinarium(): Spinarium {
     if (!canLinkGames.value) {
       return
     }
-    const link = { href: getHref(path, options.pageId), ...options }
+    const link = { game: getGameOfPath(path), href: getHref(path, options.pageId), ...options }
     restoreAgeConfirmed()
     if (isAgeConfirmed.value) {
       go(link)
@@ -83,8 +79,13 @@ export function useSpinarium(): Spinarium {
     getHref,
     open,
     openHere(path, target) {
-      open(path, { pageId: currentPageId(), target })
+      open(path, { pageId: getPageIdOfPath(route.path), target })
     },
     pending,
   }
+}
+
+/** "/game/poggiplay-mines?x=1" → "poggiplay-mines". */
+function getGameOfPath(path: string): string {
+  return path.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? ''
 }

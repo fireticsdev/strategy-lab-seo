@@ -1,4 +1,44 @@
 {
+  "bn": {
+    "$game_index.ai_strateg_bb37": "AI strategy",
+    "$game_index.chance_cal_0388": "Chance calculator",
+    "$game_index.home_106a": "Home",
+    "$game_index.one_round_4792": "One round",
+    "$game_index.pick_the_b_e3d8": "Pick the bet, the tactic and the budget: the lab plays 10,000 sessions and compares versions of the game.",
+    "$game_index.predictor__dd96": "Predictor for %s",
+    "$game_index.run_the_an_dfc0": "Run the analysis",
+    "$game_index.strategy_a_b150": "Strategy analysis"
+  },
+  "cz": {
+    "$game_index.ai_strateg_bb37": "AI strategie",
+    "$game_index.chance_cal_0388": "Kalkulačka šancí",
+    "$game_index.home_106a": "Domů",
+    "$game_index.one_round_4792": "Jedno kolo",
+    "$game_index.pick_the_b_e3d8": "Vyberte sázku, taktiku a rozpočet: laboratoř odehraje 10 000 seancí a porovná verze hry.",
+    "$game_index.predictor__dd96": "Prediktor pro %s",
+    "$game_index.run_the_an_dfc0": "Spustit analýzu",
+    "$game_index.strategy_a_b150": "Analýza strategie"
+  },
+  "de": {
+    "$game_index.ai_strateg_bb37": "AI-Strategie",
+    "$game_index.chance_cal_0388": "Wahrscheinlichkeitsrechner",
+    "$game_index.home_106a": "Startseite",
+    "$game_index.one_round_4792": "Eine Runde",
+    "$game_index.pick_the_b_e3d8": "Wähle den Einsatz, die Taktik und das Budget: Das Lab spielt 10.000 Sitzungen durch und vergleicht die Versionen des Spiels.",
+    "$game_index.predictor__dd96": "Vorhersage für %s",
+    "$game_index.run_the_an_dfc0": "Analyse ausführen",
+    "$game_index.strategy_a_b150": "Strategieanalyse"
+  },
+  "dk": {
+    "$game_index.ai_strateg_bb37": "AI-strategi",
+    "$game_index.chance_cal_0388": "Chanceberegner",
+    "$game_index.home_106a": "Forside",
+    "$game_index.one_round_4792": "Én runde",
+    "$game_index.pick_the_b_e3d8": "Vælg indsats, taktik og budget: laboratoriet afvikler 10.000 sessioner og sammenligner spillets versioner.",
+    "$game_index.predictor__dd96": "Forudsigelse for %s",
+    "$game_index.run_the_an_dfc0": "Kør analysen",
+    "$game_index.strategy_a_b150": "Strategianalyse"
+  },
   "en": {
     "$game_index.ai_strateg_bb37": "AI strategy",
     "$game_index.chance_cal_0388": "Chance calculator",
@@ -9,6 +49,116 @@
     "$game_index.run_the_an_dfc0": "Run the analysis",
     "$game_index.strategy_a_b150": "Strategy analysis"
   },
+  "es": {
+    "$game_index.ai_strateg_bb37": "Estrategia AI",
+    "$game_index.chance_cal_0388": "Calculadora de probabilidades",
+    "$game_index.home_106a": "Inicio",
+    "$game_index.one_round_4792": "Una ronda",
+    "$game_index.pick_the_b_e3d8": "Elige la apuesta, la táctica y el presupuesto: el laboratorio ejecuta 10.000 sesiones y compara las versiones del juego.",
+    "$game_index.predictor__dd96": "Predictor para %s",
+    "$game_index.run_the_an_dfc0": "Ejecutar análisis",
+    "$game_index.strategy_a_b150": "Análisis de estrategia"
+  },
+  "fi": {
+    "$game_index.ai_strateg_bb37": "AI-strategia",
+    "$game_index.chance_cal_0388": "Todennäköisyyslaskin",
+    "$game_index.home_106a": "Etusivu",
+    "$game_index.one_round_4792": "Yksi kierros",
+    "$game_index.pick_the_b_e3d8": "Valitse panos, taktiikka ja budjetti: laboratorio suorittaa 10 000 istuntoa ja vertailee peliversioita.",
+    "$game_index.predictor__dd96": "Ennustaja pelille %s",
+    "$game_index.run_the_an_dfc0": "Suorita analyysi",
+    "$game_index.strategy_a_b150": "Strategia-analyysi"
+  },
+  "fr": {
+    "$game_index.ai_strateg_bb37": "Stratégie IA",
+    "$game_index.chance_cal_0388": "Calculateur de probabilités",
+    "$game_index.home_106a": "Accueil",
+    "$game_index.one_round_4792": "Une manche",
+    "$game_index.pick_the_b_e3d8": "Choisissez la mise, la tactique et le budget : le laboratoire joue 10 000 sessions et compare les versions du jeu.",
+    "$game_index.predictor__dd96": "Prédiction pour %s",
+    "$game_index.run_the_an_dfc0": "Lancer l'analyse",
+    "$game_index.strategy_a_b150": "Analyse de stratégie"
+  },
+  "hi": {
+    "$game_index.ai_strateg_bb37": "AI रणनीति",
+    "$game_index.chance_cal_0388": "संभावना कैलकुलेटर",
+    "$game_index.home_106a": "होम",
+    "$game_index.one_round_4792": "एक राउंड",
+    "$game_index.pick_the_b_e3d8": "दांव, रणनीति और बजट चुनें: लैब 10,000 सत्र खेलती है और खेल के संस्करणों की तुलना करती है।",
+    "$game_index.predictor__dd96": "%s के लिए प्रेडिक्टर",
+    "$game_index.run_the_an_dfc0": "विश्लेषण चलाएं",
+    "$game_index.strategy_a_b150": "रणनीति विश्लेषण"
+  },
+  "hu": {
+    "$game_index.ai_strateg_bb37": "AI stratégia",
+    "$game_index.chance_cal_0388": "Esélykalkulátor",
+    "$game_index.home_106a": "Főoldal",
+    "$game_index.one_round_4792": "Egy kör",
+    "$game_index.pick_the_b_e3d8": "Válaszd ki a tétet, a taktikát és a költségvetést: a labor lefuttat 10 000 menetet, és összehasonlítja a játék verzióit.",
+    "$game_index.predictor__dd96": "Prediktor ehhez: %s",
+    "$game_index.run_the_an_dfc0": "Elemzés futtatása",
+    "$game_index.strategy_a_b150": "Stratégiaelemzés"
+  },
+  "it": {
+    "$game_index.ai_strateg_bb37": "Strategia IA",
+    "$game_index.chance_cal_0388": "Calcolatore di probabilità",
+    "$game_index.home_106a": "Home",
+    "$game_index.one_round_4792": "Un round",
+    "$game_index.pick_the_b_e3d8": "Scegli la puntata, la tattica e il budget: il laboratorio simula 10.000 sessioni e confronta le versioni del gioco.",
+    "$game_index.predictor__dd96": "Predittore per %s",
+    "$game_index.run_the_an_dfc0": "Esegui analisi",
+    "$game_index.strategy_a_b150": "Analisi della strategia"
+  },
+  "nl": {
+    "$game_index.ai_strateg_bb37": "AI-strategie",
+    "$game_index.chance_cal_0388": "Kansberekenaar",
+    "$game_index.home_106a": "Home",
+    "$game_index.one_round_4792": "Eén ronde",
+    "$game_index.pick_the_b_e3d8": "Kies de inzet, tactiek en het budget: het lab speelt 10.000 sessies en vergelijkt de spelversies.",
+    "$game_index.predictor__dd96": "Voorspeller voor %s",
+    "$game_index.run_the_an_dfc0": "Analyse uitvoeren",
+    "$game_index.strategy_a_b150": "Strategieanalyse"
+  },
+  "no": {
+    "$game_index.ai_strateg_bb37": "AI-strategi",
+    "$game_index.chance_cal_0388": "Sjansekalkulator",
+    "$game_index.home_106a": "Hjem",
+    "$game_index.one_round_4792": "Én runde",
+    "$game_index.pick_the_b_e3d8": "Velg innsats, taktikk og budsjett: laboratoriet kjører 10 000 økter og sammenligner spillversjonene.",
+    "$game_index.predictor__dd96": "Prediktor for %s",
+    "$game_index.run_the_an_dfc0": "Kjør analyse",
+    "$game_index.strategy_a_b150": "Strategianalyse"
+  },
+  "pl": {
+    "$game_index.ai_strateg_bb37": "Strategia AI",
+    "$game_index.chance_cal_0388": "Kalkulator szans",
+    "$game_index.home_106a": "Strona główna",
+    "$game_index.one_round_4792": "Jedna runda",
+    "$game_index.pick_the_b_e3d8": "Wybierz zakład, taktykę i budżet: laboratorium rozgrywa 10 000 sesji i porównuje wersje gry.",
+    "$game_index.predictor__dd96": "Predyktor dla %s",
+    "$game_index.run_the_an_dfc0": "Uruchom analizę",
+    "$game_index.strategy_a_b150": "Analiza strategii"
+  },
+  "pt": {
+    "$game_index.ai_strateg_bb37": "Estratégia de IA",
+    "$game_index.chance_cal_0388": "Calculadora de probabilidades",
+    "$game_index.home_106a": "Início",
+    "$game_index.one_round_4792": "Uma rodada",
+    "$game_index.pick_the_b_e3d8": "Escolha a aposta, a tática e o orçamento: o laboratório executa 10.000 sessões e compara as versões do jogo.",
+    "$game_index.predictor__dd96": "Preditores para %s",
+    "$game_index.run_the_an_dfc0": "Executar análise",
+    "$game_index.strategy_a_b150": "Análise de estratégia"
+  },
+  "ro": {
+    "$game_index.ai_strateg_bb37": "Strategie AI",
+    "$game_index.chance_cal_0388": "Calculator de șanse",
+    "$game_index.home_106a": "Acasă",
+    "$game_index.one_round_4792": "O rundă",
+    "$game_index.pick_the_b_e3d8": "Alege miza, tactica și bugetul: laboratorul rulează 10.000 de sesiuni și compară versiunile jocului.",
+    "$game_index.predictor__dd96": "Predicție pentru %s",
+    "$game_index.run_the_an_dfc0": "Rulează analiza",
+    "$game_index.strategy_a_b150": "Analiza strategiei"
+  },
   "ru": {
     "$game_index.ai_strateg_bb37": "AI-стратегия",
     "$game_index.chance_cal_0388": "Калькулятор шансов",
@@ -18,5 +168,35 @@
     "$game_index.predictor__dd96": "Предиктор %s",
     "$game_index.run_the_an_dfc0": "Запустить анализ",
     "$game_index.strategy_a_b150": "Анализ стратегии"
+  },
+  "se": {
+    "$game_index.ai_strateg_bb37": "AI-strategi",
+    "$game_index.chance_cal_0388": "Chanskalkylator",
+    "$game_index.home_106a": "Hem",
+    "$game_index.one_round_4792": "En runda",
+    "$game_index.pick_the_b_e3d8": "Välj insats, taktik och budget: laboratoriet kör 10 000 sessioner och jämför spelversionerna.",
+    "$game_index.predictor__dd96": "Prediktor för %s",
+    "$game_index.run_the_an_dfc0": "Kör analysen",
+    "$game_index.strategy_a_b150": "Strategianalys"
+  },
+  "si": {
+    "$game_index.ai_strateg_bb37": "AI strategija",
+    "$game_index.chance_cal_0388": "Kalkulator možnosti",
+    "$game_index.home_106a": "Domov",
+    "$game_index.one_round_4792": "En krog",
+    "$game_index.pick_the_b_e3d8": "Izberite stavo, taktiko in proračun: laboratorij odigra 10.000 krogov in primerja različice igre.",
+    "$game_index.predictor__dd96": "Napovednik za %s",
+    "$game_index.run_the_an_dfc0": "Zaženi analizo",
+    "$game_index.strategy_a_b150": "Analiza strategije"
+  },
+  "sk": {
+    "$game_index.ai_strateg_bb37": "AI stratégia",
+    "$game_index.chance_cal_0388": "Kalkulačka šancí",
+    "$game_index.home_106a": "Domov",
+    "$game_index.one_round_4792": "Jedno kolo",
+    "$game_index.pick_the_b_e3d8": "Vyberte stávku, taktiku a rozpočet: laboratórium odohrá 10 000 sedení a porovná verzie hry.",
+    "$game_index.predictor__dd96": "Prediktor pre %s",
+    "$game_index.run_the_an_dfc0": "Spustiť analýzu",
+    "$game_index.strategy_a_b150": "Analýza stratégie"
   }
 }

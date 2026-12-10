@@ -33,7 +33,27 @@
         </NuxtLink>
       </template>
       <template #aside>
-        <LabQuickAnswer :game="gameId" />
+        <div
+          v-if="isCalculatorFirst"
+          :class="$style.calculator"
+          data-testid="game-chance-first"
+        >
+          <span
+            class="text-title-2xs"
+            :class="$style.eyebrow"
+          >
+            <BrickIcon
+              name="calculator"
+              class="size-3.5"
+            />
+            {{ t('Chance calculator') }}
+          </span>
+          <LabChanceCalculator :game="gameId" />
+        </div>
+        <LabQuickAnswer
+          v-else
+          :game="gameId"
+        />
       </template>
     </LabPageHead>
     <LabSection
@@ -48,6 +68,10 @@
       "
       testid="game-analysis"
     >
+      <LabQuickAnswer
+        v-if="isCalculatorFirst"
+        :game="gameId"
+      />
       <LabAnalysisWidget
         :game="game"
         lockGame
@@ -55,6 +79,7 @@
       />
     </LabSection>
     <LabSection
+      v-if="!isCalculatorFirst"
       band
       :eyebrow="t('One round')"
       :title="t('Chance calculator')"
@@ -71,8 +96,8 @@
 </template>
 
 <script setup lang="ts">
-  import { getPredictorGame, getPredictorPath } from '@/data/catalog'
-  import { getLabGame, LAB_GAME_IDS, type LabGameId } from '@/data/lab'
+  import { getPredictorGame } from '@/data/catalog'
+  import { CALCULATOR_FIRST_GAMES, getLabGame, LAB_GAME_IDS, type LabGameId, PREDICTOR_GAMES } from '@/data/lab'
 
   definePageMeta({
     key: (route) => route.path,
@@ -89,10 +114,17 @@
 
   const gameId = game.id as LabGameId
   const content = await usePageContent(game.id)
-  // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…).
+  // Odds pages open with the calculator; the short strategy answer then leads the analysis section.
+  const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId)
+  // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
+  // own predictor landing when it has one, else the hub opened on that Original.
   const original = getPredictorGame(game.id)
-  const predictorPath = original && getPredictorPath(original)
-  const predictor = original && predictorPath ? { path: predictorPath, title: original.title } : undefined
+  const predictor = original
+    ? {
+        path: PREDICTOR_GAMES.includes(gameId) ? `/${gameId}/predictor` : `/ai-predictor?game=${original.alias}`,
+        title: original.title,
+      }
+    : undefined
   const breadcrumbs = [
     { name: t('Home'), path: localePath('/') },
     { name: game.title, path: localePath(`/${game.id}`) },
@@ -113,3 +145,30 @@
     ],
   })
 </script>
+
+<style module>
+  /* The calculator as the first screen of an odds page: the same card as the short answer, a gold line on the left. */
+  .calculator {
+    display: grid;
+    gap: 12px;
+    padding: 20px 22px;
+    border-radius: var(--lab-radius-lg);
+    background: var(--lab-surface);
+    box-shadow:
+      inset 3px 0 0 var(--lab-accent),
+      var(--lab-lift);
+
+    @media (max-width: 600px) {
+      padding: 16px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--lab-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>

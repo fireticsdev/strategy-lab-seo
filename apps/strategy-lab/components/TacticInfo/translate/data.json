@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsTacticInfo.how_s_work_de67": "%s কীভাবে কাজ করে"
+  },
+  "cz": {
+    "ComponentsTacticInfo.how_s_work_de67": "Jak funguje %s"
+  },
+  "de": {
+    "ComponentsTacticInfo.how_s_work_de67": "Wie %s funktioniert"
+  },
+  "dk": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hvordan %s fungerer"
+  },
   "en": {
     "ComponentsTacticInfo.how_s_work_de67": "How %s works"
   },
+  "es": {
+    "ComponentsTacticInfo.how_s_work_de67": "Cómo funciona %s"
+  },
+  "fi": {
+    "ComponentsTacticInfo.how_s_work_de67": "Miten %s toimii"
+  },
+  "fr": {
+    "ComponentsTacticInfo.how_s_work_de67": "Comment fonctionne %s"
+  },
+  "hi": {
+    "ComponentsTacticInfo.how_s_work_de67": "%s कैसे काम करता है"
+  },
+  "hu": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hogyan működik a %s"
+  },
+  "it": {
+    "ComponentsTacticInfo.how_s_work_de67": "Come funziona %s"
+  },
+  "nl": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hoe %s werkt"
+  },
+  "no": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hvordan %s fungerer"
+  },
+  "pl": {
+    "ComponentsTacticInfo.how_s_work_de67": "Jak działa %s"
+  },
+  "pt": {
+    "ComponentsTacticInfo.how_s_work_de67": "Como %s funciona"
+  },
+  "ro": {
+    "ComponentsTacticInfo.how_s_work_de67": "Cum funcționează %s"
+  },
   "ru": {
     "ComponentsTacticInfo.how_s_work_de67": "Как работает %s"
+  },
+  "se": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hur %s fungerar"
+  },
+  "si": {
+    "ComponentsTacticInfo.how_s_work_de67": "Kako deluje %s"
+  },
+  "sk": {
+    "ComponentsTacticInfo.how_s_work_de67": "Ako funguje %s"
   }
 }

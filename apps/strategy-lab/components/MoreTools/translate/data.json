@@ -1,10 +1,82 @@
 {
+  "bn": {
+    "ComponentsMoreTools.the_lab_to_098f": "ল্যাবের টুলগুলো",
+    "ComponentsMoreTools.what_else__df91": "ল্যাব আর যা যা করতে পারে"
+  },
+  "cz": {
+    "ComponentsMoreTools.the_lab_to_098f": "Nástroje laboratoře",
+    "ComponentsMoreTools.what_else__df91": "Co dalšího laboratoř umí"
+  },
+  "de": {
+    "ComponentsMoreTools.the_lab_to_098f": "Die Lab-Tools",
+    "ComponentsMoreTools.what_else__df91": "Was das Lab sonst noch kann"
+  },
+  "dk": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-værktøjer",
+    "ComponentsMoreTools.what_else__df91": "Hvad ellers kan laboratoriet?"
+  },
   "en": {
     "ComponentsMoreTools.the_lab_to_098f": "The lab tools",
     "ComponentsMoreTools.what_else__df91": "What else the lab can do"
   },
+  "es": {
+    "ComponentsMoreTools.the_lab_to_098f": "Herramientas del lab",
+    "ComponentsMoreTools.what_else__df91": "Qué más puede hacer el lab"
+  },
+  "fi": {
+    "ComponentsMoreTools.the_lab_to_098f": "Laboratorion työkalut",
+    "ComponentsMoreTools.what_else__df91": "Mitä muuta laboratorio tekee"
+  },
+  "fr": {
+    "ComponentsMoreTools.the_lab_to_098f": "Outils du labo",
+    "ComponentsMoreTools.what_else__df91": "Que peut faire d'autre le labo"
+  },
+  "hi": {
+    "ComponentsMoreTools.the_lab_to_098f": "लैब टूल्स",
+    "ComponentsMoreTools.what_else__df91": "लैब और क्या कर सकता है"
+  },
+  "hu": {
+    "ComponentsMoreTools.the_lab_to_098f": "Labor eszközök",
+    "ComponentsMoreTools.what_else__df91": "Mit tud még a labor"
+  },
+  "it": {
+    "ComponentsMoreTools.the_lab_to_098f": "Strumenti del lab",
+    "ComponentsMoreTools.what_else__df91": "Cos'altro può fare il lab"
+  },
+  "nl": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-tools",
+    "ComponentsMoreTools.what_else__df91": "Wat het lab nog meer kan"
+  },
+  "no": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-verktøy",
+    "ComponentsMoreTools.what_else__df91": "Hva mer kan laboratoriet gjøre"
+  },
+  "pl": {
+    "ComponentsMoreTools.the_lab_to_098f": "Narzędzia laboratorium",
+    "ComponentsMoreTools.what_else__df91": "Co jeszcze potrafi laboratorium"
+  },
+  "pt": {
+    "ComponentsMoreTools.the_lab_to_098f": "Ferramentas do lab",
+    "ComponentsMoreTools.what_else__df91": "O que mais o lab pode fazer"
+  },
+  "ro": {
+    "ComponentsMoreTools.the_lab_to_098f": "Instrumente lab",
+    "ComponentsMoreTools.what_else__df91": "Ce altceva mai poate face laboratorul"
+  },
   "ru": {
     "ComponentsMoreTools.the_lab_to_098f": "Инструменты лаборатории",
     "ComponentsMoreTools.what_else__df91": "Что ещё умеет лаборатория"
+  },
+  "se": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-verktyg",
+    "ComponentsMoreTools.what_else__df91": "Vad mer kan laboratoriet göra"
+  },
+  "si": {
+    "ComponentsMoreTools.the_lab_to_098f": "Orodja laboratorija",
+    "ComponentsMoreTools.what_else__df91": "Kaj še zmore laboratorij"
+  },
+  "sk": {
+    "ComponentsMoreTools.the_lab_to_098f": "Nástroje laboratória",
+    "ComponentsMoreTools.what_else__df91": "Čo ďalšie dokáže laboratórium"
   }
 }

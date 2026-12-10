@@ -6,22 +6,51 @@ import { i18nKey } from './_plugin/i18n-key'
 import { plural } from './_plugin/i18n-plural'
 import { i18nTranslate } from './_plugin/i18n-translate'
 import { getContentIndex } from './data/content-index'
-import { LAB_PAGE_IDS } from './data/lab'
-import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath, LOCALE_NAMES, LOCALES } from './data/site'
+import { LAB_PAGE_IDS, MERGED_PREDICTOR_GAMES } from './data/lab'
+import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath, LOCALE_NAMES, LOCALES, SITE_NAME } from './data/site'
+import { isFlagOn } from './utils/flag'
 
 const currentDir = dirname(fileURLToPath(import.meta.url))
-const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3001').replace(/\/$/, '')
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3001').replace(/\/$/, '')
+/**
+ * Indexing is opened only on the site's own domain: until then pages are noindex, robots.txt blocks crawling and every
+ * response carries X-Robots-Tag (server/plugins/canonical-url.ts). Read at build time: prerendered pages keep the value.
+ */
+const isIndexing = isFlagOn(process.env.NUXT_PUBLIC_INDEXING)
+
+if (isIndexing && !/^https:\/\/(?!localhost|127\.0\.0\.1)[^/]+$/.test(siteUrl)) {
+  throw new Error(
+    `NUXT_PUBLIC_INDEXING is on, so NUXT_PUBLIC_SITE_URL must be the https origin of the site, got "${siteUrl}"`,
+  )
+}
+
+/** Ownership tags for Search Console, Bing Webmaster Tools and Yandex Webmaster, when verified by a meta tag. */
+const verificationMeta = [
+  { content: process.env.NUXT_GOOGLE_SITE_VERIFICATION, name: 'google-site-verification' },
+  { content: process.env.NUXT_BING_SITE_VERIFICATION, name: 'msvalidate.01' },
+  { content: process.env.NUXT_YANDEX_VERIFICATION, name: 'yandex-verification' },
+].filter((tag): tag is { content: string; name: string } => Boolean(tag.content?.trim()))
 
 const contentIndex = Object.fromEntries(
   Object.entries(getContentIndex(join(currentDir, 'content'))).filter(([id]) => LAB_PAGE_IDS.includes(id)),
 )
-// Every page that has English content is built in every locale. Locales without their own content file show the
-// English SEO text with a translated UI and are noindex (see composables/seo.ts); only real translations go to
-// the sitemap and hreflang.
+// Every page that has English content exists in every locale. Only the locales with their own content file are
+// prerendered: they are the indexable pages, in the sitemap and hreflang. The others show the English SEO text under
+// a translated UI, are noindex without a canonical (composables/seo.ts) and are rendered on request (SWR below).
 const prerenderRoutes = Object.entries(contentIndex)
   .filter(([, locales]) => locales.includes(DEFAULT_LOCALE))
-  .flatMap(([id]) => LOCALES.map((locale) => getLocalizedPath(id, locale)))
+  .flatMap(([id, locales]) => locales.map((locale) => getLocalizedPath(id, locale)))
 const prerenderSet = new Set(prerenderRoutes)
+
+/** Old predictor landings merged into their game page, in every locale: a permanent redirect keeps any link. */
+const mergedPredictorRedirects = Object.fromEntries(
+  MERGED_PREDICTOR_GAMES.flatMap((game) =>
+    LOCALES.map((locale) => [
+      getLocalizedPath(`${game}/predictor`, locale),
+      { redirect: { statusCode: 301, to: getLocalizedPath(game, locale) } },
+    ]),
+  ),
+)
 
 /** i18n-micro adds every locale variant of a prerendered route; keep only pages that exist. */
 function isMissingLocalizedPage(path: string): boolean {
@@ -35,11 +64,12 @@ function isMissingLocalizedPage(path: string): boolean {
 export default defineNuxtConfig({
   app: {
     head: {
-      link: [{ href: '/favicon.svg', rel: 'icon', type: 'image/svg+xml' }],
+      link: [{ href: '/probaframe-mark.png', rel: 'icon', sizes: '192x192', type: 'image/png' }],
       meta: [
         { charset: 'utf-8' },
         { content: 'width=device-width, initial-scale=1, viewport-fit=cover', name: 'viewport' },
         { content: '#0d0f15', name: 'theme-color' },
+        ...verificationMeta,
       ],
     },
   },
@@ -110,6 +140,11 @@ export default defineNuxtConfig({
   ],
 
   nitro: {
+    // The SWR cache of the prerenderer (and of `nuxt dev`) lives in memory. On disk (node_modules/.cache) it outlived
+    // the build, so a new build could write pages rendered by the previous one for up to an hour.
+    devStorage: {
+      cache: { driver: 'memory' },
+    },
     prerender: {
       crawlLinks: false,
       ignore: [isMissingLocalizedPage],
@@ -122,6 +157,7 @@ export default defineNuxtConfig({
   // keep their names across builds, so browsers reuse them for a day and refresh them in the background for a week.
   routeRules: {
     '/**': { swr: 3600 },
+    ...mergedPredictorRedirects,
     ...Object.fromEntries(
       ['/art/**', '/data/**', '/fonts/**', '/icon/**', '/media/**'].map((path) => [
         path,
@@ -132,13 +168,16 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     contentIndex,
+    /** IndexNow key: served at /<key>.txt (server/plugins/canonical-url.ts), used by scripts/indexnow.mjs. */
+    indexNowKey: process.env.NUXT_INDEX_NOW_KEY ?? '',
     public: {
       contentLocales: contentIndex,
       gtmId: process.env.NUXT_PUBLIC_GTM_ID ?? '',
-      siteName: 'Strategy Lab',
+      indexing: isIndexing,
+      siteName: SITE_NAME,
       siteUrl,
-      spinariumApiUrl: process.env.NUXT_PUBLIC_SPINARIUM_API_URL ?? 'https://api.spinarium5.com',
-      spinariumUrl: process.env.NUXT_PUBLIC_SPINARIUM_URL ?? 'https://spinarium5.com',
+      spinariumApiUrl: process.env.NUXT_PUBLIC_SPINARIUM_API_URL || 'https://api.spinarium5.com',
+      spinariumUrl: process.env.NUXT_PUBLIC_SPINARIUM_URL || 'https://spinarium5.com',
     },
   },
 

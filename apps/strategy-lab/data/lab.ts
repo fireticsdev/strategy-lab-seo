@@ -261,7 +261,22 @@ export const LAB_GAME_IDS: LabGameId[] = [
   'dice',
   'roulette',
 ]
-export const PREDICTOR_GAMES: LabGameId[] = ['aviator', 'mines', 'chicken-road', 'roulette']
+/**
+ * Games with a predictor landing (`/<game>/predictor`), linked from the game page, the hub, the footer and the game
+ * sheet. Chicken Road and Roulette had one too; they were merged into their game pages (301 in nuxt.config).
+ */
+export const PREDICTOR_GAMES: LabGameId[] = ['aviator', 'mines']
+/**
+ * Game pages whose first screen is the one-round chance calculator instead of the short strategy answer: the main
+ * search intent there is the odds of a round (crash odds, mines probability, plinko probability per slot).
+ */
+export const CALCULATOR_FIRST_GAMES: LabGameId[] = ['crash', 'mines', 'plinko']
+
+/** Predictor landings merged into the game page: their old URLs redirect there. */
+export const MERGED_PREDICTOR_GAMES: LabGameId[] = ['chicken-road', 'roulette']
+
+/** Pages that exist but have nothing to rank for (an empty comparison list): noindex and not in the sitemap. */
+export const NOINDEX_PAGE_IDS: string[] = ['compare']
 
 /** Every page of the site. Content files for other ids are ignored: not prerendered, not in the sitemap. */
 export const LAB_PAGE_IDS: string[] = [
@@ -276,6 +291,7 @@ export const LAB_PAGE_IDS: string[] = [
   'compare',
   'ai-predictor',
   'wagering-calculator',
+  'methodology',
 ]
 
 export interface LabPlan {

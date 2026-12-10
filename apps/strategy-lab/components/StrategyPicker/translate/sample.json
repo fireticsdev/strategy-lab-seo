@@ -12,10 +12,11 @@
   "ComponentsStrategyPicker.in_s_s_rtp_746f": "In %s (%s, RTP %s)",
   "ComponentsStrategyPicker.instructio_39cc": "Instruction",
   "ComponentsStrategyPicker.leader_so__bfcf": "Leader so far",
-  "ComponentsStrategyPicker.play_a3b3": "Play",
+  "ComponentsStrategyPicker.play_s_4b44": "Play %s",
   "ComponentsStrategyPicker.s_of_s_str_36f6": "%s of %s strategies",
   "ComponentsStrategyPicker.s_sessions_14e3": "%s sessions played",
   "ComponentsStrategyPicker.simulation_cdae": "Simulation: %s sessions per strategy in the search, %s in the final check · RTP %s · seed %s",
   "ComponentsStrategyPicker.skip_to_th_b385": "Skip to the result",
-  "ComponentsStrategyPicker.strategies_ba31": "Strategies tested so far"
+  "ComponentsStrategyPicker.strategies_ba31": "Strategies tested so far",
+  "ComponentsStrategyPicker.the_button_fb08": "The button opens %s, a similar game at RTP %s. The numbers above are for %s at RTP %s."
 }

@@ -1,10 +1,130 @@
 {
+  "bn": {
+    "ComponentsBandChart.8_of_10_se_605d": "১০টির মধ্যে ৮টি সেশন ব্যান্ডের ভিতরে",
+    "ComponentsBandChart.by_rtp_alo_6c19": "শুধুমাত্র RTP অনুযায়ী: %s",
+    "ComponentsBandChart.how_the_ba_4526": "%s রাউন্ডে ব্যাঙ্করোল যেভাবে পরিবর্তিত হয়েছে",
+    "ComponentsBandChart.median_ses_470c": "মিডিয়ান সেশন: %s",
+    "ComponentsBandChart.round_s_7628": "রাউন্ড %s",
+    "ComponentsBandChart.start_s_6e0c": "শুরু: %s"
+  },
+  "cz": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 z 10 relací uvnitř pásma",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Podle samotného RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Jak se bankroll pohyboval během %s kol",
+    "ComponentsBandChart.median_ses_470c": "Mediánová relace: %s",
+    "ComponentsBandChart.round_s_7628": "kolo %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "de": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 von 10 Sitzungen innerhalb des Bereichs",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Nach RTP allein: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Wie sich die Bankroll über %s Runden entwickelt hat",
+    "ComponentsBandChart.median_ses_470c": "Median-Sitzung: %s",
+    "ComponentsBandChart.round_s_7628": "Runde %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "dk": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 ud af 10 sessioner inden for båndet",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Kun ifølge RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Hvordan bankrollen bevægede sig over %s runder",
+    "ComponentsBandChart.median_ses_470c": "Median session: %s",
+    "ComponentsBandChart.round_s_7628": "runde %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
   "en": {
     "ComponentsBandChart.8_of_10_se_605d": "8 of 10 sessions inside the band",
     "ComponentsBandChart.by_rtp_alo_6c19": "By RTP alone: %s",
     "ComponentsBandChart.how_the_ba_4526": "How the bankroll moved over %s rounds",
     "ComponentsBandChart.median_ses_470c": "Median session: %s",
     "ComponentsBandChart.round_s_7628": "round %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "es": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 de 10 sesiones dentro de la banda",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Solo por RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Cómo se movió el bankroll durante %s rondas",
+    "ComponentsBandChart.median_ses_470c": "Sesión mediana: %s",
+    "ComponentsBandChart.round_s_7628": "ronda %s",
+    "ComponentsBandChart.start_s_6e0c": "Inicio: %s"
+  },
+  "fi": {
+    "ComponentsBandChart.8_of_10_se_605d": "8/10 istunnosta vyöhykkeen sisällä",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Pelkän RTP:n mukaan: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Miten pelikassa liikkui %s kierroksen aikana",
+    "ComponentsBandChart.median_ses_470c": "Mediaani-istunto: %s",
+    "ComponentsBandChart.round_s_7628": "kierros %s",
+    "ComponentsBandChart.start_s_6e0c": "Alku: %s"
+  },
+  "fr": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 sessions sur 10 dans la bande",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Selon le RTP seul : %s",
+    "ComponentsBandChart.how_the_ba_4526": "Évolution de la bankroll sur %s tours",
+    "ComponentsBandChart.median_ses_470c": "Session médiane : %s",
+    "ComponentsBandChart.round_s_7628": "tour %s",
+    "ComponentsBandChart.start_s_6e0c": "Début : %s"
+  },
+  "hi": {
+    "ComponentsBandChart.8_of_10_se_605d": "10 में से 8 सत्र बैंड के भीतर",
+    "ComponentsBandChart.by_rtp_alo_6c19": "केवल RTP के आधार पर: %s",
+    "ComponentsBandChart.how_the_ba_4526": "%s राउंड में बैंकरोल में बदलाव",
+    "ComponentsBandChart.median_ses_470c": "मेडियन सत्र: %s",
+    "ComponentsBandChart.round_s_7628": "राउंड %s",
+    "ComponentsBandChart.start_s_6e0c": "शुरुआत: %s"
+  },
+  "hu": {
+    "ComponentsBandChart.8_of_10_se_605d": "10-ből 8 munkamenet a sávon belül",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Csak RTP alapján: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Hogyan változott a bankroll %s kör alatt",
+    "ComponentsBandChart.median_ses_470c": "Medián munkamenet: %s",
+    "ComponentsBandChart.round_s_7628": "%s. kör",
+    "ComponentsBandChart.start_s_6e0c": "Kezdés: %s"
+  },
+  "it": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 sessioni su 10 all'interno della banda",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Solo per RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Come si è mosso il bankroll durante %s round",
+    "ComponentsBandChart.median_ses_470c": "Sessione mediana: %s",
+    "ComponentsBandChart.round_s_7628": "round %s",
+    "ComponentsBandChart.start_s_6e0c": "Inizio: %s"
+  },
+  "nl": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 van de 10 sessies binnen de band",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Op basis van RTP alleen: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Hoe de bankroll bewoog over %s rondes",
+    "ComponentsBandChart.median_ses_470c": "Mediaan sessie: %s",
+    "ComponentsBandChart.round_s_7628": "ronde %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "no": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 av 10 økter innenfor båndet",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Kun basert på RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Hvordan bankrollen beveget seg over %s runder",
+    "ComponentsBandChart.median_ses_470c": "Medianøkt: %s",
+    "ComponentsBandChart.round_s_7628": "runde %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "pl": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 z 10 sesji wewnątrz pasma",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Według samego RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Jak zmieniał się bankroll w ciągu %s rund",
+    "ComponentsBandChart.median_ses_470c": "Sesja medianowa: %s",
+    "ComponentsBandChart.round_s_7628": "runda %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "pt": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 de 10 sessões dentro da banda",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Apenas pelo RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Como o bankroll se moveu ao longo de %s rodadas",
+    "ComponentsBandChart.median_ses_470c": "Sessão mediana: %s",
+    "ComponentsBandChart.round_s_7628": "rodada %s",
+    "ComponentsBandChart.start_s_6e0c": "Início: %s"
+  },
+  "ro": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 din 10 sesiuni în interiorul benzii",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Doar conform RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Cum a evoluat bankroll-ul pe parcursul a %s runde",
+    "ComponentsBandChart.median_ses_470c": "Sesiune mediană: %s",
+    "ComponentsBandChart.round_s_7628": "runda %s",
     "ComponentsBandChart.start_s_6e0c": "Start: %s"
   },
   "ru": {
@@ -14,5 +134,29 @@
     "ComponentsBandChart.median_ses_470c": "Медианная сессия: %s",
     "ComponentsBandChart.round_s_7628": "раунд %s",
     "ComponentsBandChart.start_s_6e0c": "Старт: %s"
+  },
+  "se": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 av 10 sessioner inom bandet",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Enligt RTP enbart: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Hur bankrullen rörde sig över %s rundor",
+    "ComponentsBandChart.median_ses_470c": "Median-session: %s",
+    "ComponentsBandChart.round_s_7628": "runda %s",
+    "ComponentsBandChart.start_s_6e0c": "Start: %s"
+  },
+  "si": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 od 10 sej znotraj pasu",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Samo po RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Kako se je bankroll premikal skozi %s krogov",
+    "ComponentsBandChart.median_ses_470c": "Mediana seja: %s",
+    "ComponentsBandChart.round_s_7628": "krog %s",
+    "ComponentsBandChart.start_s_6e0c": "Začetek: %s"
+  },
+  "sk": {
+    "ComponentsBandChart.8_of_10_se_605d": "8 z 10 relácií vo vnútri pásma",
+    "ComponentsBandChart.by_rtp_alo_6c19": "Podľa samotného RTP: %s",
+    "ComponentsBandChart.how_the_ba_4526": "Ako sa bankroll pohyboval počas %s kôl",
+    "ComponentsBandChart.median_ses_470c": "Mediánová relácia: %s",
+    "ComponentsBandChart.round_s_7628": "kolo %s",
+    "ComponentsBandChart.start_s_6e0c": "Štart: %s"
   }
 }

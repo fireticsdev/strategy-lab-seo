@@ -1,4 +1,52 @@
 {
+  "bn": {
+    "ComponentsGameGrid.cash_out_b_3066": "কার্ভ ক্র্যাশ হওয়ার আগেই ক্যাশ আউট করুন",
+    "ComponentsGameGrid.cash_out_b_da51": "প্লেন উড়ে যাওয়ার আগেই ক্যাশ আউট করুন",
+    "ComponentsGameGrid.open_safe__e040": "সেফ টাইলস খুলুন, মাইন এড়িয়ে চলুন",
+    "ComponentsGameGrid.others_s_3600": "অন্যান্য %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "একটি চান্স বেছে নিন, তার নিচে রোল করুন",
+    "ComponentsGameGrid.recommende_e679": "সুপারিশকৃত %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "লাল, ডজন বা একটি নম্বর",
+    "ComponentsGameGrid.set_a_targ_a99c": "টার্গেট সেট করুন, রাউন্ডটি উপরে বা নিচে ল্যান্ড করে",
+    "ComponentsGameGrid.step_by_st_8b6e": "ধাপে ধাপে, ফাঁদে পড়ার আগে ক্যাশ আউট করুন",
+    "ComponentsGameGrid.the_ball_b_724a": "বলটি বাউন্স করে একটি মাল্টিপ্লায়ারে এসে থামে"
+  },
+  "cz": {
+    "ComponentsGameGrid.cash_out_b_3066": "Vyberte výhru, než se křivka zhroutí",
+    "ComponentsGameGrid.cash_out_b_da51": "Vyberte výhru, než letadlo odletí",
+    "ComponentsGameGrid.open_safe__e040": "Otevírejte bezpečná políčka, vyhněte se minám",
+    "ComponentsGameGrid.others_s_3600": "ostatní %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Zvolte šanci, hoďte méně",
+    "ComponentsGameGrid.recommende_e679": "Doporučeno %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Červená, tucet nebo jedno číslo",
+    "ComponentsGameGrid.set_a_targ_a99c": "Nastavte cíl, kolo skončí nad nebo pod",
+    "ComponentsGameGrid.step_by_st_8b6e": "Krok za krokem, vyberte výhru před pastí",
+    "ComponentsGameGrid.the_ball_b_724a": "Míček poskakuje dolů k násobiteli"
+  },
+  "de": {
+    "ComponentsGameGrid.cash_out_b_3066": "Auszahlen, bevor die Kurve abstürzt",
+    "ComponentsGameGrid.cash_out_b_da51": "Auszahlen, bevor das Flugzeug wegfliegt",
+    "ComponentsGameGrid.open_safe__e040": "Sichere Kacheln öffnen, Minen vermeiden",
+    "ComponentsGameGrid.others_s_3600": "andere %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Wähle eine Chance, würfle darunter",
+    "ComponentsGameGrid.recommende_e679": "Empfohlen %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rot, ein Dutzend oder eine Zahl",
+    "ComponentsGameGrid.set_a_targ_a99c": "Ziel setzen, die Runde landet darüber oder darunter",
+    "ComponentsGameGrid.step_by_st_8b6e": "Schritt für Schritt, auszahlen vor der Falle",
+    "ComponentsGameGrid.the_ball_b_724a": "Der Ball springt hinunter zu einem Multiplikator"
+  },
+  "dk": {
+    "ComponentsGameGrid.cash_out_b_3066": "Cash out før kurven crasher",
+    "ComponentsGameGrid.cash_out_b_da51": "Cash out før flyet flyver væk",
+    "ComponentsGameGrid.open_safe__e040": "Åbn sikre felter, undgå miner",
+    "ComponentsGameGrid.others_s_3600": "andre %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Vælg en chance, rul under den",
+    "ComponentsGameGrid.recommende_e679": "Anbefalet %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rød, et dusin eller et tal",
+    "ComponentsGameGrid.set_a_targ_a99c": "Sæt et mål, runden lander over eller under",
+    "ComponentsGameGrid.step_by_st_8b6e": "Skridt for skridt, cash out før en fælde",
+    "ComponentsGameGrid.the_ball_b_724a": "Bolden hopper ned til en multiplikator"
+  },
   "en": {
     "ComponentsGameGrid.cash_out_b_3066": "Cash out before the curve crashes",
     "ComponentsGameGrid.cash_out_b_da51": "Cash out before the plane flies away",
@@ -11,6 +59,138 @@
     "ComponentsGameGrid.step_by_st_8b6e": "Step by step, cash out before a trap",
     "ComponentsGameGrid.the_ball_b_724a": "The ball bounces down to a multiplier"
   },
+  "es": {
+    "ComponentsGameGrid.cash_out_b_3066": "Retira antes de que la curva choque",
+    "ComponentsGameGrid.cash_out_b_da51": "Retira antes de que el avión se vaya",
+    "ComponentsGameGrid.open_safe__e040": "Abre casillas seguras, evita las minas",
+    "ComponentsGameGrid.others_s_3600": "otros %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Elige una oportunidad, tira por debajo",
+    "ComponentsGameGrid.recommende_e679": "Recomendado %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rojo, una docena o un número",
+    "ComponentsGameGrid.set_a_targ_a99c": "Define un objetivo, la ronda cae arriba o abajo",
+    "ComponentsGameGrid.step_by_st_8b6e": "Paso a paso, retira antes de una trampa",
+    "ComponentsGameGrid.the_ball_b_724a": "La bola rebota hacia abajo hasta un multiplicador"
+  },
+  "fi": {
+    "ComponentsGameGrid.cash_out_b_3066": "Kotiuta ennen kuin käyrä romahtaa",
+    "ComponentsGameGrid.cash_out_b_da51": "Kotiuta ennen kuin lentokone lentää pois",
+    "ComponentsGameGrid.open_safe__e040": "Avaa turvallisia ruutuja, vältä miinoja",
+    "ComponentsGameGrid.others_s_3600": "muut %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Valitse mahdollisuus, heitä alle",
+    "ComponentsGameGrid.recommende_e679": "Suositeltu %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Punainen, tusina tai yksi numero",
+    "ComponentsGameGrid.set_a_targ_a99c": "Aseta tavoite, kierros laskeutuu yli tai alle",
+    "ComponentsGameGrid.step_by_st_8b6e": "Askel askeleelta, kotiuta ennen ansaa",
+    "ComponentsGameGrid.the_ball_b_724a": "Pallo pomppii alas kertoimeen"
+  },
+  "fr": {
+    "ComponentsGameGrid.cash_out_b_3066": "Encaissez avant que la courbe ne s'effondre",
+    "ComponentsGameGrid.cash_out_b_da51": "Encaissez avant que l'avion ne s'envole",
+    "ComponentsGameGrid.open_safe__e040": "Ouvrez les tuiles sûres, évitez les mines",
+    "ComponentsGameGrid.others_s_3600": "autres %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Choisissez une chance, roulez en dessous",
+    "ComponentsGameGrid.recommende_e679": "Recommandé %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rouge, une douzaine ou un numéro",
+    "ComponentsGameGrid.set_a_targ_a99c": "Fixez un objectif, le tour atterrit au-dessus ou en dessous",
+    "ComponentsGameGrid.step_by_st_8b6e": "Étape par étape, encaissez avant un piège",
+    "ComponentsGameGrid.the_ball_b_724a": "La balle rebondit vers le bas jusqu'à un multiplicateur"
+  },
+  "hi": {
+    "ComponentsGameGrid.cash_out_b_3066": "कर्व क्रैश होने से पहले कैश आउट करें",
+    "ComponentsGameGrid.cash_out_b_da51": "प्लेन के उड़ जाने से पहले कैश आउट करें",
+    "ComponentsGameGrid.open_safe__e040": "सुरक्षित टाइलें खोलें, माइन्स से बचें",
+    "ComponentsGameGrid.others_s_3600": "अन्य %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "एक मौका चुनें, उससे नीचे रोल करें",
+    "ComponentsGameGrid.recommende_e679": "अनुशंसित %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "लाल, दर्जन या एक नंबर",
+    "ComponentsGameGrid.set_a_targ_a99c": "लक्ष्य निर्धारित करें, राउंड ऊपर या नीचे लैंड करता है",
+    "ComponentsGameGrid.step_by_st_8b6e": "कदम दर कदम, जाल में फंसने से पहले कैश आउट करें",
+    "ComponentsGameGrid.the_ball_b_724a": "गेंद बाउंस होकर नीचे एक मल्टीप्लायर तक जाती है"
+  },
+  "hu": {
+    "ComponentsGameGrid.cash_out_b_3066": "Vedd ki, mielőtt a görbe összeomlik",
+    "ComponentsGameGrid.cash_out_b_da51": "Vedd ki, mielőtt a repülő elrepül",
+    "ComponentsGameGrid.open_safe__e040": "Nyiss biztonságos mezőket, kerüld el az aknákat",
+    "ComponentsGameGrid.others_s_3600": "egyéb %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Válassz esélyt, dobj alatta",
+    "ComponentsGameGrid.recommende_e679": "Ajánlott %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Piros, tucat vagy egy szám",
+    "ComponentsGameGrid.set_a_targ_a99c": "Állíts be célt, a kör felette vagy alatta landol",
+    "ComponentsGameGrid.step_by_st_8b6e": "Lépésről lépésre, vedd ki a csapda előtt",
+    "ComponentsGameGrid.the_ball_b_724a": "A labda lefelé pattog egy szorzóra"
+  },
+  "it": {
+    "ComponentsGameGrid.cash_out_b_3066": "Incassa prima che la curva crolli",
+    "ComponentsGameGrid.cash_out_b_da51": "Incassa prima che l'aereo voli via",
+    "ComponentsGameGrid.open_safe__e040": "Apri le caselle sicure, evita le mine",
+    "ComponentsGameGrid.others_s_3600": "altri %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Scegli una possibilità, tira al di sotto",
+    "ComponentsGameGrid.recommende_e679": "Consigliato %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rosso, una dozzina o un numero",
+    "ComponentsGameGrid.set_a_targ_a99c": "Imposta un obiettivo, il round atterra sopra o sotto",
+    "ComponentsGameGrid.step_by_st_8b6e": "Passo dopo passo, incassa prima di una trappola",
+    "ComponentsGameGrid.the_ball_b_724a": "La palla rimbalza verso il basso su un moltiplicatore"
+  },
+  "nl": {
+    "ComponentsGameGrid.cash_out_b_3066": "Cash uit voordat de curve crasht",
+    "ComponentsGameGrid.cash_out_b_da51": "Cash uit voordat het vliegtuig wegvliegt",
+    "ComponentsGameGrid.open_safe__e040": "Open veilige tegels, vermijd de mijnen",
+    "ComponentsGameGrid.others_s_3600": "andere %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Kies een kans, rol eronder",
+    "ComponentsGameGrid.recommende_e679": "Aanbevolen %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rood, een dozijn of een nummer",
+    "ComponentsGameGrid.set_a_targ_a99c": "Stel een doel in, de ronde landt erboven of eronder",
+    "ComponentsGameGrid.step_by_st_8b6e": "Stap voor stap, cash uit voor een val",
+    "ComponentsGameGrid.the_ball_b_724a": "De bal stuitert naar beneden naar een vermenigvuldiger"
+  },
+  "no": {
+    "ComponentsGameGrid.cash_out_b_3066": "Ta ut før kurven krasjer",
+    "ComponentsGameGrid.cash_out_b_da51": "Ta ut før flyet flyr av sted",
+    "ComponentsGameGrid.open_safe__e040": "Åpne trygge felt, unngå minene",
+    "ComponentsGameGrid.others_s_3600": "andre %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Velg en sjanse, rull under",
+    "ComponentsGameGrid.recommende_e679": "Anbefalt %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rød, et dusin eller et tall",
+    "ComponentsGameGrid.set_a_targ_a99c": "Sett et mål, runden lander over eller under",
+    "ComponentsGameGrid.step_by_st_8b6e": "Steg for steg, ta ut før en felle",
+    "ComponentsGameGrid.the_ball_b_724a": "Ballen spretter ned til en multiplikator"
+  },
+  "pl": {
+    "ComponentsGameGrid.cash_out_b_3066": "Wypłać, zanim krzywa spadnie",
+    "ComponentsGameGrid.cash_out_b_da51": "Wypłać, zanim samolot odleci",
+    "ComponentsGameGrid.open_safe__e040": "Otwieraj bezpieczne pola, unikaj min",
+    "ComponentsGameGrid.others_s_3600": "inne %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Wybierz szansę, rzuć poniżej",
+    "ComponentsGameGrid.recommende_e679": "Zalecane %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Czerwony, tuzin lub jeden numer",
+    "ComponentsGameGrid.set_a_targ_a99c": "Ustaw cel, runda ląduje powyżej lub poniżej",
+    "ComponentsGameGrid.step_by_st_8b6e": "Krok po kroku, wypłać przed pułapką",
+    "ComponentsGameGrid.the_ball_b_724a": "Piłka odbija się w dół do mnożnika"
+  },
+  "pt": {
+    "ComponentsGameGrid.cash_out_b_3066": "Levante antes da curva cair",
+    "ComponentsGameGrid.cash_out_b_da51": "Levante antes que o avião voe para longe",
+    "ComponentsGameGrid.open_safe__e040": "Abra casas seguras, evite as minas",
+    "ComponentsGameGrid.others_s_3600": "outros %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Escolha uma chance, role abaixo",
+    "ComponentsGameGrid.recommende_e679": "Recomendado %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Vermelho, uma dúzia ou um número",
+    "ComponentsGameGrid.set_a_targ_a99c": "Defina um alvo, a rodada termina acima ou abaixo",
+    "ComponentsGameGrid.step_by_st_8b6e": "Passo a passo, levante antes de uma armadilha",
+    "ComponentsGameGrid.the_ball_b_724a": "A bola salta para baixo até um multiplicador"
+  },
+  "ro": {
+    "ComponentsGameGrid.cash_out_b_3066": "Retrage înainte ca curba să se prăbușească",
+    "ComponentsGameGrid.cash_out_b_da51": "Retrage înainte ca avionul să zboare",
+    "ComponentsGameGrid.open_safe__e040": "Deschide dale sigure, evită minele",
+    "ComponentsGameGrid.others_s_3600": "altele %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Alege o șansă, rulează sub ea",
+    "ComponentsGameGrid.recommende_e679": "Recomandat %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Roșu, o duzină sau un număr",
+    "ComponentsGameGrid.set_a_targ_a99c": "Setează o țintă, runda aterizează deasupra sau dedesubt",
+    "ComponentsGameGrid.step_by_st_8b6e": "Pas cu pas, retrage înainte de o capcană",
+    "ComponentsGameGrid.the_ball_b_724a": "Mingea sare în jos către un multiplicator"
+  },
   "ru": {
     "ComponentsGameGrid.cash_out_b_3066": "Заберите до того, как график рухнет",
     "ComponentsGameGrid.cash_out_b_da51": "Заберите до того, как самолёт улетит",
@@ -22,5 +202,41 @@
     "ComponentsGameGrid.set_a_targ_a99c": "Задайте цель — раунд выпадет выше или ниже",
     "ComponentsGameGrid.step_by_st_8b6e": "Шаг за шагом, заберите до ловушки",
     "ComponentsGameGrid.the_ball_b_724a": "Шарик скачет вниз к множителю"
+  },
+  "se": {
+    "ComponentsGameGrid.cash_out_b_3066": "Ta ut vinsten innan kurvan kraschar",
+    "ComponentsGameGrid.cash_out_b_da51": "Ta ut vinsten innan planet flyger iväg",
+    "ComponentsGameGrid.open_safe__e040": "Öppna säkra rutor, undvik minorna",
+    "ComponentsGameGrid.others_s_3600": "andra %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Välj en chans, rulla under",
+    "ComponentsGameGrid.recommende_e679": "Rekommenderat %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rött, ett dussin eller ett nummer",
+    "ComponentsGameGrid.set_a_targ_a99c": "Sätt ett mål, rundan landar över eller under",
+    "ComponentsGameGrid.step_by_st_8b6e": "Steg för steg, ta ut vinsten innan en fälla",
+    "ComponentsGameGrid.the_ball_b_724a": "Bollen studsar ner till en multiplikator"
+  },
+  "si": {
+    "ComponentsGameGrid.cash_out_b_3066": "Izplačaj, preden se krivulja sesuje",
+    "ComponentsGameGrid.cash_out_b_da51": "Izplačaj, preden letalo odleti",
+    "ComponentsGameGrid.open_safe__e040": "Odpri varna polja, izogni se minam",
+    "ComponentsGameGrid.others_s_3600": "drugi %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Izberi možnost, vrzi manj",
+    "ComponentsGameGrid.recommende_e679": "Priporočeno %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rdeča, ducat ali ena številka",
+    "ComponentsGameGrid.set_a_targ_a99c": "Nastavi cilj, runda se konča nad ali pod",
+    "ComponentsGameGrid.step_by_st_8b6e": "Korak za korakom, izplačaj pred pastjo",
+    "ComponentsGameGrid.the_ball_b_724a": "Žogica poskakuje navzdol do množitelja"
+  },
+  "sk": {
+    "ComponentsGameGrid.cash_out_b_3066": "Vyberte výhru, skôr než sa krivka zrúti",
+    "ComponentsGameGrid.cash_out_b_da51": "Vyberte výhru, skôr než lietadlo odletí",
+    "ComponentsGameGrid.open_safe__e040": "Otvárajte bezpečné políčka, vyhnite sa mínam",
+    "ComponentsGameGrid.others_s_3600": "ostatné %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Zvoľte šancu, hoďte menej",
+    "ComponentsGameGrid.recommende_e679": "Odporúčané %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Červená, tucet alebo jedno číslo",
+    "ComponentsGameGrid.set_a_targ_a99c": "Nastavte cieľ, kolo skončí nad alebo pod",
+    "ComponentsGameGrid.step_by_st_8b6e": "Krok za krokom, vyberte výhru pred pascou",
+    "ComponentsGameGrid.the_ball_b_724a": "Loptička poskakuje dole k násobiteľu"
   }
 }

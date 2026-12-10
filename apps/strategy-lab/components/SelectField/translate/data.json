@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsSelectField.close_716f": "বন্ধ করুন"
+  },
+  "cz": {
+    "ComponentsSelectField.close_716f": "Zavřít"
+  },
+  "de": {
+    "ComponentsSelectField.close_716f": "Schließen"
+  },
+  "dk": {
+    "ComponentsSelectField.close_716f": "Luk"
+  },
   "en": {
     "ComponentsSelectField.close_716f": "Close"
   },
+  "es": {
+    "ComponentsSelectField.close_716f": "Cerrar"
+  },
+  "fi": {
+    "ComponentsSelectField.close_716f": "Sulje"
+  },
+  "fr": {
+    "ComponentsSelectField.close_716f": "Fermer"
+  },
+  "hi": {
+    "ComponentsSelectField.close_716f": "बंद करें"
+  },
+  "hu": {
+    "ComponentsSelectField.close_716f": "Bezárás"
+  },
+  "it": {
+    "ComponentsSelectField.close_716f": "Chiudi"
+  },
+  "nl": {
+    "ComponentsSelectField.close_716f": "Sluiten"
+  },
+  "no": {
+    "ComponentsSelectField.close_716f": "Lukk"
+  },
+  "pl": {
+    "ComponentsSelectField.close_716f": "Zamknij"
+  },
+  "pt": {
+    "ComponentsSelectField.close_716f": "Fechar"
+  },
+  "ro": {
+    "ComponentsSelectField.close_716f": "Închide"
+  },
   "ru": {
     "ComponentsSelectField.close_716f": "Закрыть"
+  },
+  "se": {
+    "ComponentsSelectField.close_716f": "Stäng"
+  },
+  "si": {
+    "ComponentsSelectField.close_716f": "Zapri"
+  },
+  "sk": {
+    "ComponentsSelectField.close_716f": "Zavrieť"
   }
 }

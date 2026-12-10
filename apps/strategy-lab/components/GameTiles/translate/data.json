@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsGameTiles.game_c8d4": "গেম"
+  },
+  "cz": {
+    "ComponentsGameTiles.game_c8d4": "Hra"
+  },
+  "de": {
+    "ComponentsGameTiles.game_c8d4": "Spiel"
+  },
+  "dk": {
+    "ComponentsGameTiles.game_c8d4": "Spil"
+  },
   "en": {
     "ComponentsGameTiles.game_c8d4": "Game"
   },
+  "es": {
+    "ComponentsGameTiles.game_c8d4": "Juego"
+  },
+  "fi": {
+    "ComponentsGameTiles.game_c8d4": "Peli"
+  },
+  "fr": {
+    "ComponentsGameTiles.game_c8d4": "Jeu"
+  },
+  "hi": {
+    "ComponentsGameTiles.game_c8d4": "गेम"
+  },
+  "hu": {
+    "ComponentsGameTiles.game_c8d4": "Játék"
+  },
+  "it": {
+    "ComponentsGameTiles.game_c8d4": "Gioco"
+  },
+  "nl": {
+    "ComponentsGameTiles.game_c8d4": "Spel"
+  },
+  "no": {
+    "ComponentsGameTiles.game_c8d4": "Spill"
+  },
+  "pl": {
+    "ComponentsGameTiles.game_c8d4": "Gra"
+  },
+  "pt": {
+    "ComponentsGameTiles.game_c8d4": "Jogo"
+  },
+  "ro": {
+    "ComponentsGameTiles.game_c8d4": "Joc"
+  },
   "ru": {
     "ComponentsGameTiles.game_c8d4": "Игра"
+  },
+  "se": {
+    "ComponentsGameTiles.game_c8d4": "Spel"
+  },
+  "si": {
+    "ComponentsGameTiles.game_c8d4": "Igra"
+  },
+  "sk": {
+    "ComponentsGameTiles.game_c8d4": "Hra"
   }
 }

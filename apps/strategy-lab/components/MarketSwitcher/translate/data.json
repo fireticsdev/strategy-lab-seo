@@ -1,28 +1,82 @@
 {
-  "bn": {},
-  "cz": {},
-  "de": {},
-  "dk": {},
+  "bn": {
+    "ComponentsMarketSwitcher.your_count_7643": "আপনার দেশ",
+    "ComponentsMarketSwitcher.your_count_7922": "আপনার দেশ: সংখ্যা ফরম্যাট, বয়সের সীমা এবং কোন গেম লিঙ্কগুলো অনুমোদিত তা নির্ধারণ করে"
+  },
+  "cz": {
+    "ComponentsMarketSwitcher.your_count_7643": "Vaše země",
+    "ComponentsMarketSwitcher.your_count_7922": "Vaše země: nastavuje formáty čísel, věkový limit a povolené odkazy na hry"
+  },
+  "de": {
+    "ComponentsMarketSwitcher.your_count_7643": "Ihr Land",
+    "ComponentsMarketSwitcher.your_count_7922": "Ihr Land: legt Zahlenformate, Altersbeschränkungen und verfügbare Spiel-Links fest"
+  },
+  "dk": {
+    "ComponentsMarketSwitcher.your_count_7643": "Dit land",
+    "ComponentsMarketSwitcher.your_count_7922": "Dit land: indstiller talformater, aldersgrænse og hvilke spillinks der er tilladte"
+  },
   "en": {
     "ComponentsMarketSwitcher.your_count_7643": "Your country",
     "ComponentsMarketSwitcher.your_count_7922": "Your country: sets number formats, the age limit and which game links are allowed"
   },
-  "es": {},
-  "fi": {},
-  "fr": {},
-  "hi": {},
-  "hu": {},
-  "it": {},
-  "nl": {},
-  "no": {},
-  "pl": {},
-  "pt": {},
-  "ro": {},
+  "es": {
+    "ComponentsMarketSwitcher.your_count_7643": "Tu país",
+    "ComponentsMarketSwitcher.your_count_7922": "Tu país: ajusta los formatos numéricos, el límite de edad y qué enlaces de juegos están permitidos"
+  },
+  "fi": {
+    "ComponentsMarketSwitcher.your_count_7643": "Maasi",
+    "ComponentsMarketSwitcher.your_count_7922": "Maasi: määrittää numeromuodot, ikärajan ja sallitut pelilinkit"
+  },
+  "fr": {
+    "ComponentsMarketSwitcher.your_count_7643": "Votre pays",
+    "ComponentsMarketSwitcher.your_count_7922": "Votre pays : définit les formats numériques, la limite d'âge et les liens de jeux autorisés"
+  },
+  "hi": {
+    "ComponentsMarketSwitcher.your_count_7643": "आपका देश",
+    "ComponentsMarketSwitcher.your_count_7922": "आपका देश: संख्या प्रारूप, आयु सीमा और कौन से गेम लिंक अनुमत हैं, यह सेट करता है"
+  },
+  "hu": {
+    "ComponentsMarketSwitcher.your_count_7643": "Országod",
+    "ComponentsMarketSwitcher.your_count_7922": "Országod: beállítja a számformátumokat, az korhatárt és az engedélyezett játéklinkeket"
+  },
+  "it": {
+    "ComponentsMarketSwitcher.your_count_7643": "Il tuo paese",
+    "ComponentsMarketSwitcher.your_count_7922": "Il tuo paese: imposta i formati numerici, il limite di età e quali link di gioco sono consentiti"
+  },
+  "nl": {
+    "ComponentsMarketSwitcher.your_count_7643": "Jouw land",
+    "ComponentsMarketSwitcher.your_count_7922": "Jouw land: stelt getalnotaties, de leeftijdsgrens en toegestane gamelinks in"
+  },
+  "no": {
+    "ComponentsMarketSwitcher.your_count_7643": "Ditt land",
+    "ComponentsMarketSwitcher.your_count_7922": "Ditt land: angir tallformater, aldersgrense og hvilke spill-lenker som er tillatt"
+  },
+  "pl": {
+    "ComponentsMarketSwitcher.your_count_7643": "Twój kraj",
+    "ComponentsMarketSwitcher.your_count_7922": "Twój kraj: ustawia formaty liczb, limit wieku oraz dozwolone linki do gier"
+  },
+  "pt": {
+    "ComponentsMarketSwitcher.your_count_7643": "Seu país",
+    "ComponentsMarketSwitcher.your_count_7922": "Seu país: define os formatos numéricos, o limite de idade e quais links de jogos são permitidos"
+  },
+  "ro": {
+    "ComponentsMarketSwitcher.your_count_7643": "Țara ta",
+    "ComponentsMarketSwitcher.your_count_7922": "Țara ta: stabilește formatele numerice, limita de vârstă și linkurile de joc permise"
+  },
   "ru": {
     "ComponentsMarketSwitcher.your_count_7643": "Ваша страна",
     "ComponentsMarketSwitcher.your_count_7922": "Ваша страна: от неё зависят формат чисел, возрастной порог и разрешённые ссылки на игры"
   },
-  "se": {},
-  "si": {},
-  "sk": {}
+  "se": {
+    "ComponentsMarketSwitcher.your_count_7643": "Ditt land",
+    "ComponentsMarketSwitcher.your_count_7922": "Ditt land: ställer in nummerformat, åldersgräns och vilka spellänkar som är tillåtna"
+  },
+  "si": {
+    "ComponentsMarketSwitcher.your_count_7643": "Vaša država",
+    "ComponentsMarketSwitcher.your_count_7922": "Vaša država: nastavi oblike številk, starostno omejitev in dovoljene povezave do iger"
+  },
+  "sk": {
+    "ComponentsMarketSwitcher.your_count_7643": "Vaša krajina",
+    "ComponentsMarketSwitcher.your_count_7922": "Vaša krajina: nastavuje formáty čísel, vekový limit a povolené odkazy na hry"
+  }
 }

@@ -29,22 +29,40 @@
         :class="[fx.surface]"
         data-testid="locale-switcher-list"
       >
-        <NuxtLink
+        <template
           v-for="option in options"
           :key="option.code"
-          :to="option.path"
-          :hreflang="getLocaleIso(option.code)"
-          class="flex items-center justify-between rounded-xl px-3 py-2 text-body-sm text-plain-800 transition-colors hover:bg-white/5 hover:text-plain-950"
-          :class="option.code === locale ? 'bg-white/5 text-plain-950' : ''"
-          @click="choose(option.code)"
         >
-          {{ option.name }}
-          <BrickIcon
-            v-if="option.code === locale"
-            name="check"
-            class="size-4 text-main-500"
-          />
-        </NuxtLink>
+          <NuxtLink
+            v-if="option.isTranslated"
+            :to="option.path"
+            :hreflang="getLocaleIso(option.code)"
+            class="flex items-center justify-between rounded-xl px-3 py-2 text-body-sm text-plain-800 transition-colors hover:bg-white/5 hover:text-plain-950"
+            :class="option.code === locale ? 'bg-white/5 text-plain-950' : ''"
+            @click="choose(option.code)"
+          >
+            {{ option.name }}
+            <BrickIcon
+              v-if="option.code === locale"
+              name="check"
+              class="size-4 text-main-500"
+            />
+          </NuxtLink>
+          <button
+            v-else
+            type="button"
+            class="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-body-sm text-plain-800 transition-colors hover:bg-white/5 hover:text-plain-950"
+            :class="option.code === locale ? 'bg-white/5 text-plain-950' : ''"
+            @click="open(option)"
+          >
+            {{ option.name }}
+            <BrickIcon
+              v-if="option.code === locale"
+              name="check"
+              class="size-4 text-main-500"
+            />
+          </button>
+        </template>
       </div>
     </Transition>
   </div>
@@ -69,18 +87,28 @@
     return getPageId(parts.join('/'))
   })
 
-  // Every page is built in every locale (untranslated texts fall back to English), so all locales are offered.
-  const options = computed(() => {
+  interface LocaleOption {
+    code: string
+    /** The page has its own text in this language: a crawlable link. Otherwise the UI changes with English text. */
+    isTranslated: boolean
+    name: string
+    path: string
+  }
+
+  // Every language is offered. Only the ones the page is written in are links: the others show the English text under
+  // a translated UI, are noindex and must not be found by crawlers, so they open from a button.
+  const options = computed<LocaleOption[]>(() => {
     const id = hasPageContent(pageId.value) ? pageId.value : 'index'
 
     return LOCALES.map((code) => ({
       code,
+      isTranslated: isPageTranslated(id, code),
       name: LOCALE_NAMES[code],
       path: getLocalizedPath(id, code),
     }))
   })
 
-  /** A manual choice is stored, so the browser language never overrides it on the next visit. */
+  /** A manual choice is stored, so a later visit keeps it. */
   function choose(code: string): void {
     isOpen.value = false
     try {
@@ -94,6 +122,11 @@
     if (root.value && !root.value.contains(event.target as Node)) {
       isOpen.value = false
     }
+  }
+
+  function open(option: LocaleOption): void {
+    choose(option.code)
+    navigateTo({ hash: route.hash, path: option.path, query: route.query })
   }
 
   onMounted(() => document.addEventListener('click', onDocumentClick))

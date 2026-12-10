@@ -15,6 +15,7 @@ import {
   type LabGame,
   type LabVersion,
   multipliers,
+  PREDICTOR_GAMES,
 } from './lab'
 import localCovers from './local-covers.json'
 import { SLOTS } from './slots'
@@ -96,11 +97,25 @@ export function getPredictorGame(id: string): CatalogGame | undefined {
   return PREDICTOR_ORIGINALS.find((game) => game.alias === alias)
 }
 
-/** The predictor page of a game: only the Spinarium Originals have one, other games none. */
+/** Originals with a predictor landing of their own (`/<game>/predictor`, PREDICTOR_GAMES): Aviaspin and Tower. */
+const PREDICTOR_LANDINGS: Record<string, string> = Object.fromEntries(
+  PREDICTOR_GAMES.flatMap((id) => {
+    const own = getOwnVersion(LAB_GAMES[id])
+
+    return own ? [[own.id, `/${id}/predictor`]] : []
+  }),
+)
+
+/**
+ * The predictor page of a game: its landing when it has one, else the hub opened on it. Only the Spinarium Originals
+ * have a predictor, other games none.
+ */
 export function getPredictorPath(game: Pick<CatalogGame, 'alias'>): string | undefined {
-  return PREDICTOR_ORIGINALS.some((item) => item.alias === game.alias)
-    ? `/ai-predictor?game=${game.alias}`
-    : undefined
+  if (!PREDICTOR_ORIGINALS.some((item) => item.alias === game.alias)) {
+    return undefined
+  }
+
+  return PREDICTOR_LANDINGS[game.alias] ?? `/ai-predictor?game=${game.alias}`
 }
 
 export function isFeatured(game: CatalogGame): boolean {

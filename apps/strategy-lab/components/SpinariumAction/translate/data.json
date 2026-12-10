@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "গেমের শর্তাবলী দেখুন"
+  },
+  "cz": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Zobrazit herní podmínky"
+  },
+  "de": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Spielbedingungen ansehen"
+  },
+  "dk": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spilleregler"
+  },
   "en": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "See the game terms"
   },
+  "es": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Ver los términos del juego"
+  },
+  "fi": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Katso peliehdot"
+  },
+  "fr": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Voir les conditions de jeu"
+  },
+  "hi": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "गेम की शर्तें देखें"
+  },
+  "hu": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Játékfeltételek megtekintése"
+  },
+  "it": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Vedi i termini di gioco"
+  },
+  "nl": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Bekijk de spelvoorwaarden"
+  },
+  "no": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spillvilkår"
+  },
+  "pl": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Zobacz regulamin gry"
+  },
+  "pt": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Ver termos do jogo"
+  },
+  "ro": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Vezi termenii jocului"
+  },
   "ru": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "Посмотреть условия игры"
+  },
+  "se": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spelvillkor"
+  },
+  "si": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Poglej pogoje igre"
+  },
+  "sk": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Zobraziť herné podmienky"
   }
 }

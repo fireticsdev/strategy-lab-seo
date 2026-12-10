@@ -1,0 +1,29 @@
+# Build context of the Dockerfile: the source only. Dependencies and build output are made inside the image.
+**/node_modules
+**/.nuxt
+**/.output
+**/.nitro
+**/.data
+**/.cache
+apps/strategy-lab/dist
+.pnpm-store
+
+# Secrets and local files
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude
+.idea
+.vscode
+**/.DS_Store
+**/*.log
+**/.eslintcache
+**/.stylelintcache
+
+# Not needed to build the site
+.git
+reports
+research_notes
+scripts/hero-video/frames
+coverage

@@ -1,7 +1,7 @@
 {
-  "title": "Martingale Strategy: Best Games and Calculator",
+  "title": "Martingale Simulator: Best Games and Calculator",
   "description": "Martingale strategy: the games where it reaches the goal most often, and a calculator on 10,000 sessions with seven other systems for comparison.",
-  "h1": "Martingale strategy: where it works best",
+  "h1": "Martingale simulator: where it works best",
   "lead": "Double after a loss, back to the first bet after a win. The lab finds the games where Martingale reaches your goal most often.",
   "sections": [
     {

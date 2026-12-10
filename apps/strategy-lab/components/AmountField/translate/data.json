@@ -1,10 +1,82 @@
 {
+  "bn": {
+    "ComponentsAmountField.from_s_to__d275": "%s থেকে %s পর্যন্ত",
+    "ComponentsAmountField.quick_amou_66a0": "দ্রুত অ্যামাউন্ট"
+  },
+  "cz": {
+    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
+    "ComponentsAmountField.quick_amou_66a0": "Rychlé částky"
+  },
+  "de": {
+    "ComponentsAmountField.from_s_to__d275": "Von %s bis %s",
+    "ComponentsAmountField.quick_amou_66a0": "Schnellbeträge"
+  },
+  "dk": {
+    "ComponentsAmountField.from_s_to__d275": "Fra %s til %s",
+    "ComponentsAmountField.quick_amou_66a0": "Hurtige beløb"
+  },
   "en": {
     "ComponentsAmountField.from_s_to__d275": "From %s to %s",
     "ComponentsAmountField.quick_amou_66a0": "Quick amounts"
   },
+  "es": {
+    "ComponentsAmountField.from_s_to__d275": "De %s a %s",
+    "ComponentsAmountField.quick_amou_66a0": "Montos rápidos"
+  },
+  "fi": {
+    "ComponentsAmountField.from_s_to__d275": "%s - %s",
+    "ComponentsAmountField.quick_amou_66a0": "Pikasummat"
+  },
+  "fr": {
+    "ComponentsAmountField.from_s_to__d275": "De %s à %s",
+    "ComponentsAmountField.quick_amou_66a0": "Montants rapides"
+  },
+  "hi": {
+    "ComponentsAmountField.from_s_to__d275": "%s से %s तक",
+    "ComponentsAmountField.quick_amou_66a0": "त्वरित राशियाँ"
+  },
+  "hu": {
+    "ComponentsAmountField.from_s_to__d275": "%s-tól %s-ig",
+    "ComponentsAmountField.quick_amou_66a0": "Gyors összegek"
+  },
+  "it": {
+    "ComponentsAmountField.from_s_to__d275": "Da %s a %s",
+    "ComponentsAmountField.quick_amou_66a0": "Importi rapidi"
+  },
+  "nl": {
+    "ComponentsAmountField.from_s_to__d275": "Van %s tot %s",
+    "ComponentsAmountField.quick_amou_66a0": "Snelle bedragen"
+  },
+  "no": {
+    "ComponentsAmountField.from_s_to__d275": "Fra %s til %s",
+    "ComponentsAmountField.quick_amou_66a0": "Hurtigbeløp"
+  },
+  "pl": {
+    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
+    "ComponentsAmountField.quick_amou_66a0": "Szybkie kwoty"
+  },
+  "pt": {
+    "ComponentsAmountField.from_s_to__d275": "De %s a %s",
+    "ComponentsAmountField.quick_amou_66a0": "Montantes rápidos"
+  },
+  "ro": {
+    "ComponentsAmountField.from_s_to__d275": "De la %s la %s",
+    "ComponentsAmountField.quick_amou_66a0": "Sume rapide"
+  },
   "ru": {
     "ComponentsAmountField.from_s_to__d275": "От %s до %s",
     "ComponentsAmountField.quick_amou_66a0": "Быстрые суммы"
+  },
+  "se": {
+    "ComponentsAmountField.from_s_to__d275": "Från %s till %s",
+    "ComponentsAmountField.quick_amou_66a0": "Snabba belopp"
+  },
+  "si": {
+    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
+    "ComponentsAmountField.quick_amou_66a0": "Hitri zneski"
+  },
+  "sk": {
+    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
+    "ComponentsAmountField.quick_amou_66a0": "Rýchle sumy"
   }
 }

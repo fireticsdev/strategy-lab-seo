@@ -7,7 +7,7 @@
       <div :class="$style.about">
         <NuxtLink
           :to="localePath('/')"
-          :aria-label="t('Strategy Lab home')"
+          :aria-label="SITE_NAME"
         >
           <LabAppLogo />
         </NuxtLink>
@@ -44,7 +44,7 @@
       class="lab-shell text-body-xs"
       :class="$style.base"
     >
-      <p>© {{ year }} Strategy Lab</p>
+      <p>© {{ year }} {{ SITE_NAME }}</p>
       <p>
         <span :class="$style.age">18+</span>
         {{ t('Results are simulations.') }}
@@ -56,6 +56,7 @@
 <script setup lang="ts">
   import { getPredictorPath, PREDICTOR_ORIGINALS } from '@/data/catalog'
   import { LAB_GAME_IDS, LAB_GAMES } from '@/data/lab'
+  import { SITE_NAME } from '@/data/site'
 
   interface FooterLink {
     isNew?: boolean
@@ -95,6 +96,7 @@
         { name: 'Fibonacci', path: '/strategies/fibonacci' },
         { name: "D'Alembert", path: '/strategies/dalembert' },
         { name: t('Wagering calculator'), path: '/wagering-calculator' },
+        { name: t('Methodology'), path: '/methodology' },
       ],
       title: t('Tools'),
     },

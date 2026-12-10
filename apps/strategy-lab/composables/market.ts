@@ -4,6 +4,7 @@
 import {
   DEFAULT_MARKET,
   getMarket,
+  LINK_ALL_MARKETS,
   type Market,
   MARKET_SOURCES,
   MARKETS,
@@ -75,7 +76,7 @@ export function useMarket(): MarketState {
   }
 
   return {
-    canLinkGames: computed(() => market.value.spinarium === 'allowed'),
+    canLinkGames: computed(() => LINK_ALL_MARKETS || market.value.spinarium === 'allowed'),
     country,
     countryName,
     detect() {

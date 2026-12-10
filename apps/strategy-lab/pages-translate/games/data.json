@@ -1,4 +1,36 @@
 {
+  "bn": {
+    "games.catalogue_a6f2": "ক্যাটালগ",
+    "games.eight_mech_98d7": "তাদের নিজস্ব মডেল সহ আটটি মেকানিক্স: গেমের প্রতিটি বাজি, এর সম্ভাবনা এবং বাজারের সংস্করণ।",
+    "games.games_9cfa": "গেমস",
+    "games.games_in_t_f880": "ল্যাবে গেমস",
+    "games.home_106a": "হোম",
+    "games.lab_models_f46c": "ল্যাব মডেল"
+  },
+  "cz": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Osm mechanik s vlastním modelem: každá sázka ve hře, její šance a tržní verze.",
+    "games.games_9cfa": "Hry",
+    "games.games_in_t_f880": "Hry v laboratoři",
+    "games.home_106a": "Domů",
+    "games.lab_models_f46c": "Modely laboratoře"
+  },
+  "de": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Acht Mechaniken mit eigenen Modellen: jede Wette im Spiel, ihre Gewinnchance und die Marktversionen.",
+    "games.games_9cfa": "Spiele",
+    "games.games_in_t_f880": "Spiele im Labor",
+    "games.home_106a": "Startseite",
+    "games.lab_models_f46c": "Labor-Modelle"
+  },
+  "dk": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Otte mekanikker med deres egen model: hvert væddemål i spillet, deres chance og markedsversionerne.",
+    "games.games_9cfa": "Spil",
+    "games.games_in_t_f880": "Spil i laboratoriet",
+    "games.home_106a": "Hjem",
+    "games.lab_models_f46c": "Laboratoriemodeller"
+  },
   "en": {
     "games.catalogue_a6f2": "Catalogue",
     "games.eight_mech_98d7": "Eight mechanics with their own model: every bet of the game, its chance and the market versions.",
@@ -7,6 +39,94 @@
     "games.home_106a": "Home",
     "games.lab_models_f46c": "Lab models"
   },
+  "es": {
+    "games.catalogue_a6f2": "Catálogo",
+    "games.eight_mech_98d7": "Ocho mecánicas con su propio modelo: cada apuesta del juego, sus probabilidades y las versiones de mercado.",
+    "games.games_9cfa": "Juegos",
+    "games.games_in_t_f880": "Juegos en el laboratorio",
+    "games.home_106a": "Inicio",
+    "games.lab_models_f46c": "Modelos de laboratorio"
+  },
+  "fi": {
+    "games.catalogue_a6f2": "Katalogi",
+    "games.eight_mech_98d7": "Kahdeksan mekaniikkaa omilla malleillaan: jokainen pelin panos, sen mahdollisuus ja markkinoiden versiot.",
+    "games.games_9cfa": "Pelit",
+    "games.games_in_t_f880": "Pelit laboratoriossa",
+    "games.home_106a": "Koti",
+    "games.lab_models_f46c": "Laboratorion mallit"
+  },
+  "fr": {
+    "games.catalogue_a6f2": "Catalogue",
+    "games.eight_mech_98d7": "Huit mécaniques avec leur propre modèle : chaque mise du jeu, ses chances et les versions du marché.",
+    "games.games_9cfa": "Jeux",
+    "games.games_in_t_f880": "Jeux dans le laboratoire",
+    "games.home_106a": "Accueil",
+    "games.lab_models_f46c": "Modèles de laboratoire"
+  },
+  "hi": {
+    "games.catalogue_a6f2": "कैटलॉग",
+    "games.eight_mech_98d7": "अपने स्वयं के मॉडल के साथ आठ मैकेनिक्स: खेल का प्रत्येक दांव, इसकी संभावना और बाजार संस्करण।",
+    "games.games_9cfa": "गेम्स",
+    "games.games_in_t_f880": "लैब में गेम्स",
+    "games.home_106a": "होम",
+    "games.lab_models_f46c": "लैब मॉडल"
+  },
+  "hu": {
+    "games.catalogue_a6f2": "Katalógus",
+    "games.eight_mech_98d7": "Nyolc mechanika saját modellel: a játék minden egyes fogadása, esélye és piaci változata.",
+    "games.games_9cfa": "Játékok",
+    "games.games_in_t_f880": "Játékok a laborban",
+    "games.home_106a": "Kezdőlap",
+    "games.lab_models_f46c": "Labor modellek"
+  },
+  "it": {
+    "games.catalogue_a6f2": "Catalogo",
+    "games.eight_mech_98d7": "Otto meccaniche con il proprio modello: ogni scommessa del gioco, le sue probabilità e le versioni di mercato.",
+    "games.games_9cfa": "Giochi",
+    "games.games_in_t_f880": "Giochi nel laboratorio",
+    "games.home_106a": "Home",
+    "games.lab_models_f46c": "Modelli di laboratorio"
+  },
+  "nl": {
+    "games.catalogue_a6f2": "Catalogus",
+    "games.eight_mech_98d7": "Acht mechanieken met hun eigen model: elke weddenschap in het spel, de winkans en de marktversies.",
+    "games.games_9cfa": "Spellen",
+    "games.games_in_t_f880": "Spellen in het lab",
+    "games.home_106a": "Home",
+    "games.lab_models_f46c": "Lab-modellen"
+  },
+  "no": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Åtte mekanikker med sin egen modell: hvert veddemål i spillet, sannsynligheten og markedsversjonene.",
+    "games.games_9cfa": "Spill",
+    "games.games_in_t_f880": "Spill i laboratoriet",
+    "games.home_106a": "Hjem",
+    "games.lab_models_f46c": "Laboratoriemodeller"
+  },
+  "pl": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Osiem mechanik z własnym modelem: każdy zakład w grze, jego szanse i wersje rynkowe.",
+    "games.games_9cfa": "Gry",
+    "games.games_in_t_f880": "Gry w laboratorium",
+    "games.home_106a": "Strona główna",
+    "games.lab_models_f46c": "Modele laboratoryjne"
+  },
+  "pt": {
+    "games.catalogue_a6f2": "Catálogo",
+    "games.eight_mech_98d7": "Oito mecânicas com o seu próprio modelo: cada aposta do jogo, as suas probabilidades e as versões de mercado.",
+    "games.games_9cfa": "Jogos",
+    "games.games_in_t_f880": "Jogos no laboratório",
+    "games.home_106a": "Início",
+    "games.lab_models_f46c": "Modelos de laboratório"
+  },
+  "ro": {
+    "games.catalogue_a6f2": "Catalog",
+    "games.eight_mech_98d7": "Opt mecanici cu model propriu: fiecare pariu al jocului, șansele sale și versiunile de piață.",
+    "games.games_9cfa": "Jocuri",
+    "games.games_in_t_f880": "Jocuri în laborator",
+    "games.home_106a": "Acasă",
+    "games.lab_models_f46c": "Modele de laborator"
+  },
   "ru": {
     "games.catalogue_a6f2": "Каталог",
     "games.eight_mech_98d7": "Восемь механик со своей моделью: каждая ставка игры, её шанс и версии на рынке.",
@@ -14,5 +134,29 @@
     "games.games_in_t_f880": "Игры в лаборатории",
     "games.home_106a": "Главная",
     "games.lab_models_f46c": "Модели лаборатории"
+  },
+  "se": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Åtta mekaniker med sin egen modell: varje insats i spelet, dess chanser och marknadsversioner.",
+    "games.games_9cfa": "Spel",
+    "games.games_in_t_f880": "Spel i laboratoriet",
+    "games.home_106a": "Hem",
+    "games.lab_models_f46c": "Laboratoriemodeller"
+  },
+  "si": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Osem mehanik z lastnim modelom: vsaka stava v igri, njene možnosti in tržne različice.",
+    "games.games_9cfa": "Igre",
+    "games.games_in_t_f880": "Igre v laboratoriju",
+    "games.home_106a": "Domov",
+    "games.lab_models_f46c": "Laboratorijski modeli"
+  },
+  "sk": {
+    "games.catalogue_a6f2": "Katalóg",
+    "games.eight_mech_98d7": "Osem mechaník s vlastným modelom: každá stávka v hre, jej šance a trhové verzie.",
+    "games.games_9cfa": "Hry",
+    "games.games_in_t_f880": "Hry v laboratóriu",
+    "games.home_106a": "Domov",
+    "games.lab_models_f46c": "Modely laboratória"
   }
 }

@@ -2,7 +2,7 @@
   "title": "AI Casino Predictor: Forecast for the Next 10 Rounds",
   "description": "AI predictor for Aviator, Mines, Chicken Road, Roulette and more: the best move for each of the next 10 rounds with its chance. Then try the forecast.",
   "h1": "AI predictor for the next 10 rounds",
-  "lead": "Pick a game, a bet and a strategy. The predictor reads the history, plays the next 10 rounds 10,000 times for every move and gives the forecast. Then try it.",
+  "lead": "Pick a game and a bet. The predictor plays the next 10 rounds 10,000 times for every strategy and move on the model of the game and gives the forecast. Then try it.",
   "sections": [
     {
       "heading": "What the forecast contains",
@@ -14,7 +14,7 @@
   "faq": [
     {
       "question": "Which games does it cover?",
-      "answer": "All eight games of the lab: Aviator, Mines, Chicken Road, Plinko, Crash, Limbo, Dice and Roulette."
+      "answer": "Aviator, Mines, Chicken Road, Plinko, Crash, Dice and Roulette, each on the model of the recommended game closest to it at RTP 99%: Aviaspin for Aviator, Tower for Mines and Chicken Road."
     }
   ]
 }

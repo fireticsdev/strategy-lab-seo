@@ -1,4 +1,36 @@
 {
+  "bn": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "%s-এর জন্য AI strategy",
+    "$game_predictor.for_a_whol_fd23": "১০ রাউন্ডের পরিবর্তে পুরো সেশনের জন্য: AI বেটিং সিস্টেম এবং বেট নির্বাচন করে।",
+    "$game_predictor.home_106a": "Home",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Whole session"
+  },
+  "cz": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy pro %s",
+    "$game_predictor.for_a_whol_fd23": "Pro celou session místo 10 kol: AI vybere sázkový systém a sázku.",
+    "$game_predictor.home_106a": "Domů",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Celá session"
+  },
+  "de": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy für %s",
+    "$game_predictor.for_a_whol_fd23": "Für eine ganze Session statt 10 Runden: Die AI wählt das Wettsystem und den Einsatz.",
+    "$game_predictor.home_106a": "Startseite",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Ganze Session"
+  },
+  "dk": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy for %s",
+    "$game_predictor.for_a_whol_fd23": "For en hel session i stedet for 10 runder: AI'en vælger bettingsystemet og indsatsen.",
+    "$game_predictor.home_106a": "Hjem",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Hel session"
+  },
   "en": {
     "$game_predictor.ai_predict_cb16": "AI predictor",
     "$game_predictor.ai_strateg_f46f": "AI strategy for %s",
@@ -7,6 +39,94 @@
     "$game_predictor.predictor_5da1": "Predictor",
     "$game_predictor.whole_sess_2903": "Whole session"
   },
+  "es": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy para %s",
+    "$game_predictor.for_a_whol_fd23": "Para una sesión completa en lugar de 10 rondas: la IA elige el sistema de apuestas y la apuesta.",
+    "$game_predictor.home_106a": "Inicio",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Sesión completa"
+  },
+  "fi": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy peliin %s",
+    "$game_predictor.for_a_whol_fd23": "Koko sessiolle 10 kierroksen sijaan: AI valitsee vedonlyöntijärjestelmän ja panoksen.",
+    "$game_predictor.home_106a": "Koti",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Koko sessio"
+  },
+  "fr": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy pour %s",
+    "$game_predictor.for_a_whol_fd23": "Pour une session entière plutôt que 10 tours : l'IA choisit le système de mise et la mise.",
+    "$game_predictor.home_106a": "Accueil",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Session entière"
+  },
+  "hi": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "%s के लिए AI strategy",
+    "$game_predictor.for_a_whol_fd23": "10 राउंड के बजाय पूरे सत्र के लिए: AI बेटिंग सिस्टम और दांव चुनता है।",
+    "$game_predictor.home_106a": "होम",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "पूरा सत्र"
+  },
+  "hu": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy ehhez: %s",
+    "$game_predictor.for_a_whol_fd23": "Egy teljes sessionre 10 kör helyett: az AI kiválasztja a fogadási rendszert és a tétet.",
+    "$game_predictor.home_106a": "Kezdőlap",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Teljes session"
+  },
+  "it": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy per %s",
+    "$game_predictor.for_a_whol_fd23": "Per una sessione intera invece di 10 round: l'IA sceglie il sistema di scommesse e la puntata.",
+    "$game_predictor.home_106a": "Home",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Sessione intera"
+  },
+  "nl": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy voor %s",
+    "$game_predictor.for_a_whol_fd23": "Voor een hele sessie in plaats van 10 rondes: de AI kiest het inzetsysteem en de inzet.",
+    "$game_predictor.home_106a": "Home",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Hele sessie"
+  },
+  "no": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy for %s",
+    "$game_predictor.for_a_whol_fd23": "For en hel økt i stedet for 10 runder: AI-en velger innsatssystemet og innsatsen.",
+    "$game_predictor.home_106a": "Hjem",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Hele økten"
+  },
+  "pl": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy dla %s",
+    "$game_predictor.for_a_whol_fd23": "Dla całej sesji zamiast 10 rund: AI wybiera system obstawiania i zakład.",
+    "$game_predictor.home_106a": "Start",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Cała sesja"
+  },
+  "pt": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy para %s",
+    "$game_predictor.for_a_whol_fd23": "Para uma sessão completa em vez de 10 rodadas: a IA escolhe o sistema de apostas e a aposta.",
+    "$game_predictor.home_106a": "Início",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Sessão completa"
+  },
+  "ro": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy pentru %s",
+    "$game_predictor.for_a_whol_fd23": "Pentru o sesiune întreagă în loc de 10 runde: IA alege sistemul de pariere și miza.",
+    "$game_predictor.home_106a": "Acasă",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Sesiune întreagă"
+  },
   "ru": {
     "$game_predictor.ai_predict_cb16": "AI-предиктор",
     "$game_predictor.ai_strateg_f46f": "AI-стратегия для %s",
@@ -14,5 +134,29 @@
     "$game_predictor.home_106a": "Главная",
     "$game_predictor.predictor_5da1": "Предиктор",
     "$game_predictor.whole_sess_2903": "Вся сессия"
+  },
+  "se": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy för %s",
+    "$game_predictor.for_a_whol_fd23": "För en hel session istället för 10 rundor: AI:n väljer bettingsystem och insats.",
+    "$game_predictor.home_106a": "Hem",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Hel session"
+  },
+  "si": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy za %s",
+    "$game_predictor.for_a_whol_fd23": "Za celotno sejo namesto 10 rund: AI izbere sistem stav in stavo.",
+    "$game_predictor.home_106a": "Domov",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Celotna seja"
+  },
+  "sk": {
+    "$game_predictor.ai_predict_cb16": "AI predictor",
+    "$game_predictor.ai_strateg_f46f": "AI strategy pre %s",
+    "$game_predictor.for_a_whol_fd23": "Pre celú session namiesto 10 kôl: AI vyberie stávkový systém a stávku.",
+    "$game_predictor.home_106a": "Domov",
+    "$game_predictor.predictor_5da1": "Predictor",
+    "$game_predictor.whole_sess_2903": "Celá session"
   }
 }

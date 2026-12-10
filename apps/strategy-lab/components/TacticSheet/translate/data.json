@@ -1,4 +1,32 @@
 {
+  "bn": {
+    "ComponentsTacticSheet.close_716f": "বন্ধ করুন",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "একটি গেম বেছে নিন এবং খেলুন",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "এই স্ট্র্যাটেজি দিয়ে %s খেলুন",
+    "ComponentsTacticSheet.watch_out_c7ff": "সতর্ক থাকুন",
+    "ComponentsTacticSheet.what_it_gi_715a": "এটি যা দেয়"
+  },
+  "cz": {
+    "ComponentsTacticSheet.close_716f": "Zavřít",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Vyber si hru a hraj",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Hraj %s s touto strategií",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pozor",
+    "ComponentsTacticSheet.what_it_gi_715a": "Co ti to dá"
+  },
+  "de": {
+    "ComponentsTacticSheet.close_716f": "Schließen",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Wähle ein Spiel und spiele los",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spiele %s mit dieser Strategie",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pass auf",
+    "ComponentsTacticSheet.what_it_gi_715a": "Das bringt es"
+  },
+  "dk": {
+    "ComponentsTacticSheet.close_716f": "Luk",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Vælg et spil og spil",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spil %s med denne strategi",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pas på",
+    "ComponentsTacticSheet.what_it_gi_715a": "Hvad det giver"
+  },
   "en": {
     "ComponentsTacticSheet.close_716f": "Close",
     "ComponentsTacticSheet.pick_a_gam_fa8d": "Pick a game and play",
@@ -6,11 +34,109 @@
     "ComponentsTacticSheet.watch_out_c7ff": "Watch out",
     "ComponentsTacticSheet.what_it_gi_715a": "What it gives"
   },
+  "es": {
+    "ComponentsTacticSheet.close_716f": "Cerrar",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Elige un juego y juega",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Juega %s con esta estrategia",
+    "ComponentsTacticSheet.watch_out_c7ff": "Cuidado",
+    "ComponentsTacticSheet.what_it_gi_715a": "Lo que ofrece"
+  },
+  "fi": {
+    "ComponentsTacticSheet.close_716f": "Sulje",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Valitse peli ja pelaa",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Pelaa %s tällä strategialla",
+    "ComponentsTacticSheet.watch_out_c7ff": "Varo",
+    "ComponentsTacticSheet.what_it_gi_715a": "Mitä tämä antaa"
+  },
+  "fr": {
+    "ComponentsTacticSheet.close_716f": "Fermer",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Choisis un jeu et joue",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Joue à %s avec cette stratégie",
+    "ComponentsTacticSheet.watch_out_c7ff": "Attention",
+    "ComponentsTacticSheet.what_it_gi_715a": "Ce que ça apporte"
+  },
+  "hi": {
+    "ComponentsTacticSheet.close_716f": "बंद करें",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "एक गेम चुनें और खेलें",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "इस स्ट्रैटेजी के साथ %s खेलें",
+    "ComponentsTacticSheet.watch_out_c7ff": "सावधान रहें",
+    "ComponentsTacticSheet.what_it_gi_715a": "यह क्या देता है"
+  },
+  "hu": {
+    "ComponentsTacticSheet.close_716f": "Bezárás",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Válassz egy játékot és játssz",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Játssz %s ezzel a stratégiával",
+    "ComponentsTacticSheet.watch_out_c7ff": "Vigyázat",
+    "ComponentsTacticSheet.what_it_gi_715a": "Mit nyújt"
+  },
+  "it": {
+    "ComponentsTacticSheet.close_716f": "Chiudi",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Scegli un gioco e gioca",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Gioca a %s con questa strategia",
+    "ComponentsTacticSheet.watch_out_c7ff": "Attenzione",
+    "ComponentsTacticSheet.what_it_gi_715a": "Cosa offre"
+  },
+  "nl": {
+    "ComponentsTacticSheet.close_716f": "Sluiten",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Kies een spel en speel",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Speel %s met deze strategie",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pas op",
+    "ComponentsTacticSheet.what_it_gi_715a": "Wat het oplevert"
+  },
+  "no": {
+    "ComponentsTacticSheet.close_716f": "Lukk",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Velg et spill og spill",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spill %s med denne strategien",
+    "ComponentsTacticSheet.watch_out_c7ff": "Se opp",
+    "ComponentsTacticSheet.what_it_gi_715a": "Hva den gir"
+  },
+  "pl": {
+    "ComponentsTacticSheet.close_716f": "Zamknij",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Wybierz grę i graj",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Graj w %s tą strategią",
+    "ComponentsTacticSheet.watch_out_c7ff": "Uwaga",
+    "ComponentsTacticSheet.what_it_gi_715a": "Co to daje"
+  },
+  "pt": {
+    "ComponentsTacticSheet.close_716f": "Fechar",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Escolhe um jogo e joga",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Joga %s com esta estratégia",
+    "ComponentsTacticSheet.watch_out_c7ff": "Cuidado",
+    "ComponentsTacticSheet.what_it_gi_715a": "O que oferece"
+  },
+  "ro": {
+    "ComponentsTacticSheet.close_716f": "Închide",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Alege un joc și joacă",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Joacă %s cu această strategie",
+    "ComponentsTacticSheet.watch_out_c7ff": "Atenție",
+    "ComponentsTacticSheet.what_it_gi_715a": "Ce oferă"
+  },
   "ru": {
     "ComponentsTacticSheet.close_716f": "Закрыть",
     "ComponentsTacticSheet.pick_a_gam_fa8d": "Выбрать игру и играть",
     "ComponentsTacticSheet.play_s_wit_3dc3": "Играть в %s по этой стратегии",
     "ComponentsTacticSheet.watch_out_c7ff": "Осторожно",
     "ComponentsTacticSheet.what_it_gi_715a": "Что это даёт"
+  },
+  "se": {
+    "ComponentsTacticSheet.close_716f": "Stäng",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Välj ett spel och spela",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spela %s med denna strategi",
+    "ComponentsTacticSheet.watch_out_c7ff": "Se upp",
+    "ComponentsTacticSheet.what_it_gi_715a": "Vad den ger"
+  },
+  "si": {
+    "ComponentsTacticSheet.close_716f": "Zapri",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Izberi igro in igraj",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Igraj %s s to strategijo",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pazi",
+    "ComponentsTacticSheet.what_it_gi_715a": "Kaj ti da"
+  },
+  "sk": {
+    "ComponentsTacticSheet.close_716f": "Zavrieť",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Vyber si hru a hraj",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Hraj %s s touto stratégiou",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pozor",
+    "ComponentsTacticSheet.what_it_gi_715a": "Čo ti to dá"
   }
 }

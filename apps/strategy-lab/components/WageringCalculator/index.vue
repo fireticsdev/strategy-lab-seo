@@ -103,7 +103,7 @@
 
   const { locale, t } = useLocale()
   const { money, niceStep, signedMoney, symbol, toLocal, useMoneyFields } = useCurrency()
-  const { track } = useAnalytics()
+  const { trackOnce } = useAnalytics()
 
   const form = ref({
     base: 'bonus' as 'bonus' | 'both',
@@ -169,7 +169,7 @@
 
   function simulate(): void {
     isRunning.value = true
-    track({ calculator: 'wagering', event: 'calculator_use' })
+    trackOnce({ calculator: 'wagering', event: 'calculator_use' }, 'wagering')
     // Let the button show its loading state before the main thread is busy.
     setTimeout(() => {
       result.value = runWith(form.value)

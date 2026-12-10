@@ -13,6 +13,7 @@ export type StrategyId =
   | 'oscars-grind'
   | 'paroli'
 
+export const SITE_NAME = 'ProbaFrame'
 export const DEFAULT_LOCALE = 'en'
 
 /** Same locale codes as Spinarium (xray-front apps/spinarium nuxt.config), plus Romanian from the brief. */
@@ -90,6 +91,13 @@ export function getLocaleIso(code: string): string {
   return LOCALE_ISO[code as LocaleCode] ?? code
 }
 
+/** Locale of a URL path: its first segment when that is a locale code, else the default ("/ru/mines" → "ru"). */
+export function getLocaleOfPath(path: string): LocaleCode {
+  const first = path.split('/').find(Boolean) ?? ''
+
+  return (LOCALES as readonly string[]).includes(first) ? (first as LocaleCode) : DEFAULT_LOCALE
+}
+
 export function getLocalizedPath(id: string, locale: string): string {
   const path = getPagePath(id)
 
@@ -104,6 +112,17 @@ export function getLocalizedPath(id: string, locale: string): string {
 export function getPageId(path: string): string {
   const clean = path.replace(/^\/+|\/+$/g, '')
   return clean || 'index'
+}
+
+/** Page id of a URL path without its locale prefix ("/ru/aviator/predictor" → "aviator/predictor", "/ru" → "index"). */
+export function getPageIdOfPath(path: string): string {
+  const parts = path.split('/').filter(Boolean)
+
+  if (parts[0] && (LOCALES as readonly string[]).includes(parts[0])) {
+    parts.shift()
+  }
+
+  return getPageId(parts.join('/'))
 }
 
 export function getPagePath(id: string): string {

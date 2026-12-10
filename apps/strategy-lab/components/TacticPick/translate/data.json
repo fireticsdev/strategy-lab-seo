@@ -1,4 +1,52 @@
 {
+  "bn": {
+    "ComponentsTacticPick.after_a_lo_d40d": "হারের পরে",
+    "ComponentsTacticPick.after_a_wi_84f2": "জয়ের পরে",
+    "ComponentsTacticPick.change_eb39": "পরিবর্তন",
+    "ComponentsTacticPick.choose_a_s_ceb4": "একটি কৌশল বেছে নিন",
+    "ComponentsTacticPick.close_716f": "বন্ধ করুন",
+    "ComponentsTacticPick.each_one_i_22da": "প্রতিটি এক লাইনে; ফর্ম থেকে পূর্ণাঙ্গ গাইড খুলবে।",
+    "ComponentsTacticPick.first_bet_8892": "প্রথম বাজি",
+    "ComponentsTacticPick.how_to_pla_a97d": "কীভাবে খেলবেন",
+    "ComponentsTacticPick.step_by_st_9673": "ধাপে ধাপে নির্দেশাবলী",
+    "ComponentsTacticPick.strategy_c008": "কৌশল"
+  },
+  "cz": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Po prohře",
+    "ComponentsTacticPick.after_a_wi_84f2": "Po výhře",
+    "ComponentsTacticPick.change_eb39": "Změnit",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Vyberte strategii",
+    "ComponentsTacticPick.close_716f": "Zavřít",
+    "ComponentsTacticPick.each_one_i_22da": "Každý v řádku; kompletní návod otevřete ve formuláři.",
+    "ComponentsTacticPick.first_bet_8892": "První sázka",
+    "ComponentsTacticPick.how_to_pla_a97d": "Jak hrát",
+    "ComponentsTacticPick.step_by_st_9673": "Podrobný návod",
+    "ComponentsTacticPick.strategy_c008": "Strategie"
+  },
+  "de": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Nach einem Verlust",
+    "ComponentsTacticPick.after_a_wi_84f2": "Nach einem Gewinn",
+    "ComponentsTacticPick.change_eb39": "Ändern",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Wähle eine Strategie",
+    "ComponentsTacticPick.close_716f": "Schließen",
+    "ComponentsTacticPick.each_one_i_22da": "Jede in einer Zeile; der vollständige Leitfaden öffnet sich über das Formular.",
+    "ComponentsTacticPick.first_bet_8892": "Erster Einsatz",
+    "ComponentsTacticPick.how_to_pla_a97d": "So wird gespielt",
+    "ComponentsTacticPick.step_by_st_9673": "Schritt-für-Schritt-Anleitung",
+    "ComponentsTacticPick.strategy_c008": "Strategie"
+  },
+  "dk": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Efter et tab",
+    "ComponentsTacticPick.after_a_wi_84f2": "Efter en gevinst",
+    "ComponentsTacticPick.change_eb39": "Skift",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Vælg en strategi",
+    "ComponentsTacticPick.close_716f": "Luk",
+    "ComponentsTacticPick.each_one_i_22da": "Hver på en linje; den fulde guide åbnes fra formularen.",
+    "ComponentsTacticPick.first_bet_8892": "Første indsats",
+    "ComponentsTacticPick.how_to_pla_a97d": "Sådan spiller du",
+    "ComponentsTacticPick.step_by_st_9673": "Trin-for-trin instruktion",
+    "ComponentsTacticPick.strategy_c008": "Strategi"
+  },
   "en": {
     "ComponentsTacticPick.after_a_lo_d40d": "After a loss",
     "ComponentsTacticPick.after_a_wi_84f2": "After a win",
@@ -11,6 +59,138 @@
     "ComponentsTacticPick.step_by_st_9673": "Step-by-step instruction",
     "ComponentsTacticPick.strategy_c008": "Strategy"
   },
+  "es": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Tras una pérdida",
+    "ComponentsTacticPick.after_a_wi_84f2": "Tras una ganancia",
+    "ComponentsTacticPick.change_eb39": "Cambiar",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Elige una estrategia",
+    "ComponentsTacticPick.close_716f": "Cerrar",
+    "ComponentsTacticPick.each_one_i_22da": "Cada una en una línea; la guía completa se abre desde el formulario.",
+    "ComponentsTacticPick.first_bet_8892": "Primera apuesta",
+    "ComponentsTacticPick.how_to_pla_a97d": "Cómo jugar",
+    "ComponentsTacticPick.step_by_st_9673": "Instrucciones paso a paso",
+    "ComponentsTacticPick.strategy_c008": "Estrategia"
+  },
+  "fi": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Häviön jälkeen",
+    "ComponentsTacticPick.after_a_wi_84f2": "Voiton jälkeen",
+    "ComponentsTacticPick.change_eb39": "Vaihda",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Valitse strategia",
+    "ComponentsTacticPick.close_716f": "Sulje",
+    "ComponentsTacticPick.each_one_i_22da": "Jokainen omalla rivillään; koko opas avautuu lomakkeesta.",
+    "ComponentsTacticPick.first_bet_8892": "Ensimmäinen panos",
+    "ComponentsTacticPick.how_to_pla_a97d": "Miten pelata",
+    "ComponentsTacticPick.step_by_st_9673": "Vaiheittaiset ohjeet",
+    "ComponentsTacticPick.strategy_c008": "Strategia"
+  },
+  "fr": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Après une perte",
+    "ComponentsTacticPick.after_a_wi_84f2": "Après une victoire",
+    "ComponentsTacticPick.change_eb39": "Changer",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Choisir une stratégie",
+    "ComponentsTacticPick.close_716f": "Fermer",
+    "ComponentsTacticPick.each_one_i_22da": "Chacune sur une ligne ; le guide complet s'ouvre depuis le formulaire.",
+    "ComponentsTacticPick.first_bet_8892": "Première mise",
+    "ComponentsTacticPick.how_to_pla_a97d": "Comment jouer",
+    "ComponentsTacticPick.step_by_st_9673": "Instructions étape par étape",
+    "ComponentsTacticPick.strategy_c008": "Stratégie"
+  },
+  "hi": {
+    "ComponentsTacticPick.after_a_lo_d40d": "हार के बाद",
+    "ComponentsTacticPick.after_a_wi_84f2": "जीत के बाद",
+    "ComponentsTacticPick.change_eb39": "बदलें",
+    "ComponentsTacticPick.choose_a_s_ceb4": "एक रणनीति चुनें",
+    "ComponentsTacticPick.close_716f": "बंद करें",
+    "ComponentsTacticPick.each_one_i_22da": "हर एक पंक्ति में; पूर्ण मार्गदर्शिका फॉर्म से खुलती है।",
+    "ComponentsTacticPick.first_bet_8892": "पहली शर्त",
+    "ComponentsTacticPick.how_to_pla_a97d": "कैसे खेलें",
+    "ComponentsTacticPick.step_by_st_9673": "स्टेप-बाय-स्टेप निर्देश",
+    "ComponentsTacticPick.strategy_c008": "रणनीति"
+  },
+  "hu": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Veszteség után",
+    "ComponentsTacticPick.after_a_wi_84f2": "Nyeremény után",
+    "ComponentsTacticPick.change_eb39": "Módosítás",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Válassz egy stratégiát",
+    "ComponentsTacticPick.close_716f": "Bezárás",
+    "ComponentsTacticPick.each_one_i_22da": "Mindegyik egy sorban; a teljes útmutató az űrlapról nyitható meg.",
+    "ComponentsTacticPick.first_bet_8892": "Első tét",
+    "ComponentsTacticPick.how_to_pla_a97d": "Hogyan játssz",
+    "ComponentsTacticPick.step_by_st_9673": "Lépésről lépésre útmutató",
+    "ComponentsTacticPick.strategy_c008": "Stratégia"
+  },
+  "it": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Dopo una perdita",
+    "ComponentsTacticPick.after_a_wi_84f2": "Dopo una vincita",
+    "ComponentsTacticPick.change_eb39": "Cambia",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Scegli una strategia",
+    "ComponentsTacticPick.close_716f": "Chiudi",
+    "ComponentsTacticPick.each_one_i_22da": "Ognuna su una riga; la guida completa si apre dal modulo.",
+    "ComponentsTacticPick.first_bet_8892": "Prima scommessa",
+    "ComponentsTacticPick.how_to_pla_a97d": "Come si gioca",
+    "ComponentsTacticPick.step_by_st_9673": "Istruzioni passo dopo passo",
+    "ComponentsTacticPick.strategy_c008": "Strategia"
+  },
+  "nl": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Na verlies",
+    "ComponentsTacticPick.after_a_wi_84f2": "Na winst",
+    "ComponentsTacticPick.change_eb39": "Wijzigen",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Kies een strategie",
+    "ComponentsTacticPick.close_716f": "Sluiten",
+    "ComponentsTacticPick.each_one_i_22da": "Elk op een regel; de volledige gids opent vanuit het formulier.",
+    "ComponentsTacticPick.first_bet_8892": "Eerste inzet",
+    "ComponentsTacticPick.how_to_pla_a97d": "Hoe te spelen",
+    "ComponentsTacticPick.step_by_st_9673": "Stapsgewijze instructie",
+    "ComponentsTacticPick.strategy_c008": "Strategie"
+  },
+  "no": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Etter et tap",
+    "ComponentsTacticPick.after_a_wi_84f2": "Etter en gevinst",
+    "ComponentsTacticPick.change_eb39": "Endre",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Velg en strategi",
+    "ComponentsTacticPick.close_716f": "Lukk",
+    "ComponentsTacticPick.each_one_i_22da": "Hver på en linje; hele guiden åpnes fra skjemaet.",
+    "ComponentsTacticPick.first_bet_8892": "Første innsats",
+    "ComponentsTacticPick.how_to_pla_a97d": "Hvordan spille",
+    "ComponentsTacticPick.step_by_st_9673": "Steg-for-steg instruksjon",
+    "ComponentsTacticPick.strategy_c008": "Strategi"
+  },
+  "pl": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Po przegranej",
+    "ComponentsTacticPick.after_a_wi_84f2": "Po wygranej",
+    "ComponentsTacticPick.change_eb39": "Zmień",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Wybierz strategię",
+    "ComponentsTacticPick.close_716f": "Zamknij",
+    "ComponentsTacticPick.each_one_i_22da": "Każda w osobnej linii; pełny przewodnik otwiera się z formularza.",
+    "ComponentsTacticPick.first_bet_8892": "Pierwszy zakład",
+    "ComponentsTacticPick.how_to_pla_a97d": "Jak grać",
+    "ComponentsTacticPick.step_by_st_9673": "Instrukcja krok po kroku",
+    "ComponentsTacticPick.strategy_c008": "Strategia"
+  },
+  "pt": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Após uma perda",
+    "ComponentsTacticPick.after_a_wi_84f2": "Após uma vitória",
+    "ComponentsTacticPick.change_eb39": "Alterar",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Escolha uma estratégia",
+    "ComponentsTacticPick.close_716f": "Fechar",
+    "ComponentsTacticPick.each_one_i_22da": "Cada uma em uma linha; o guia completo abre a partir do formulário.",
+    "ComponentsTacticPick.first_bet_8892": "Primeira aposta",
+    "ComponentsTacticPick.how_to_pla_a97d": "Como jogar",
+    "ComponentsTacticPick.step_by_st_9673": "Instruções passo a passo",
+    "ComponentsTacticPick.strategy_c008": "Estratégia"
+  },
+  "ro": {
+    "ComponentsTacticPick.after_a_lo_d40d": "După o pierdere",
+    "ComponentsTacticPick.after_a_wi_84f2": "După un câștig",
+    "ComponentsTacticPick.change_eb39": "Modifică",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Alege o strategie",
+    "ComponentsTacticPick.close_716f": "Închide",
+    "ComponentsTacticPick.each_one_i_22da": "Fiecare pe un rând; ghidul complet se deschide din formular.",
+    "ComponentsTacticPick.first_bet_8892": "Primul pariu",
+    "ComponentsTacticPick.how_to_pla_a97d": "Cum să joci",
+    "ComponentsTacticPick.step_by_st_9673": "Instrucțiuni pas cu pas",
+    "ComponentsTacticPick.strategy_c008": "Strategie"
+  },
   "ru": {
     "ComponentsTacticPick.after_a_lo_d40d": "После проигрыша",
     "ComponentsTacticPick.after_a_wi_84f2": "После выигрыша",
@@ -22,5 +202,41 @@
     "ComponentsTacticPick.how_to_pla_a97d": "Как играть",
     "ComponentsTacticPick.step_by_st_9673": "Пошаговая инструкция",
     "ComponentsTacticPick.strategy_c008": "Стратегия"
+  },
+  "se": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Efter en förlust",
+    "ComponentsTacticPick.after_a_wi_84f2": "Efter en vinst",
+    "ComponentsTacticPick.change_eb39": "Ändra",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Välj en strategi",
+    "ComponentsTacticPick.close_716f": "Stäng",
+    "ComponentsTacticPick.each_one_i_22da": "Varje på en rad; den fullständiga guiden öppnas från formuläret.",
+    "ComponentsTacticPick.first_bet_8892": "Första insats",
+    "ComponentsTacticPick.how_to_pla_a97d": "Hur man spelar",
+    "ComponentsTacticPick.step_by_st_9673": "Steg-för-steg instruktion",
+    "ComponentsTacticPick.strategy_c008": "Strategi"
+  },
+  "si": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Po izgubi",
+    "ComponentsTacticPick.after_a_wi_84f2": "Po zmagi",
+    "ComponentsTacticPick.change_eb39": "Spremeni",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Izberi strategijo",
+    "ComponentsTacticPick.close_716f": "Zapri",
+    "ComponentsTacticPick.each_one_i_22da": "Vsaka v svoji vrstici; celoten vodnik se odpre iz obrazca.",
+    "ComponentsTacticPick.first_bet_8892": "Prva stava",
+    "ComponentsTacticPick.how_to_pla_a97d": "Kako igrati",
+    "ComponentsTacticPick.step_by_st_9673": "Navodila po korakih",
+    "ComponentsTacticPick.strategy_c008": "Strategija"
+  },
+  "sk": {
+    "ComponentsTacticPick.after_a_lo_d40d": "Po prehre",
+    "ComponentsTacticPick.after_a_wi_84f2": "Po výhre",
+    "ComponentsTacticPick.change_eb39": "Zmeniť",
+    "ComponentsTacticPick.choose_a_s_ceb4": "Vyberte stratégiu",
+    "ComponentsTacticPick.close_716f": "Zavrieť",
+    "ComponentsTacticPick.each_one_i_22da": "Každý v riadku; kompletný návod sa otvorí z formulára.",
+    "ComponentsTacticPick.first_bet_8892": "Prvá stávka",
+    "ComponentsTacticPick.how_to_pla_a97d": "Ako hrať",
+    "ComponentsTacticPick.step_by_st_9673": "Podrobný návod",
+    "ComponentsTacticPick.strategy_c008": "Stratégia"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "title": "Calculadora de Probabilidades y Estrategia de Mines",
+  "description": "Calculadora de Mines para tableros 5×5: probabilidad de abrir casillas seguras con 1 a 24 minas y pagos justos. La IA prueba cada táctica por ti.",
+  "h1": "Calculadora de probabilidades y estrategia de Mines",
+  "lead": "Elige las minas y las casillas: con 3 minas, abrir cinco casillas seguidas ocurre en el 49.6% de las rondas. La IA prueba cada sistema en cuatro tableros y muestra las tres estrategias que más logran tu objetivo.",
+  "sections": [
+    {
+      "heading": "La probabilidad de abrir casillas seguras",
+      "body": [
+        "Un tablero de 5×5 tiene 25 casillas. Con 3 minas, dos casillas seguidas salen en el 77% de las rondas; cinco, en el 49.6%. El pago es el RTP dividido por esa probabilidad."
+      ]
+    },
+    {
+      "heading": "Mines y Tower",
+      "body": [
+        "Tower tiene el mismo sistema de retiro paso a paso al 99%. El selector también comprueba las mejores estrategias allí."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cuál es la mejor estrategia para Mines?",
+      "answer": "Usa el selector de IA con tu presupuesto y objetivo: prueba cada tablero con todos los sistemas de apuestas."
+    },
+    {
+      "question": "¿Cuántas casillas debería abrir?",
+      "answer": "Menos casillas ganan más seguido y pagan menos. La calculadora de probabilidades muestra la opción exacta para cualquier tablero."
+    }
+  ]
+}

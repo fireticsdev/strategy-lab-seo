@@ -1,8 +1,8 @@
 {
-  "title": "Plinko Strategy: AI Picks the Best Risk Level and Tactic",
-  "description": "Plinko strategy picked by AI: low, medium and high risk with every tactic tested on thousands of sessions, plus the odds of every slot.",
-  "h1": "Plinko strategy: let the AI pick it",
-  "lead": "The AI tests every betting system at low, medium and high risk and shows the three strategies that reach your goal most often, in four Plinko versions.",
+  "title": "Plinko Probability Calculator: Odds of Every Slot, 8 to 16 Rows",
+  "description": "Plinko probability calculator: the exact chance of every slot on 8, 12 and 16 rows, C(n, k) ÷ 2^n, with a model payout table. Then the AI tests every tactic.",
+  "h1": "Plinko probability calculator and strategy",
+  "lead": "Pick 8, 12 or 16 rows and see how often the ball lands in each slot: on 16 rows an edge slot gets one ball in 65,536. Then the AI tests every betting system at low, medium and high risk.",
   "sections": [
     {
       "heading": "The odds of every slot",

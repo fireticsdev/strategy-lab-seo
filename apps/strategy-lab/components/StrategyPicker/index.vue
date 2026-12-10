@@ -271,11 +271,26 @@
                 name="play-fill"
                 class="size-4"
               />
-              {{ t('Play') }}
+              {{ t('Play %s', [ctaVersion?.title ?? labGame.title]) }}
             </button>
           </div>
         </li>
       </ol>
+      <p
+        v-if="canPlay && ctaVersion && ctaVersion.id !== primary.id"
+        class="text-body-xs"
+        :class="$style.foot"
+        data-testid="strategy-picker-similar"
+      >
+        {{
+          t('The button opens %s, a similar game at RTP %s. The numbers above are for %s at RTP %s.', [
+            ctaVersion.title,
+            formatPercent(ctaVersion.rtp, 1),
+            primary.title,
+            formatPercent(primary.rtp, 1),
+          ])
+        }}
+      </p>
       <p
         class="text-body-2xs"
         :class="$style.foot"

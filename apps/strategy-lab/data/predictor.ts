@@ -30,7 +30,7 @@ export type RouletteType = 'corner' | 'dozen' | 'even' | 'sixline' | 'split' | '
 
 /** Rounds of each tier in a 10-round plan. */
 export const PLAN_TIERS: Record<BetTier, number> = { bad: 2, fair: 3, good: 5 }
-/** A forecast: the rounds it plans, the times it plays them for every strategy, the rounds of history it reads. */
+/** A forecast: the rounds it plans, the times it plays them for every strategy, the sample rounds of the model it shows first. */
 export const FORECAST_ROUNDS = 10
 export const FORECAST_RUNS = 10_000
 export const FORECAST_HISTORY = 60

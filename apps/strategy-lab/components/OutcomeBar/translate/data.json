@@ -1,14 +1,122 @@
 {
+  "bn": {
+    "ComponentsOutcomeBar.played_all_44e6": "সব %s রাউন্ড খেলা হয়েছে",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "চিপস শেষ",
+    "ComponentsOutcomeBar.reached_th_f436": "লক্ষ্যে পৌঁছেছে, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "লস লিমিটে থেমেছে"
+  },
+  "cz": {
+    "ComponentsOutcomeBar.played_all_44e6": "Odehráno všech %s kol",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Došly žetony",
+    "ComponentsOutcomeBar.reached_th_f436": "Dosaženo cíle, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Zastaveno na limitu ztráty"
+  },
+  "de": {
+    "ComponentsOutcomeBar.played_all_44e6": "Alle %s Runden gespielt",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Keine Chips mehr übrig",
+    "ComponentsOutcomeBar.reached_th_f436": "Ziel erreicht, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Bei Verlustlimit gestoppt"
+  },
+  "dk": {
+    "ComponentsOutcomeBar.played_all_44e6": "Spillede alle %s runder",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Løb tør for chips",
+    "ComponentsOutcomeBar.reached_th_f436": "Nåede målet, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stoppede ved tabsgrænsen"
+  },
   "en": {
     "ComponentsOutcomeBar.played_all_44e6": "Played all %s rounds",
     "ComponentsOutcomeBar.ran_out_of_9a1a": "Ran out of chips",
     "ComponentsOutcomeBar.reached_th_f436": "Reached the goal, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Stopped at the loss limit"
   },
+  "es": {
+    "ComponentsOutcomeBar.played_all_44e6": "Jugadas todas las %s rondas",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Se acabaron las fichas",
+    "ComponentsOutcomeBar.reached_th_f436": "Objetivo alcanzado, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Detenido en el límite de pérdidas"
+  },
+  "fi": {
+    "ComponentsOutcomeBar.played_all_44e6": "Pelattu kaikki %s kierrosta",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Pelimerkit loppuivat",
+    "ComponentsOutcomeBar.reached_th_f436": "Tavoite saavutettu, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Pysäytetty tappiorajan kohdalla"
+  },
+  "fr": {
+    "ComponentsOutcomeBar.played_all_44e6": "Tous les %s tours joués",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Plus de jetons",
+    "ComponentsOutcomeBar.reached_th_f436": "Objectif atteint, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Arrêté à la limite de perte"
+  },
+  "hi": {
+    "ComponentsOutcomeBar.played_all_44e6": "सभी %s राउंड खेले गए",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "चिप्स खत्म हो गए",
+    "ComponentsOutcomeBar.reached_th_f436": "लक्ष्य तक पहुंचे, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "लॉस लिमिट पर रुक गए"
+  },
+  "hu": {
+    "ComponentsOutcomeBar.played_all_44e6": "Mind a(z) %s kör lejátszva",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Elfogyott a zseton",
+    "ComponentsOutcomeBar.reached_th_f436": "Cél elérve, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Veszteséghatárnál megállítva"
+  },
+  "it": {
+    "ComponentsOutcomeBar.played_all_44e6": "Giocati tutti i %s round",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Chip esaurite",
+    "ComponentsOutcomeBar.reached_th_f436": "Obiettivo raggiunto, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Arrestato al limite di perdita"
+  },
+  "nl": {
+    "ComponentsOutcomeBar.played_all_44e6": "Alle %s rondes gespeeld",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Chips op",
+    "ComponentsOutcomeBar.reached_th_f436": "Doel bereikt, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Gestopt bij de verlieslimiet"
+  },
+  "no": {
+    "ComponentsOutcomeBar.played_all_44e6": "Spilte alle %s runder",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Gikk tom for sjetonger",
+    "ComponentsOutcomeBar.reached_th_f436": "Nådde målet, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stoppet ved tapsgrensen"
+  },
+  "pl": {
+    "ComponentsOutcomeBar.played_all_44e6": "Rozegrano wszystkie %s rundy",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Brak żetonów",
+    "ComponentsOutcomeBar.reached_th_f436": "Osiągnięto cel, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Zatrzymano na limicie strat"
+  },
+  "pt": {
+    "ComponentsOutcomeBar.played_all_44e6": "Todas as %s rondas jogadas",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Fichas esgotadas",
+    "ComponentsOutcomeBar.reached_th_f436": "Objetivo alcançado, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Parado no limite de perda"
+  },
+  "ro": {
+    "ComponentsOutcomeBar.played_all_44e6": "Toate cele %s runde jucate",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Jetoane epuizate",
+    "ComponentsOutcomeBar.reached_th_f436": "Obiectiv atins, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Oprit la limita de pierdere"
+  },
   "ru": {
     "ComponentsOutcomeBar.played_all_44e6": "Сыграли все %s раундов",
     "ComponentsOutcomeBar.ran_out_of_9a1a": "Остались без фишек",
     "ComponentsOutcomeBar.reached_th_f436": "Дошли до цели, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Остановились на лимите потерь"
+  },
+  "se": {
+    "ComponentsOutcomeBar.played_all_44e6": "Spelade alla %s rundor",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Slut på marker",
+    "ComponentsOutcomeBar.reached_th_f436": "Nådde målet, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stoppade vid förlustgränsen"
+  },
+  "si": {
+    "ComponentsOutcomeBar.played_all_44e6": "Odigranih vseh %s rund",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Zmanjkalo žetonov",
+    "ComponentsOutcomeBar.reached_th_f436": "Dosežen cilj, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Ustavljeno pri limitu izgube"
+  },
+  "sk": {
+    "ComponentsOutcomeBar.played_all_44e6": "Oohraných všetkých %s kôl",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Došli žetóny",
+    "ComponentsOutcomeBar.reached_th_f436": "Dosiahnutý cieľ, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Zastavené na limite straty"
   }
 }

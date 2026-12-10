@@ -47,13 +47,23 @@
         testid="chance-tiles"
       />
     </div>
-    <LabChoiceChips
+    <div
       v-else-if="mode === 'plinko'"
-      v-model="risk"
-      :label="t('Risk')"
-      :options="riskOptions"
-      testid="chance-risk"
-    />
+      :class="$style.chips"
+    >
+      <LabChoiceChips
+        v-model="rows"
+        :label="t('Rows')"
+        :options="rowOptions"
+        testid="chance-rows"
+      />
+      <LabChoiceChips
+        v-model="risk"
+        :label="t('Risk')"
+        :options="riskOptions"
+        testid="chance-risk"
+      />
+    </div>
 
     <ul
       v-if="mode !== 'plinko'"
@@ -72,8 +82,10 @@
     <div
       v-else
       :class="$style.board"
+      :style="{ '--slots': plinko.multipliers.length }"
+      :data-dense="rows > 12 || undefined"
       role="img"
-      :aria-label="t('Plinko payouts by slot, 12 rows')"
+      :aria-label="t('Plinko payouts by slot, %s rows', [rows])"
     >
       <div
         v-for="(slot, index) in plinko.multipliers"
@@ -92,16 +104,46 @@
         </span>
       </div>
     </div>
-    <p
-      v-if="mode === 'plinko'"
-      class="text-body-xs"
-    >
-      {{
-        t('Bars: how often the ball lands in each slot. A ball pays more than the stake in %s of drops.', [
-          formatPercent(plinkoWin, 1),
-        ])
-      }}
-    </p>
+    <template v-if="mode === 'plinko'">
+      <p class="text-body-xs">
+        {{
+          t('Bars: how often the ball lands in each slot. A ball pays more than the stake in %s of drops.', [
+            formatPercent(plinkoWin, 1),
+          ])
+        }}
+      </p>
+      <!-- Exact chance of every slot, C(rows, k) ÷ 2^rows; a slot and its mirror share the chance and the payout. -->
+      <table
+        :class="$style.table"
+        data-testid="chance-slots"
+      >
+        <caption class="text-body-xs">
+          {{
+            t(
+              'Chance of each slot, %s rows. Slots are counted from the edge; the mirror slot on the other side is the same.',
+              [rows],
+            )
+          }}
+        </caption>
+        <thead>
+          <tr class="text-body-strong-xs">
+            <th scope="col">{{ t('Slot from the edge') }}</th>
+            <th scope="col">{{ t('Chance') }}</th>
+            <th scope="col">{{ t('Model payout') }}</th>
+          </tr>
+        </thead>
+        <tbody class="text-body-sm">
+          <tr
+            v-for="pocket in pockets"
+            :key="pocket.slot"
+          >
+            <th scope="row">{{ pocket.slot }}</th>
+            <td>{{ formatPercent(pocket.chance, pocket.digits) }}</td>
+            <td>{{ formatNumber(pocket.payout, pocket.payout >= 10 ? 0 : 2) }}×</td>
+          </tr>
+        </tbody>
+      </table>
+    </template>
 
     <p class="text-body-xs">{{ predictorNote }}</p>
   </section>
@@ -109,10 +151,12 @@
 
 <script setup lang="ts">
   // Exact odds of one round. Crash-type games: P(reach ×N) = RTP ÷ N. Mines: hypergeometric chance of opening
-  // k safe tiles (utils/sim/draw.ts). Plinko: the 12-row board of the model at the page game's RTP.
+  // k safe tiles (utils/sim/draw.ts). Plinko: the chance of every slot is exact, C(rows, k) ÷ 2^rows for a ball that
+  // goes left or right with equal chance at each peg; the payouts are the model table (getPlinkoTable) scaled to the
+  // page game's RTP, not the paytable of a specific game, and the text says so.
   import { getPrimary, LAB_GAMES, type LabGameId } from '@/data/lab'
   import { drawProbability } from '@/utils/sim/draw'
-  import { getCashoutChance, getPlinkoTable, type PlinkoRisk } from '@/utils/sim/games'
+  import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
 
   const props = defineProps<{ game: LabGameId }>()
 
@@ -134,8 +178,18 @@
   const multiplier = ref(2)
   const streak = ref(3)
   const mines = ref(3)
-  const tiles = ref(3)
+  const tiles = ref(5)
   const risk = ref<PlinkoRisk>('medium')
+  const rows = ref<PlinkoRows>(12)
+  const rowOptions = computed(() =>
+    ([8, 12, 16] as const).map((value) => ({ label: t('%s rows', [value]), value })),
+  )
+
+  // The first change of any input is the "used the calculator" signal for this page and visit.
+  const { trackOnce } = useAnalytics()
+  watch([multiplier, streak, mines, tiles, risk, rows], () => {
+    trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
+  })
   const riskOptions = computed(() => [
     { label: t('Low risk'), value: 'low' as const },
     { label: t('Medium risk'), value: 'medium' as const },
@@ -146,12 +200,14 @@
     switch (mode.value) {
       case 'mines':
         return t(
-          '25 tiles. Chance to open k safe tiles in a row = C(25 − mines, k) ÷ C(25, k). Fair payout = RTP ÷ chance.',
+          '%s: a 5×5 board of 25 tiles, RTP %s. Chance to open k safe tiles in a row = C(25 − mines, k) ÷ C(25, k). Fair payout = RTP ÷ chance.',
+          [game.title, formatPercent(rtp, 1)],
         )
       case 'plinko':
-        return t('12 rows; each peg sends the ball left or right with equal chance. Payouts scaled to RTP %s.', [
-          formatPercent(rtp, 1),
-        ])
+        return t(
+          'Each peg sends the ball left or right with equal chance, so the chance of a slot is exact. Payouts are a model table scaled to RTP %s, not the paytable of a specific game.',
+          [formatPercent(rtp, 1)],
+        )
       case 'roulette':
         return t('Single zero, 37 pockets. Every bet returns %s of the stake on average.', [formatPercent(rtp, 1)])
       default:
@@ -188,7 +244,16 @@
     ]
   })
 
-  const plinko = computed(() => getPlinkoTable(12, risk.value, rtp))
+  const plinko = computed(() => getPlinkoTable(rows.value, risk.value, rtp))
+  /** One side of the board, edge to centre: a slot and its mirror have the same chance and payout. */
+  const pockets = computed(() =>
+    plinko.value.probabilities.slice(0, rows.value / 2 + 1).map((chance, index) => ({
+      chance,
+      digits: getPercentDigits(chance),
+      payout: plinko.value.multipliers[index] ?? 0,
+      slot: index + 1,
+    })),
+  )
   const plinkoMax = computed(() => Math.max(...plinko.value.probabilities))
   const plinkoWin = computed(() =>
     plinko.value.multipliers.reduce(
@@ -196,6 +261,17 @@
       0,
     ),
   )
+
+  /** Enough decimals that the rarest slot (1 in 65,536 on 16 rows) does not read as 0%. */
+  function getPercentDigits(value: number): number {
+    if (value >= 0.1) {
+      return 1
+    }
+    if (value >= 0.01) {
+      return 2
+    }
+    return value >= 0.001 ? 3 : 4
+  }
 
   const predictorNote = computed(() =>
     t('The same chance holds for every round: the base the AI predictor and strategy picker work from.'),
@@ -253,12 +329,64 @@
     }
   }
 
+  .chips {
+    display: grid;
+    gap: 12px;
+  }
+
   .board {
     display: grid;
-    grid-template-columns: repeat(13, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--slots, 13), minmax(0, 1fr));
     align-items: end;
     gap: 4px;
     height: 160px;
+  }
+
+  /* 17 slots on a phone: the payouts turn sideways so "1000×" still fits its column. */
+  .board[data-dense] {
+    gap: 2px;
+    height: 180px;
+
+    .slot span:last-child {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    caption {
+      margin-bottom: 8px;
+      color: var(--lab-muted);
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--lab-line-soft);
+      text-align: right;
+    }
+
+    th:first-child {
+      text-align: left;
+    }
+
+    thead th {
+      color: var(--lab-muted);
+    }
+
+    tbody th {
+      color: var(--lab-muted);
+      font-weight: inherit;
+    }
+
+    td {
+      color: var(--lab-text);
+    }
   }
 
   .slot {

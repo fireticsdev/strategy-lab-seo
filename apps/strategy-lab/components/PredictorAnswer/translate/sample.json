@@ -1,0 +1,5 @@
+{
+  "ComponentsPredictorAnswer.chance_of__9e9d": "Chance of one round in the %s model, exact for the model.",
+  "ComponentsPredictorAnswer.no_app_see_faf8": "No app sees the next round: rounds are random and independent. In the %s model, RTP %s, a round reaches ×N with chance RTP ÷ N. Provably fair proves a round was fixed before it starts, not what it will be.",
+  "ComponentsPredictorAnswer.short_answ_4b06": "Short answer"
+}

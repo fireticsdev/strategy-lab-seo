@@ -1,0 +1,35 @@
+{
+  "title": "Estrategia Aviator: la IA elige el mejor cash-out y táctica",
+  "description": "Estrategia Aviator por IA: tácticas y cash-outs probados en miles de sesiones, calculadora de probabilidades y el mismo plan en Aviaspin.",
+  "h1": "Estrategia Aviator: deja que la IA la elija",
+  "lead": "La IA prueba Martingale, Fibonacci, D'Alembert y cinco sistemas más con cash-outs de ×1.5 a ×10 y muestra los tres que alcanzan tu objetivo con más frecuencia.",
+  "sections": [
+    {
+      "heading": "Probabilidades de cada cash-out",
+      "body": [
+        "Aviator tiene un retorno al jugador del 97% (Spribe), así que una ronda llega a ×M con una probabilidad de 0.97 ÷ M: ×1.5 en el 64.7% de las rondas, ×2 en el 48.5%, ×10 en el 9.7%.",
+        "Un cash-out bajo gana seguido y paga poco; uno alto paga más y gana con menos frecuencia. El selector de estrategias encuentra la combinación de cash-out y sistema de apuestas que se ajusta a tu objetivo."
+      ]
+    },
+    {
+      "heading": "Aviator y Aviaspin",
+      "body": [
+        "Aviaspin tiene la misma mecánica de cash-out con un retorno del 99%. El selector analiza las mejores estrategias en ambos, sobre las mismas sesiones."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cuál es la mejor estrategia para Aviator?",
+      "answer": "Usa el selector de IA de arriba con tu presupuesto y objetivo: te mostrará las tres estrategias que alcanzan esa meta con mayor frecuencia."
+    },
+    {
+      "question": "¿Qué probabilidad hay de alcanzar ×2 en Aviator?",
+      "answer": "48.5%: el retorno al jugador, 97%, dividido por 2."
+    },
+    {
+      "question": "¿Funciona el sistema Martingale en Aviator?",
+      "answer": "Alcanza objetivos pequeños con frecuencia. El análisis muestra qué tan seguido y lo compara con otros siete sistemas."
+    }
+  ]
+}

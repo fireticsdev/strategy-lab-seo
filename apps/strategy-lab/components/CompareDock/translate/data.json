@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsCompareDock.comparison_347c": "তুলনা"
+  },
+  "cz": {
+    "ComponentsCompareDock.comparison_347c": "Porovnání"
+  },
+  "de": {
+    "ComponentsCompareDock.comparison_347c": "Vergleich"
+  },
+  "dk": {
+    "ComponentsCompareDock.comparison_347c": "Sammenligning"
+  },
   "en": {
     "ComponentsCompareDock.comparison_347c": "Comparison"
   },
+  "es": {
+    "ComponentsCompareDock.comparison_347c": "Comparación"
+  },
+  "fi": {
+    "ComponentsCompareDock.comparison_347c": "Vertailu"
+  },
+  "fr": {
+    "ComponentsCompareDock.comparison_347c": "Comparaison"
+  },
+  "hi": {
+    "ComponentsCompareDock.comparison_347c": "तुलना"
+  },
+  "hu": {
+    "ComponentsCompareDock.comparison_347c": "Összehasonlítás"
+  },
+  "it": {
+    "ComponentsCompareDock.comparison_347c": "Confronto"
+  },
+  "nl": {
+    "ComponentsCompareDock.comparison_347c": "Vergelijking"
+  },
+  "no": {
+    "ComponentsCompareDock.comparison_347c": "Sammenligning"
+  },
+  "pl": {
+    "ComponentsCompareDock.comparison_347c": "Porównanie"
+  },
+  "pt": {
+    "ComponentsCompareDock.comparison_347c": "Comparação"
+  },
+  "ro": {
+    "ComponentsCompareDock.comparison_347c": "Comparație"
+  },
   "ru": {
     "ComponentsCompareDock.comparison_347c": "Сравнение"
+  },
+  "se": {
+    "ComponentsCompareDock.comparison_347c": "Jämförelse"
+  },
+  "si": {
+    "ComponentsCompareDock.comparison_347c": "Primerjava"
+  },
+  "sk": {
+    "ComponentsCompareDock.comparison_347c": "Porovnanie"
   }
 }

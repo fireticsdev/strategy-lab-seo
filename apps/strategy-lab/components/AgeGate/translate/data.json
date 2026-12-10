@@ -1,15 +1,27 @@
 {
   "bn": {
-    "ComponentsAgeGate.no_7fa3": "না"
+    "ComponentsAgeGate.are_you_s__ba20": "আপনার বয়স কি %s বা তার বেশি?",
+    "ComponentsAgeGate.no_7fa3": "না",
+    "ComponentsAgeGate.the_game_o_8895": "এই গেমটি একটি আসল টাকার ক্যাসিনোতে খোলে। শুধুমাত্র তখনই এগিয়ে যান যদি আপনার বয়স জুয়া খেলার আইনি সীমার মধ্যে হয় এবং আপনার এলাকায় অনলাইন ক্যাসিনো বৈধ হয়।",
+    "ComponentsAgeGate.yes_i_am_s_178e": "হ্যাঁ, আমার বয়স %s+"
   },
   "cz": {
-    "ComponentsAgeGate.no_7fa3": "Ne"
+    "ComponentsAgeGate.are_you_s__ba20": "Je vám %s let nebo více?",
+    "ComponentsAgeGate.no_7fa3": "Ne",
+    "ComponentsAgeGate.the_game_o_8895": "Hra se otevírá v kasinu s reálnými penězi. Pokračujte pouze tehdy, pokud jste dosáhli zákonného věku pro hazardní hry a online kasina jsou ve vaší zemi povolena.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ano, je mi %s+"
   },
   "de": {
-    "ComponentsAgeGate.no_7fa3": "Nein"
+    "ComponentsAgeGate.are_you_s__ba20": "Bist du %s oder älter?",
+    "ComponentsAgeGate.no_7fa3": "Nein",
+    "ComponentsAgeGate.the_game_o_8895": "Das Spiel führt zu einem Echtgeld-Casino. Fahre nur fort, wenn du das gesetzliche Mindestalter für Glücksspiel erreicht hast und Online-Casinos an deinem Wohnort erlaubt sind.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, ich bin %s+"
   },
   "dk": {
-    "ComponentsAgeGate.no_7fa3": "Nej"
+    "ComponentsAgeGate.are_you_s__ba20": "Er du %s eller ældre?",
+    "ComponentsAgeGate.no_7fa3": "Nej",
+    "ComponentsAgeGate.the_game_o_8895": "Spillet åbner i et casino med rigtige penge. Fortsæt kun, hvis du er over den lovlige lavalder for pengespil, og hvis online casinoer er tilladt, hvor du bor.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jeg er %s+"
   },
   "en": {
     "ComponentsAgeGate.are_you_s__ba20": "Are you %s or older?",
@@ -18,37 +30,70 @@
     "ComponentsAgeGate.yes_i_am_s_178e": "Yes, I am %s+"
   },
   "es": {
-    "ComponentsAgeGate.no_7fa3": "No"
+    "ComponentsAgeGate.are_you_s__ba20": "¿Tienes %s años o más?",
+    "ComponentsAgeGate.no_7fa3": "No",
+    "ComponentsAgeGate.the_game_o_8895": "El juego se abre en un casino con dinero real. Solo continúa si tienes la edad legal para apostar y los casinos online están permitidos donde vives.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Sí, tengo %s+"
   },
   "fi": {
-    "ComponentsAgeGate.no_7fa3": "Ei"
+    "ComponentsAgeGate.are_you_s__ba20": "Oletko %s tai vanhempi?",
+    "ComponentsAgeGate.no_7fa3": "Ei",
+    "ComponentsAgeGate.the_game_o_8895": "Peli avautuu oikean rahan kasinolle. Jatka vain, jos olet saavuttanut rahapeleille säädetyn laillisen iän ja nettikasinot ovat sallittuja asuinalueellasi.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Kyllä, olen %s+"
   },
   "fr": {
-    "ComponentsAgeGate.no_7fa3": "Non"
+    "ComponentsAgeGate.are_you_s__ba20": "Avez-vous %s ans ou plus ?",
+    "ComponentsAgeGate.no_7fa3": "Non",
+    "ComponentsAgeGate.the_game_o_8895": "Le jeu s'ouvre dans un casino en argent réel. Ne continuez que si vous avez l'âge légal pour jouer et que les casinos en ligne sont autorisés là où vous habitez.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Oui, j'ai %s+"
   },
   "hi": {
-    "ComponentsAgeGate.no_7fa3": "नहीं"
+    "ComponentsAgeGate.are_you_s__ba20": "क्या आपकी उम्र %s या उससे अधिक है?",
+    "ComponentsAgeGate.no_7fa3": "नहीं",
+    "ComponentsAgeGate.the_game_o_8895": "यह गेम असली पैसे वाले कैसीनो में खुलता है। केवल तभी आगे बढ़ें जब आप जुआ खेलने की कानूनी उम्र के हों और आपके क्षेत्र में ऑनलाइन कैसीनो की अनुमति हो।",
+    "ComponentsAgeGate.yes_i_am_s_178e": "हाँ, मेरी उम्र %s+ है"
   },
   "hu": {
-    "ComponentsAgeGate.no_7fa3": "Nem"
+    "ComponentsAgeGate.are_you_s__ba20": "Ön %s éves vagy idősebb?",
+    "ComponentsAgeGate.no_7fa3": "Nem",
+    "ComponentsAgeGate.the_game_o_8895": "A játék valódi pénzes kaszinóban nyílik meg. Csak akkor folytassa, ha elérte a szerencsejátékhoz szükséges törvényes életkort, és az online kaszinók engedélyezettek az Ön lakóhelyén.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Igen, %s+ vagyok"
   },
   "it": {
-    "ComponentsAgeGate.no_7fa3": "No"
+    "ComponentsAgeGate.are_you_s__ba20": "Hai almeno %s anni?",
+    "ComponentsAgeGate.no_7fa3": "No",
+    "ComponentsAgeGate.the_game_o_8895": "Il gioco si apre in un casinò con denaro reale. Procedi solo se hai l'età legale per il gioco d'azzardo e i casinò online sono consentiti nel luogo in cui risiedi.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Sì, ho %s+"
   },
   "nl": {
-    "ComponentsAgeGate.no_7fa3": "Nee"
+    "ComponentsAgeGate.are_you_s__ba20": "Ben je %s of ouder?",
+    "ComponentsAgeGate.no_7fa3": "Nee",
+    "ComponentsAgeGate.the_game_o_8895": "Het spel opent in een echt geld casino. Ga alleen door als je de wettelijke leeftijd voor gokken hebt bereikt en online casino's zijn toegestaan waar je woont.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, ik ben %s+"
   },
   "no": {
-    "ComponentsAgeGate.no_7fa3": "Nei"
+    "ComponentsAgeGate.are_you_s__ba20": "Er du %s eller eldre?",
+    "ComponentsAgeGate.no_7fa3": "Nei",
+    "ComponentsAgeGate.the_game_o_8895": "Spillet åpner i et casino med ekte penger. Fortsett kun hvis du er over den lovlige lavalderen for pengespill og nettcasinoer er tillatt der du bor.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jeg er %s+"
   },
   "pl": {
-    "ComponentsAgeGate.no_7fa3": "Nie"
+    "ComponentsAgeGate.are_you_s__ba20": "Czy masz ukończone %s lat?",
+    "ComponentsAgeGate.no_7fa3": "Nie",
+    "ComponentsAgeGate.the_game_o_8895": "Gra otwiera się w kasynie na prawdziwe pieniądze. Kontynuuj tylko, jeśli osiągnąłeś ustawowy wiek uprawniający do hazardu, a kasyna online są dozwolone w Twoim miejscu zamieszkania.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Tak, mam %s+"
   },
   "pt": {
-    "ComponentsAgeGate.no_7fa3": "Não"
+    "ComponentsAgeGate.are_you_s__ba20": "Tens %s anos ou mais?",
+    "ComponentsAgeGate.no_7fa3": "Não",
+    "ComponentsAgeGate.the_game_o_8895": "O jogo abre-se num casino a dinheiro real. Só continua se tiveres a idade legal para jogar e os casinos online forem permitidos onde vives.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Sim, tenho %s+"
   },
   "ro": {
-    "ComponentsAgeGate.no_7fa3": "Nu"
+    "ComponentsAgeGate.are_you_s__ba20": "Ai %s ani sau mai mult?",
+    "ComponentsAgeGate.no_7fa3": "Nu",
+    "ComponentsAgeGate.the_game_o_8895": "Jocul se deschide într-un cazinou pe bani reali. Continuă doar dacă ai vârsta legală pentru jocuri de noroc și cazinourile online sunt permise în locul în care locuiești.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Da, am %s+"
   },
   "ru": {
     "ComponentsAgeGate.are_you_s__ba20": "Вам уже есть %s?",
@@ -57,12 +102,21 @@
     "ComponentsAgeGate.yes_i_am_s_178e": "Да, мне есть %s"
   },
   "se": {
-    "ComponentsAgeGate.no_7fa3": "Nej"
+    "ComponentsAgeGate.are_you_s__ba20": "Är du %s eller äldre?",
+    "ComponentsAgeGate.no_7fa3": "Nej",
+    "ComponentsAgeGate.the_game_o_8895": "Spelet öppnas i ett casino med riktiga pengar. Fortsätt endast om du har uppnått laglig ålder för spel och onlinecasino är tillåtet där du bor.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jag är %s+"
   },
   "si": {
-    "ComponentsAgeGate.no_7fa3": "Ne"
+    "ComponentsAgeGate.are_you_s__ba20": "Ste stari %s ali več?",
+    "ComponentsAgeGate.no_7fa3": "Ne",
+    "ComponentsAgeGate.the_game_o_8895": "Igra se odpre v igralnici s pravim denarjem. Nadaljujte le, če ste dosegli zakonsko dovoljeno starost za igre na srečo in so spletne igralnice dovoljene v vaši državi.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Da, star sem %s+"
   },
   "sk": {
-    "ComponentsAgeGate.no_7fa3": "Nie"
+    "ComponentsAgeGate.are_you_s__ba20": "Máš %s rokov alebo viac?",
+    "ComponentsAgeGate.no_7fa3": "Nie",
+    "ComponentsAgeGate.the_game_o_8895": "Hra sa otvára v kasíne s reálnymi peniazmi. Pokračuj iba vtedy, ak si dosiahol zákonný vek pre hazardné hry a online kasína sú v tvojej krajine povolené.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Áno, mám %s+"
   }
 }

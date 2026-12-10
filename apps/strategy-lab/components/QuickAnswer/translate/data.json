@@ -1,4 +1,32 @@
 {
+  "bn": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s, %s-এর উপর, বাজেট %s, লক্ষ্য %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s-এর মধ্যে %s সেশনে লক্ষ্যে পৌঁছায়, এবং %s-এর মধ্যে %s সেশনে লক্ষ্যে পৌঁছায়, যেখানে RTP বেশি।",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s-এর মধ্যে %s সেশনে লক্ষ্যে পৌঁছায়।",
+    "ComponentsQuickAnswer.s_simulate_c370": "প্রতি সংস্করণে %s সিমুলেটেড সেশন · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "সংক্ষিপ্ত উত্তর"
+  },
+  "cz": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s na %s, rozpočet %s, cíl %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s ze 100 relací dosáhne cíle v %s a %s ze 100 v %s, kde je RTP vyšší.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s ze 100 relací dosáhne cíle v %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulovaných relací na verzi · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Krátká odpověď"
+  },
+  "de": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s auf %s, Budget %s, Ziel %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s von 100 Sessions erreichen das Ziel in %s und %s von 100 in %s, wobei der RTP höher ist.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s von 100 Sessions erreichen das Ziel in %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulierte Sessions pro Version · Seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kurzantwort"
+  },
+  "dk": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s på %s, budget %s, mål %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s ud af 100 sessioner når målet i %s og %s ud af 100 i %s, hvor RTP er højere.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s ud af 100 sessioner når målet i %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulerede sessioner pr. version · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kort svar"
+  },
   "en": {
     "ComponentsQuickAnswer.s_on_s_bud_6220": "%s on %s, budget %s, goal %s",
     "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s of 100 sessions reach the goal in %s and %s of 100 in %s, where the RTP is higher.",
@@ -6,11 +34,109 @@
     "ComponentsQuickAnswer.s_simulate_c370": "%s simulated sessions per version · seed %s",
     "ComponentsQuickAnswer.short_answ_4b06": "Short answer"
   },
+  "es": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s en %s, presupuesto %s, objetivo %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s de cada 100 sesiones alcanzan el objetivo en %s y %s de cada 100 en %s, donde el RTP es mayor.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s de cada 100 sesiones alcanzan el objetivo en %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s sesiones simuladas por versión · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Respuesta corta"
+  },
+  "fi": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s pelissä %s, budjetti %s, tavoite %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s / 100 sessiosta saavuttaa tavoitteen kohdassa %s ja %s / 100 kohdassa %s, jossa RTP on korkeampi.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s / 100 sessiosta saavuttaa tavoitteen kohdassa %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simuloitua sessiota per versio · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Lyhyt vastaus"
+  },
+  "fr": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s sur %s, budget %s, objectif %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s : %s sessions sur 100 atteignent l'objectif dans %s et %s sur 100 dans %s, où le RTP est plus élevé.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s : %s sessions sur 100 atteignent l'objectif dans %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s sessions simulées par version · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Réponse courte"
+  },
+  "hi": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s पर %s, बजट %s, लक्ष्य %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: 100 में से %s सेशन %s में लक्ष्य तक पहुँचते हैं और 100 में से %s सेशन %s में, जहाँ RTP अधिक है।",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: 100 में से %s सेशन %s में लक्ष्य तक पहुँचते हैं।",
+    "ComponentsQuickAnswer.s_simulate_c370": "प्रति संस्करण %s सिम्युलेटेड सेशन · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "संक्षिप्त उत्तर"
+  },
+  "hu": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s a %s-on, költségvetés %s, cél %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: 100-ből %s munkamenet éri el a célt %s-ben, és 100-ból %s pedig %s-ben, ahol az RTP magasabb.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: 100-ből %s munkamenet éri el a célt %s-ben.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s szimulált munkamenet verziónként · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Rövid válasz"
+  },
+  "it": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s su %s, budget %s, obiettivo %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s sessioni su 100 raggiungono l'obiettivo in %s e %s su 100 in %s, dove l'RTP è più alto.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s sessioni su 100 raggiungono l'obiettivo in %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s sessioni simulate per versione · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Risposta breve"
+  },
+  "nl": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s op %s, budget %s, doel %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s van de 100 sessies bereiken het doel in %s en %s van de 100 in %s, waar de RTP hoger is.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s van de 100 sessies bereiken het doel in %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s gesimuleerde sessies per versie · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kort antwoord"
+  },
+  "no": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s på %s, budsjett %s, mål %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s av 100 økter når målet i %s og %s av 100 i %s, der RTP er høyere.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s av 100 økter når målet i %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulerte økter per versjon · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kort svar"
+  },
+  "pl": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s na %s, budżet %s, cel %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s na 100 sesji osiąga cel w %s i %s na 100 w %s, gdzie RTP jest wyższe.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s na 100 sesji osiąga cel w %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s symulowanych sesji na wersję · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Krótka odpowiedź"
+  },
+  "pt": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s em %s, orçamento %s, objetivo %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s de cada 100 sessões atingem o objetivo em %s e %s de cada 100 em %s, onde o RTP é mais alto.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s de cada 100 sessões atingem o objetivo em %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s sessões simuladas por versão · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Resposta curta"
+  },
+  "ro": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s pe %s, buget %s, obiectiv %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s din 100 de sesiuni ating obiectivul în %s și %s din 100 în %s, unde RTP este mai mare.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s din 100 de sesiuni ating obiectivul în %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s sesiuni simulate pe versiune · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Răspuns scurt"
+  },
   "ru": {
     "ComponentsQuickAnswer.s_on_s_bud_6220": "%s на %s, бюджет %s, цель %s",
     "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s из 100 сессий доходят до цели в %s и %s из 100 в %s, где RTP выше.",
     "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s из 100 сессий доходят до цели в %s.",
     "ComponentsQuickAnswer.s_simulate_c370": "%s виртуальных сессий на версию · зерно %s",
     "ComponentsQuickAnswer.short_answ_4b06": "Коротко"
+  },
+  "se": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s på %s, budget %s, mål %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s av 100 sessioner når målet i %s och %s av 100 i %s, där RTP är högre.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s av 100 sessioner når målet i %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulerade sessioner per version · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kort svar"
+  },
+  "si": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s na %s, proračun %s, cilj %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s od 100 sej doseže cilj v %s in %s od 100 v %s, kjer je RTP višji.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s od 100 sej doseže cilj v %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simuliranih sej na različico · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Kratek odgovor"
+  },
+  "sk": {
+    "ComponentsQuickAnswer.s_on_s_bud_6220": "%s na %s, rozpočet %s, cieľ %s",
+    "ComponentsQuickAnswer.s_s_of_100_64e0": "%s: %s zo 100 relácií dosiahne cieľ v %s a %s zo 100 v %s, kde je RTP vyššie.",
+    "ComponentsQuickAnswer.s_s_of_100_d723": "%s: %s zo 100 relácií dosiahne cieľ v %s.",
+    "ComponentsQuickAnswer.s_simulate_c370": "%s simulovaných relácií na verziu · seed %s",
+    "ComponentsQuickAnswer.short_answ_4b06": "Krátka odpoveď"
   }
 }

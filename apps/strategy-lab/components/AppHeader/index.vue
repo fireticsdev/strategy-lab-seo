@@ -3,7 +3,7 @@
     <div :class="$style.inner">
       <NuxtLink
         :to="localePath('/')"
-        :aria-label="t('Strategy Lab home')"
+        :aria-label="SITE_NAME"
         data-testid="app-header-logo"
       >
         <LabAppLogo />
@@ -55,6 +55,8 @@
 </template>
 
 <script setup lang="ts">
+  import { SITE_NAME } from '@/data/site'
+
   const { localePath, t } = useLocale()
   const route = useRoute()
   const compare = useCompare()

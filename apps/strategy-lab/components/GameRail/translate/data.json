@@ -1,10 +1,82 @@
 {
+  "bn": {
+    "ComponentsGameRail.next_games_ccf6": "পরবর্তী গেমগুলি",
+    "ComponentsGameRail.previous_g_6bca": "পূর্ববর্তী গেমগুলি"
+  },
+  "cz": {
+    "ComponentsGameRail.next_games_ccf6": "Další hry",
+    "ComponentsGameRail.previous_g_6bca": "Předchozí hry"
+  },
+  "de": {
+    "ComponentsGameRail.next_games_ccf6": "Nächste Spiele",
+    "ComponentsGameRail.previous_g_6bca": "Vorherige Spiele"
+  },
+  "dk": {
+    "ComponentsGameRail.next_games_ccf6": "Næste spil",
+    "ComponentsGameRail.previous_g_6bca": "Forrige spil"
+  },
   "en": {
     "ComponentsGameRail.next_games_ccf6": "Next games",
     "ComponentsGameRail.previous_g_6bca": "Previous games"
   },
+  "es": {
+    "ComponentsGameRail.next_games_ccf6": "Siguientes juegos",
+    "ComponentsGameRail.previous_g_6bca": "Juegos anteriores"
+  },
+  "fi": {
+    "ComponentsGameRail.next_games_ccf6": "Seuraavat pelit",
+    "ComponentsGameRail.previous_g_6bca": "Edelliset pelit"
+  },
+  "fr": {
+    "ComponentsGameRail.next_games_ccf6": "Jeux suivants",
+    "ComponentsGameRail.previous_g_6bca": "Jeux précédents"
+  },
+  "hi": {
+    "ComponentsGameRail.next_games_ccf6": "अगले गेम",
+    "ComponentsGameRail.previous_g_6bca": "पिछले गेम"
+  },
+  "hu": {
+    "ComponentsGameRail.next_games_ccf6": "Következő játékok",
+    "ComponentsGameRail.previous_g_6bca": "Előző játékok"
+  },
+  "it": {
+    "ComponentsGameRail.next_games_ccf6": "Prossimi giochi",
+    "ComponentsGameRail.previous_g_6bca": "Giochi precedenti"
+  },
+  "nl": {
+    "ComponentsGameRail.next_games_ccf6": "Volgende spellen",
+    "ComponentsGameRail.previous_g_6bca": "Vorige spellen"
+  },
+  "no": {
+    "ComponentsGameRail.next_games_ccf6": "Neste spill",
+    "ComponentsGameRail.previous_g_6bca": "Forrige spill"
+  },
+  "pl": {
+    "ComponentsGameRail.next_games_ccf6": "Następne gry",
+    "ComponentsGameRail.previous_g_6bca": "Poprzednie gry"
+  },
+  "pt": {
+    "ComponentsGameRail.next_games_ccf6": "Próximos jogos",
+    "ComponentsGameRail.previous_g_6bca": "Jogos anteriores"
+  },
+  "ro": {
+    "ComponentsGameRail.next_games_ccf6": "Următoarele jocuri",
+    "ComponentsGameRail.previous_g_6bca": "Jocurile anterioare"
+  },
   "ru": {
     "ComponentsGameRail.next_games_ccf6": "Следующие игры",
     "ComponentsGameRail.previous_g_6bca": "Предыдущие игры"
+  },
+  "se": {
+    "ComponentsGameRail.next_games_ccf6": "Nästa spel",
+    "ComponentsGameRail.previous_g_6bca": "Föregående spel"
+  },
+  "si": {
+    "ComponentsGameRail.next_games_ccf6": "Naslednje igre",
+    "ComponentsGameRail.previous_g_6bca": "Prejšnje igre"
+  },
+  "sk": {
+    "ComponentsGameRail.next_games_ccf6": "Ďalšie hry",
+    "ComponentsGameRail.previous_g_6bca": "Predchádzajúce hry"
   }
 }

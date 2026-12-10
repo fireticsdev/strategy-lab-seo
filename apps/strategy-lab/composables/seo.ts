@@ -1,4 +1,6 @@
+import { NOINDEX_PAGE_IDS } from '@/data/lab'
 import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath } from '@/data/site'
+import { isFlagOn } from '@/utils/flag'
 
 import type { PageContent } from './page-content'
 
@@ -24,16 +26,22 @@ export function useSeo(options: SeoOptions): void {
   const siteName = config.public.siteName
 
   const locales = (config.public.contentLocales as Record<string, string[]>)[options.id] ?? []
-  // A locale without its own text shows the English one: keep it out of the index and point to the original.
+  // A locale without its own text shows the English one under a translated UI. It stays out of the index with no
+  // canonical and no hreflang: noindex next to a canonical to another URL sends two opposite signals.
   const isTranslated = locales.includes(locale.value) && !options.preview
-  const canonical = `${siteUrl}${getLocalizedPath(options.id, isTranslated || options.preview ? locale.value : DEFAULT_LOCALE)}`
+  const isListed = !NOINDEX_PAGE_IDS.includes(options.id)
+  const isIndexable = isTranslated && isListed && isFlagOn(config.public.indexing)
+  const url = `${siteUrl}${getLocalizedPath(options.id, locale.value)}`
   const lang = getLocaleIso(locale.value)
 
-  const alternates = [...locales, ...(locales.includes(DEFAULT_LOCALE) ? ['x-default'] : [])].map((code) => ({
-    href: `${siteUrl}${getLocalizedPath(options.id, code === 'x-default' ? DEFAULT_LOCALE : code)}`,
-    hreflang: code === 'x-default' ? code : getLocaleIso(code),
-    rel: 'alternate' as const,
-  }))
+  const alternates =
+    isTranslated && isListed
+      ? [...locales, ...(locales.includes(DEFAULT_LOCALE) ? ['x-default'] : [])].map((code) => ({
+          href: `${siteUrl}${getLocalizedPath(options.id, code === 'x-default' ? DEFAULT_LOCALE : code)}`,
+          hreflang: code === 'x-default' ? code : getLocaleIso(code),
+          rel: 'alternate' as const,
+        }))
+      : []
 
   const graph: Record<string, unknown>[] = [
     {
@@ -41,10 +49,14 @@ export function useSeo(options: SeoOptions): void {
       description: options.content.description,
       inLanguage: lang,
       name: options.content.title,
-      url: canonical,
+      url,
     },
     ...(options.schema ?? []),
   ]
+
+  if (options.id === 'index' && locale.value === DEFAULT_LOCALE && isTranslated) {
+    graph.push({ '@type': 'WebSite', name: siteName, url: `${siteUrl}/` })
+  }
 
   if (options.breadcrumbs?.length) {
     graph.push({
@@ -58,21 +70,12 @@ export function useSeo(options: SeoOptions): void {
     })
   }
 
-  if (options.content.faq?.length) {
-    graph.push({
-      '@type': 'FAQPage',
-      mainEntity: options.content.faq.map((item) => ({
-        '@type': 'Question',
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-        name: item.question,
-      })),
-    })
-  }
+  // No FAQPage node: Google no longer shows FAQ rich results, and the questions are visible text on the page.
 
   useSeoMeta({
     description: options.content.description,
     ogDescription: options.content.description,
-    ogImage: `${siteUrl}/social-card.png`,
+    ogImage: `${siteUrl}/probaframe-social.png`,
     ogImageAlt: siteName,
     ogImageHeight: 630,
     ogImageWidth: 1200,
@@ -80,15 +83,15 @@ export function useSeo(options: SeoOptions): void {
     ogSiteName: siteName,
     ogTitle: options.content.title,
     ogType: 'website',
-    ogUrl: canonical,
-    robots: isTranslated ? 'index,follow' : 'noindex,follow',
+    ogUrl: url,
+    robots: isIndexable ? 'index,follow' : 'noindex,follow',
     title: options.content.title,
     twitterCard: 'summary_large_image',
   })
 
   useHead({
     htmlAttrs: { lang },
-    link: [{ href: canonical, rel: 'canonical' }, ...alternates],
+    link: [...(isTranslated ? [{ href: url, rel: 'canonical' as const }] : []), ...alternates],
     script: [
       {
         innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }),

@@ -1,20 +1,20 @@
 {
   "title": "Mines Predictor: Forecast for the Next 10 Rounds",
-  "description": "Mines predictor: tests every board over the next 10 rounds 10,000 times and picks the one with the best chance to finish in profit.",
+  "description": "Mines predictor on the Tower model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance to finish in profit.",
   "h1": "Mines predictor: the next 10 rounds",
-  "lead": "The predictor tests four boards over the next 10 rounds, 10,000 runs each, and recommends the board with the best chance to finish in profit. Then try it.",
+  "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out from ×1.5 to ×5 on the Tower model (RTP 99%), a step-by-step game like Mines, and recommends the one with the best chance to finish in profit. Then try it.",
   "sections": [
     {
       "heading": "How the forecast is made",
       "body": [
-        "History, then 10,000 runs of the next 10 rounds per board with your strategy, then the board with the highest chance to end ahead. Each card shows its chance per round."
+        "The forecast runs on the Tower model (RTP 99%), a game similar to Mines, not the same board: each step you survive raises the cash-out. Sample rounds of the model first, then 10,000 runs of the next 10 rounds for ×1.5, ×2, ×3 and ×5 with each of the 8 strategies, then the strategy and cash-out with the highest chance to end ahead. Each card shows its chance per round."
       ]
     }
   ],
   "faq": [
     {
       "question": "Does the Mines predictor show where the mines are?",
-      "answer": "No: mines are placed at random. It picks the board and strategy with the best chance over the next 10 rounds."
+      "answer": "No: mines are placed at random and no app sees them. It picks the cash-out and strategy with the best chance over the next 10 rounds in the model."
     }
   ]
 }

@@ -103,8 +103,8 @@
             <dd class="text-title-md">{{ formatNumber(RUNS) }}</dd>
           </div>
           <div>
-            <dt class="text-body-2xs">{{ t('Rounds of history') }}</dt>
-            <dd class="text-title-md">{{ HISTORY }}</dd>
+            <dt class="text-body-2xs">{{ t('RTP of the %s model', [labGame.title]) }}</dt>
+            <dd class="text-title-md">{{ formatPercent(primary.rtp, 1) }}</dd>
           </div>
         </dl>
       </aside>
@@ -137,6 +137,13 @@
           >
             {{ t('%s · next 10 rounds', [labGame.title]) }}
           </h3>
+          <span
+            class="text-body-2xs"
+            :class="$style.model"
+            data-testid="forecast-model"
+          >
+            {{ t('Model of %s at RTP %s', [labGame.title, formatPercent(primary.rtp, 1)]) }}
+          </span>
         </div>
         <button
           v-if="phase === 'history' || phase === 'test'"
@@ -193,11 +200,16 @@
         aria-live="polite"
       >
         <p class="text-body-sm">
-          {{ t('Reading the last %s rounds of the %s model.', [history.length, labGame.title]) }}
+          {{
+            t(
+              '%s sample rounds of the %s model. Every round is independent: past rounds do not change the next.',
+              [history.length, labGame.title],
+            )
+          }}
         </p>
         <LabRoundTicker
           :kind="labGame.round"
-          :label="t('Round history')"
+          :label="t('Sample rounds of the model')"
           :rounds="history"
           :rtp="primary.rtp"
           :bet="defaultTarget.roulette"
@@ -206,7 +218,7 @@
         />
         <dl :class="$style.facts">
           <div>
-            <dt class="text-body-xs">{{ t('Rounds read') }}</dt>
+            <dt class="text-body-xs">{{ t('Sample rounds') }}</dt>
             <dd class="text-title-sm">{{ history.length }}</dd>
           </div>
           <div>
@@ -556,8 +568,10 @@
 </template>
 
 <script setup lang="ts">
-  // Forecast for the next 10 rounds of a Spinarium Original (data/catalog.ts PREDICTOR_ORIGINALS). The history
-  // stage draws rounds of the game model. The test stage plays the next 10 rounds RUNS times for every strategy
+  // Forecast for the next 10 rounds of a Spinarium Original (data/catalog.ts PREDICTOR_ORIGINALS). The first
+  // stage ('history') shows sample rounds drawn from the game model: an illustration only, they do not feed the
+  // forecast (the test runs on seed + 1 and rounds are independent), so no text may say the predictor reads a
+  // history. The test stage plays the next 10 rounds RUNS times for every strategy
   // (ALL_TACTICS) with every cash-out (workers/search.worker.ts) and recommends the strategy with the best chance
   // to finish in profit, so the visitor never picks one. Then it builds the plan (utils/sim/plan.ts): a bet of the
   // game for every round in a fixed mix of safe, medium and long-shot bets (data/predictor.ts), so a forecast always
@@ -684,7 +698,7 @@
   const stageTitle = computed(() => {
     switch (phase.value) {
       case 'history':
-        return t('Reading the history')
+        return t('Model rounds')
       case 'live':
         return t('Live forecast')
       case 'result':
@@ -700,7 +714,7 @@
     const order: Phase[] = ['history', 'test', 'live', 'result']
     const current = order.indexOf(phase.value)
     return [
-      { key: 'history', title: t('History') },
+      { key: 'history', title: t('Model') },
       { key: 'test', title: t('Strategies') },
       { key: 'live', title: t('Live rounds') },
       { key: 'result', title: t('Done') },
@@ -1372,6 +1386,10 @@
 
   .title {
     color: var(--lab-text);
+  }
+
+  .model {
+    color: var(--lab-faint);
   }
 
   .eyebrow {

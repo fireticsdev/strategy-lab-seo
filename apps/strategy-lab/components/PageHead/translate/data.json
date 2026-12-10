@@ -1,8 +1,62 @@
 {
+  "bn": {
+    "ComponentsPageHead.breadcrumb_3d51": "ব্রেডক্রাম্বস"
+  },
+  "cz": {
+    "ComponentsPageHead.breadcrumb_3d51": "Drobečková navigace"
+  },
+  "de": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brotkrumen-Navigation"
+  },
+  "dk": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brødkrummesti"
+  },
   "en": {
     "ComponentsPageHead.breadcrumb_3d51": "Breadcrumbs"
   },
+  "es": {
+    "ComponentsPageHead.breadcrumb_3d51": "Migas de pan"
+  },
+  "fi": {
+    "ComponentsPageHead.breadcrumb_3d51": "Murupolkunavigointi"
+  },
+  "fr": {
+    "ComponentsPageHead.breadcrumb_3d51": "Fil d'ariane"
+  },
+  "hi": {
+    "ComponentsPageHead.breadcrumb_3d51": "ब्रेडक्रम्ब्स"
+  },
+  "hu": {
+    "ComponentsPageHead.breadcrumb_3d51": "Morzsa navigáció"
+  },
+  "it": {
+    "ComponentsPageHead.breadcrumb_3d51": "Percorso"
+  },
+  "nl": {
+    "ComponentsPageHead.breadcrumb_3d51": "Broodkruimelnavigatie"
+  },
+  "no": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brødsmulesti"
+  },
+  "pl": {
+    "ComponentsPageHead.breadcrumb_3d51": "Nawigacja ścieżkowa"
+  },
+  "pt": {
+    "ComponentsPageHead.breadcrumb_3d51": "Migalhas de pão"
+  },
+  "ro": {
+    "ComponentsPageHead.breadcrumb_3d51": "Navigare breadcrumb"
+  },
   "ru": {
     "ComponentsPageHead.breadcrumb_3d51": "Навигационная цепочка"
+  },
+  "se": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brödsmulor"
+  },
+  "si": {
+    "ComponentsPageHead.breadcrumb_3d51": "Navigacijska pot"
+  },
+  "sk": {
+    "ComponentsPageHead.breadcrumb_3d51": "Drobečková navigácia"
   }
 }

@@ -6,7 +6,11 @@
       :cover="game.cover"
       :eyebrow="t('AI predictor')"
       :breadcrumbs="breadcrumbs"
-    />
+    >
+      <template #aside>
+        <LabPredictorAnswer :game="gameId" />
+      </template>
+    </LabPageHead>
     <LabSection testid="predictor-forecast">
       <LabForecast :game="game.id" />
     </LabSection>
@@ -42,6 +46,7 @@
     throw createError({ fatal: true, statusCode: 404, statusMessage: 'Page not found' })
   }
 
+  const gameId = game.id as LabGameId
   const id = `${game.id}/predictor`
 
   const content = await usePageContent(id)

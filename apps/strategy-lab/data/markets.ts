@@ -23,12 +23,19 @@ export interface MarketSource {
 }
 
 /**
- * - allowed: the operator's published terms do not exclude the country. Links to Spinarium are shown.
- * - restricted: the country is on the operator's list of restricted countries. No game links.
- * - review: needs a legal check before any game link (national law). No game links.
+ * - allowed: the operator's published terms do not exclude the country.
+ * - restricted: the country is on the operator's list of restricted countries.
+ * - review: needs a legal check before any game link (national law).
  * Local licensing is not checked by this file; flip a market to `review` when legal says so.
+ * While LINK_ALL_MARKETS is on, the status does not hide game links; it is kept for the legal review.
  */
 export type MarketStatus = 'allowed' | 'restricted' | 'review'
+
+/**
+ * Owner's decision (2026-12-10): game links are shown in every market, and the operator applies its own
+ * country restrictions on its side. Set to false to hide links again outside `allowed` markets.
+ */
+export const LINK_ALL_MARKETS = true
 
 export const MARKET_SOURCES = {
   bangladesh: {

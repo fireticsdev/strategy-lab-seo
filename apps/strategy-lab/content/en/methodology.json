@@ -1,0 +1,63 @@
+{
+  "title": "Methodology: How the Casino Strategy Numbers Are Computed",
+  "description": "Game models, RTP sources, seeds, session rules and tests behind every number of the lab. Exact formulas where they exist, a seeded simulator for the rest.",
+  "h1": "How the numbers are computed",
+  "lead": "Every number on the site comes from code: an exact formula where one exists, otherwise a seeded simulator that anyone can repeat. No language model writes a number.",
+  "sections": [
+    {
+      "heading": "Game models",
+      "body": [
+        "Crash, Aviator, Limbo and Chicken Road: a round reaches ×N with chance RTP ÷ N. At RTP 97%, ×2 comes in 48.5% of rounds.",
+        "Mines: the chance to open k safe tiles in a row on a 5×5 board with m mines is C(25 − m, k) ÷ C(25, k); a fair payout is RTP ÷ that chance.",
+        "Plinko: at every peg the ball goes left or right with equal chance, so a slot k of n rows is hit with chance C(n, k) ÷ 2^n, exactly, for 8, 12 and 16 rows. The payouts are a model table scaled to the RTP, not the paytable of a specific game.",
+        "Roulette: single zero, 37 pockets. Red or black wins 18 of 37, a dozen 12 of 37, one number 1 of 37. Dice: the chance you pick, the payout RTP ÷ chance.",
+        "Slots: a general model built from the published RTP and volatility. It shows how a tactic behaves on such a slot, not the paytable of a specific title.",
+        "These are models. A real game with the same RTP can spread its multipliers differently, so the pages say \"in the model\"."
+      ]
+    },
+    {
+      "heading": "Where RTP comes from",
+      "body": [
+        "For games of other studios, the RTP their provider publishes. For the recommended games, the RTP listed in their catalogue: 99% for the crash, tower, plinko, dice and roulette games the predictor plays.",
+        "RTP is the long-run return a game declares, not a measurement of live rounds."
+      ]
+    },
+    {
+      "heading": "Sessions, seed and confidence",
+      "body": [
+        "A session starts with a budget of 100 units, one unit being 1% of your budget, and a base bet of one unit. It stops at the goal (+50% or +100%), when the budget is gone, or after 200 rounds.",
+        "The analysis plays 10,000 sessions. The numbers printed in the page HTML use 4,000 sessions with the same seed, 20261209. The AI strategy picker screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor plays the next 10 rounds 10,000 times for every strategy and bet.",
+        "The random numbers come from a seeded generator (xoshiro128**): the same seed gives the same rounds, so any run can be repeated. The analysis shows a 95% Wilson interval next to its shares of sessions."
+      ]
+    },
+    {
+      "heading": "The predictor",
+      "body": [
+        "The predictor does not see future rounds and does not read past ones: in the model every round is independent. It gives a plan of 10 bets, the model chance of each, and the share of runs that finish the 10 rounds in profit."
+      ]
+    },
+    {
+      "heading": "Strategy demos",
+      "body": [
+        "The step-by-step demos are scripted to show the rule of a strategy and end on a win. The risk is in the simulated numbers next to them, which are never adjusted."
+      ]
+    },
+    {
+      "heading": "Tests and changes",
+      "body": [
+        "Automated tests check every game model against its formula, the seeded generator, the strategies and the predictor plan before each release.",
+        "December 2026: first public version. Plinko calculator with 8, 12 and 16 rows; the predictor names its model and RTP before the run."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does an AI write the numbers?",
+      "answer": "No. The AI tools search through strategies and bets with the simulator; every number is computed by code with the formulas on this page."
+    },
+    {
+      "question": "Can I repeat a result?",
+      "answer": "Yes. The seed is printed under each result; the same seed, game, bet and strategy give the same numbers."
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "title": "Aviator Predictor: Forecast for the Next 10 Rounds",
-  "description": "Aviator predictor: reads the history, plays the next 10 rounds 10,000 times for every cash-out and gives the best one with its chance. Then try it.",
+  "description": "Aviator predictor on the Aviaspin model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and gives the best one with its chance. Then try it.",
   "h1": "Aviator predictor: the next 10 rounds",
-  "lead": "The predictor reads the history, plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance to finish in profit. Then try the forecast on 10 rounds.",
+  "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out on the Aviaspin model (RTP 99%), a crash game like Aviator, and picks the one with the best chance to finish in profit. Then try the forecast on 10 rounds.",
   "sections": [
     {
       "heading": "How the forecast is made",
       "body": [
-        "Step one reads the last rounds of the game model. Step two plays the next 10 rounds 10,000 times for ×1.5, ×2, ×3 and ×10 with your strategy. Step three keeps the cash-out with the highest chance to finish the 10 rounds in profit.",
-        "Each of the 10 cards shows the action and its chance: 0.97 ÷ the multiplier."
+        "Step one shows sample rounds of the Aviaspin model: every round is independent, so past rounds do not change the next ones. Step two plays the next 10 rounds 10,000 times for ×1.5, ×2, ×3 and ×10 with each of the 8 strategies. Step three keeps the strategy and cash-out with the highest chance to finish the 10 rounds in profit.",
+        "Each of the 10 cards shows the action and its chance: RTP ÷ the multiplier, 0.99 ÷ the multiplier for Aviaspin."
       ]
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "question": "Which cash-out does it pick with flat bets?",
-      "answer": "×1.5: seven hits of ten finish ahead, and that happens in about half of all 10-round runs (50.5%)."
+      "answer": "×1.5: seven hits of ten finish ahead. At RTP 99% that happens in 54.1% of 10-round runs; at the 97% of Spribe Aviator, in 50.5%."
     }
   ]
 }

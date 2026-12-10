@@ -1,0 +1,102 @@
+{
+  "bn": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "%s মডেলের একটি রাউন্ডের সম্ভাবনা, মডেলটির জন্য সঠিক।",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "কোনো অ্যাপই পরবর্তী রাউন্ড দেখতে পায় না: রাউন্ডগুলো র‍্যান্ডম এবং স্বাধীন। %s মডেলে, RTP %s, একটি রাউন্ড RTP ÷ N সম্ভাবনায় ×N এ পৌঁছায়। Provably fair প্রমাণ করে যে একটি রাউন্ড শুরু হওয়ার আগেই ঠিক করা হয়েছে, কী হবে তা নয়।",
+    "ComponentsPredictorAnswer.short_answ_4b06": "সংক্ষিপ্ত উত্তর"
+  },
+  "cz": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Šance jednoho kola v modelu %s, přesně pro tento model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Žádná aplikace nevidí příští kolo: kola jsou náhodná a nezávislá. V modelu %s s RTP %s dosáhne kolo hodnoty ×N se šancí RTP ÷ N. Provably fair dokazuje, že kolo bylo určeno před jeho začátkem, nikoliv to, co se stane.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Krátká odpověď"
+  },
+  "de": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Chance einer Runde im %s Modell, exakt für das Modell.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Keine App kann die nächste Runde sehen: Runden sind zufällig und unabhängig. Im %s Modell, RTP %s, erreicht eine Runde ×N mit der Chance RTP ÷ N. Provably fair beweist, dass eine Runde vor Beginn festgelegt wurde, nicht was sie sein wird.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kurze Antwort"
+  },
+  "dk": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Sandsynlighed for én runde i %s modellen, nøjagtig for modellen.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Ingen app kan se den næste runde: runder er tilfældige og uafhængige. I %s modellen, RTP %s, når en runde ×N med chancen RTP ÷ N. Provably fair beviser, at en runde var fastlagt før den startede, ikke hvad resultatet vil blive.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kort svar"
+  },
+  "en": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Chance of one round in the %s model, exact for the model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "No app sees the next round: rounds are random and independent. In the %s model, RTP %s, a round reaches ×N with chance RTP ÷ N. Provably fair proves a round was fixed before it starts, not what it will be.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Short answer"
+  },
+  "es": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Probabilidad de una ronda en el modelo %s, exacta para el modelo.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Ninguna aplicación ve la siguiente ronda: las rondas son aleatorias e independientes. En el modelo %s, RTP %s, una ronda alcanza ×N con una probabilidad de RTP ÷ N. Provably fair demuestra que una ronda fue fijada antes de que comience, no lo que será.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Respuesta corta"
+  },
+  "fi": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Yhden kierroksen mahdollisuus %s-mallissa, tarkka mallille.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Mikään sovellus ei näe seuraavaa kierrosta: kierrokset ovat satunnaisia ja riippumattomia. %s-mallissa, RTP %s, kierros saavuttaa ×N mahdollisuudella RTP ÷ N. Provably fair todistaa, että kierros oli lukittu ennen alkamistaan, ei sitä, mikä lopputulos on.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Lyhyt vastaus"
+  },
+  "fr": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Probabilité d'un tour dans le modèle %s, exacte pour le modèle.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Aucune application ne peut voir le prochain tour : les tours sont aléatoires et indépendants. Dans le modèle %s, RTP %s, un tour atteint ×N avec une chance de RTP ÷ N. Provably fair prouve qu'un tour a été fixé avant de commencer, pas ce qu'il sera.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Réponse courte"
+  },
+  "hi": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "%s मॉडल में एक राउंड की संभावना, मॉडल के लिए सटीक।",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "कोई भी ऐप अगला राउंड नहीं देख सकता: राउंड रैंडम और स्वतंत्र होते हैं। %s मॉडल में, RTP %s, एक राउंड RTP ÷ N की संभावना के साथ ×N तक पहुँचता है। Provably fair साबित करता है कि राउंड शुरू होने से पहले तय किया गया था, यह नहीं कि परिणाम क्या होगा।",
+    "ComponentsPredictorAnswer.short_answ_4b06": "संक्षिप्त उत्तर"
+  },
+  "hu": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Egy kör esélye a %s modellben, pontosan a modellre vonatkozóan.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Egyetlen alkalmazás sem látja a következő kört: a körök véletlenszerűek és függetlenek. A %s modellben, RTP %s, egy kör RTP ÷ N eséllyel éri el a ×N értéket. A Provably fair igazolja, hogy egy kör a kezdete előtt rögzítve volt, nem azt, hogy mi lesz az eredménye.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Rövid válasz"
+  },
+  "it": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Probabilità di un round nel modello %s, esatta per il modello.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Nessuna app vede il round successivo: i round sono casuali e indipendenti. Nel modello %s, RTP %s, un round raggiunge ×N con una probabilità di RTP ÷ N. Provably fair dimostra che un round è stato fissato prima dell'inizio, non cosa sarà.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Risposta breve"
+  },
+  "nl": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Kans op één ronde in het %s-model, exact voor het model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Geen enkele app ziet de volgende ronde: rondes zijn willekeurig en onafhankelijk. In het %s-model, RTP %s, bereikt een ronde ×N met een kans van RTP ÷ N. Provably fair bewijst dat een ronde vaststond voordat deze begon, niet wat de uitkomst zal zijn.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kort antwoord"
+  },
+  "no": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Sjanse for én runde i %s-modellen, nøyaktig for modellen.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Ingen app ser neste runde: runder er tilfeldige og uavhengige. I %s-modellen, RTP %s, når en runde ×N med sjanse RTP ÷ N. Provably fair beviser at en runde var låst før den startet, ikke hva den vil bli.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kort svar"
+  },
+  "pl": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Szansa jednej rundy w modelu %s, dokładna dla modelu.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Żadna aplikacja nie widzi następnej rundy: rundy są losowe i niezależne. W modelu %s, RTP %s, runda osiąga ×N z szansą RTP ÷ N. Provably fair dowodzi, że runda była ustalona przed jej rozpoczęciem, a nie to, jaki będzie wynik.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Krótka odpowiedź"
+  },
+  "pt": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Probabilidade de uma rodada no modelo %s, exata para o modelo.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Nenhum aplicativo vê a próxima rodada: as rodadas são aleatórias e independentes. No modelo %s, RTP %s, uma rodada atinge ×N com chance de RTP ÷ N. Provably fair prova que uma rodada foi definida antes de começar, não o que será.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Resposta curta"
+  },
+  "ro": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Șansa unei runde în modelul %s, exactă pentru model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Nicio aplicație nu vede runda următoare: rundele sunt aleatorii și independente. În modelul %s, RTP %s, o rundă atinge ×N cu o șansă de RTP ÷ N. Provably fair demonstrează că o rundă a fost fixată înainte de a începe, nu ce va fi.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Răspuns scurt"
+  },
+  "ru": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Шанс одного раунда в модели %s, точный для модели.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Ни одно приложение не видит следующий раунд: раунды случайны и независимы. В модели %s, RTP %s, раунд доходит до ×N с шансом RTP ÷ N. Provably fair доказывает, что раунд зафиксирован до начала, но не показывает, каким он будет.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Коротко"
+  },
+  "se": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Chans för en runda i %s-modellen, exakt för modellen.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Ingen app ser nästa runda: rundor är slumpmässiga och oberoende. I %s-modellen, RTP %s, når en runda ×N med chansen RTP ÷ N. Provably fair bevisar att en runda var fastställd innan den startade, inte vad den kommer att bli.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kort svar"
+  },
+  "si": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Možnost za en krog v modelu %s, natančno za model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Nobena aplikacija ne vidi naslednjega kroga: krogi so naključni in neodvisni. V modelu %s, RTP %s, krog doseže ×N z možnostjo RTP ÷ N. Provably fair dokazuje, da je bil krog določen pred začetkom, ne pa kakšen bo.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Kratek odgovor"
+  },
+  "sk": {
+    "ComponentsPredictorAnswer.chance_of__9e9d": "Šanca jedného kola v modeli %s, presne pre tento model.",
+    "ComponentsPredictorAnswer.no_app_see_faf8": "Žiadna aplikácia nevidí nasledujúce kolo: kolá sú náhodné a nezávislé. V modeli %s, RTP %s, dosiahne kolo hodnotu ×N so šancou RTP ÷ N. Provably fair dokazuje, že kolo bolo určené pred jeho začiatkom, nie to, čo sa stane.",
+    "ComponentsPredictorAnswer.short_answ_4b06": "Krátka odpoveď"
+  }
+}

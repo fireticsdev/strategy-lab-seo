@@ -1,4 +1,48 @@
 {
+  "bn": {
+    "wagering_calculator.bonus_expe_d0aa": "বোনাস − প্রত্যাশিত ক্ষতি",
+    "wagering_calculator.bonus_valu_782a": "বোনাসের মান",
+    "wagering_calculator.bonus_wage_3c4c": "বোনাস × ওয়াগারিং",
+    "wagering_calculator.calculator_4880": "ক্যালকুলেটর",
+    "wagering_calculator.expected_l_204c": "প্রত্যাশিত ক্ষতি",
+    "wagering_calculator.home_106a": "হোম",
+    "wagering_calculator.total_to_w_449e": "মোট ওয়াগার করতে হবে",
+    "wagering_calculator.total_to_w_6e86": "মোট ওয়াগার × (১ − RTP)",
+    "wagering_calculator.wagering_c_1255": "ওয়াগারিং ক্যালকুলেটর"
+  },
+  "cz": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − očekávaná ztráta",
+    "wagering_calculator.bonus_valu_782a": "Hodnota bonusu",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × wagering",
+    "wagering_calculator.calculator_4880": "Kalkulačka",
+    "wagering_calculator.expected_l_204c": "Očekávaná ztráta",
+    "wagering_calculator.home_106a": "Domů",
+    "wagering_calculator.total_to_w_449e": "Celkem k prosázení",
+    "wagering_calculator.total_to_w_6e86": "celkem k prosázení × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Wagering kalkulačka"
+  },
+  "de": {
+    "wagering_calculator.bonus_expe_d0aa": "Bonus − erwarteter Verlust",
+    "wagering_calculator.bonus_valu_782a": "Bonuswert",
+    "wagering_calculator.bonus_wage_3c4c": "Bonus × Umsatzbedingung",
+    "wagering_calculator.calculator_4880": "Rechner",
+    "wagering_calculator.expected_l_204c": "Erwarteter Verlust",
+    "wagering_calculator.home_106a": "Startseite",
+    "wagering_calculator.total_to_w_449e": "Gesamtumsatz",
+    "wagering_calculator.total_to_w_6e86": "Gesamtumsatz × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Wagering-Rechner"
+  },
+  "dk": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − forventet tab",
+    "wagering_calculator.bonus_valu_782a": "Bonusværdi",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × gennemspilskrav",
+    "wagering_calculator.calculator_4880": "Lommeregner",
+    "wagering_calculator.expected_l_204c": "Forventet tab",
+    "wagering_calculator.home_106a": "Hjem",
+    "wagering_calculator.total_to_w_449e": "Samlet indsats",
+    "wagering_calculator.total_to_w_6e86": "samlet indsats × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Wagering-beregner"
+  },
   "en": {
     "wagering_calculator.bonus_expe_d0aa": "bonus − expected loss",
     "wagering_calculator.bonus_valu_782a": "Bonus value",
@@ -10,6 +54,127 @@
     "wagering_calculator.total_to_w_6e86": "total to wager × (1 − RTP)",
     "wagering_calculator.wagering_c_1255": "Wagering calculator"
   },
+  "es": {
+    "wagering_calculator.bonus_expe_d0aa": "bono − pérdida esperada",
+    "wagering_calculator.bonus_valu_782a": "Valor del bono",
+    "wagering_calculator.bonus_wage_3c4c": "bono × wagering",
+    "wagering_calculator.calculator_4880": "Calculadora",
+    "wagering_calculator.expected_l_204c": "Pérdida esperada",
+    "wagering_calculator.home_106a": "Inicio",
+    "wagering_calculator.total_to_w_449e": "Total a apostar",
+    "wagering_calculator.total_to_w_6e86": "total a apostar × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Calculadora de wagering"
+  },
+  "fi": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − odotettu tappio",
+    "wagering_calculator.bonus_valu_782a": "Bonuksen arvo",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × kierrätysvaatimus",
+    "wagering_calculator.calculator_4880": "Laskin",
+    "wagering_calculator.expected_l_204c": "Odotettu tappio",
+    "wagering_calculator.home_106a": "Etusivu",
+    "wagering_calculator.total_to_w_449e": "Kierrätys yhteensä",
+    "wagering_calculator.total_to_w_6e86": "kierrätys yhteensä × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Kierrätyslaskin"
+  },
+  "fr": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − perte attendue",
+    "wagering_calculator.bonus_valu_782a": "Valeur du bonus",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × wagering",
+    "wagering_calculator.calculator_4880": "Calculatrice",
+    "wagering_calculator.expected_l_204c": "Perte attendue",
+    "wagering_calculator.home_106a": "Accueil",
+    "wagering_calculator.total_to_w_449e": "Total à miser",
+    "wagering_calculator.total_to_w_6e86": "total à miser × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Calculatrice de wagering"
+  },
+  "hi": {
+    "wagering_calculator.bonus_expe_d0aa": "बोनस − अपेक्षित नुकसान",
+    "wagering_calculator.bonus_valu_782a": "बोनस का मूल्य",
+    "wagering_calculator.bonus_wage_3c4c": "बोनस × वेजरिंग",
+    "wagering_calculator.calculator_4880": "कैलकुलेटर",
+    "wagering_calculator.expected_l_204c": "अपेक्षित नुकसान",
+    "wagering_calculator.home_106a": "होम",
+    "wagering_calculator.total_to_w_449e": "कुल दांव लगाना है",
+    "wagering_calculator.total_to_w_6e86": "कुल दांव लगाना है × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "वेजरिंग कैलकुलेटर"
+  },
+  "hu": {
+    "wagering_calculator.bonus_expe_d0aa": "bónusz − várható veszteség",
+    "wagering_calculator.bonus_valu_782a": "Bónusz értéke",
+    "wagering_calculator.bonus_wage_3c4c": "bónusz × megforgatás",
+    "wagering_calculator.calculator_4880": "Kalkulátor",
+    "wagering_calculator.expected_l_204c": "Várható veszteség",
+    "wagering_calculator.home_106a": "Kezdőlap",
+    "wagering_calculator.total_to_w_449e": "Összes megforgatás",
+    "wagering_calculator.total_to_w_6e86": "összes megforgatás × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Megforgatási kalkulátor"
+  },
+  "it": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − perdita attesa",
+    "wagering_calculator.bonus_valu_782a": "Valore del bonus",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × wagering",
+    "wagering_calculator.calculator_4880": "Calcolatrice",
+    "wagering_calculator.expected_l_204c": "Perdita attesa",
+    "wagering_calculator.home_106a": "Home",
+    "wagering_calculator.total_to_w_449e": "Totale da giocare",
+    "wagering_calculator.total_to_w_6e86": "totale da giocare × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Calcolatrice di wagering"
+  },
+  "nl": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − verwacht verlies",
+    "wagering_calculator.bonus_valu_782a": "Bonuswaarde",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × wagering",
+    "wagering_calculator.calculator_4880": "Calculator",
+    "wagering_calculator.expected_l_204c": "Verwacht verlies",
+    "wagering_calculator.home_106a": "Home",
+    "wagering_calculator.total_to_w_449e": "Totaal in te zetten",
+    "wagering_calculator.total_to_w_6e86": "totaal in te zetten × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Wagering-calculator"
+  },
+  "no": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − forventet tap",
+    "wagering_calculator.bonus_valu_782a": "Bonusverdi",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × omsetningskrav",
+    "wagering_calculator.calculator_4880": "Kalkulator",
+    "wagering_calculator.expected_l_204c": "Forventet tap",
+    "wagering_calculator.home_106a": "Hjem",
+    "wagering_calculator.total_to_w_449e": "Total omsetning",
+    "wagering_calculator.total_to_w_6e86": "total omsetning × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Omsetningskalkulator"
+  },
+  "pl": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − oczekiwana strata",
+    "wagering_calculator.bonus_valu_782a": "Wartość bonusu",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × obrót",
+    "wagering_calculator.calculator_4880": "Kalkulator",
+    "wagering_calculator.expected_l_204c": "Oczekiwana strata",
+    "wagering_calculator.home_106a": "Strona główna",
+    "wagering_calculator.total_to_w_449e": "Suma do obrotu",
+    "wagering_calculator.total_to_w_6e86": "suma do obrotu × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Kalkulator obrotu"
+  },
+  "pt": {
+    "wagering_calculator.bonus_expe_d0aa": "bónus − perda esperada",
+    "wagering_calculator.bonus_valu_782a": "Valor do bónus",
+    "wagering_calculator.bonus_wage_3c4c": "bónus × wagering",
+    "wagering_calculator.calculator_4880": "Calculadora",
+    "wagering_calculator.expected_l_204c": "Perda esperada",
+    "wagering_calculator.home_106a": "Início",
+    "wagering_calculator.total_to_w_449e": "Total a apostar",
+    "wagering_calculator.total_to_w_6e86": "total a apostar × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Calculadora de wagering"
+  },
+  "ro": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − pierdere estimată",
+    "wagering_calculator.bonus_valu_782a": "Valoare bonus",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × rulaj",
+    "wagering_calculator.calculator_4880": "Calculator",
+    "wagering_calculator.expected_l_204c": "Pierdere estimată",
+    "wagering_calculator.home_106a": "Acasă",
+    "wagering_calculator.total_to_w_449e": "Total de rulat",
+    "wagering_calculator.total_to_w_6e86": "total de rulat × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Calculator de rulaj"
+  },
   "ru": {
     "wagering_calculator.bonus_expe_d0aa": "бонус − ожидаемая потеря",
     "wagering_calculator.bonus_valu_782a": "Ценность бонуса",
@@ -20,5 +185,38 @@
     "wagering_calculator.total_to_w_449e": "Всего нужно поставить",
     "wagering_calculator.total_to_w_6e86": "сумма ставок × (1 − RTP)",
     "wagering_calculator.wagering_c_1255": "Калькулятор вейджера"
+  },
+  "se": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − förväntad förlust",
+    "wagering_calculator.bonus_valu_782a": "Bonusvärde",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × omsättningskrav",
+    "wagering_calculator.calculator_4880": "Kalkylator",
+    "wagering_calculator.expected_l_204c": "Förväntad förlust",
+    "wagering_calculator.home_106a": "Hem",
+    "wagering_calculator.total_to_w_449e": "Total omsättning",
+    "wagering_calculator.total_to_w_6e86": "total omsättning × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Omsättningskalkylator"
+  },
+  "si": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − pričakovana izguba",
+    "wagering_calculator.bonus_valu_782a": "Vrednost bonusa",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × stavne zahteve",
+    "wagering_calculator.calculator_4880": "Kalkulator",
+    "wagering_calculator.expected_l_204c": "Pričakovana izguba",
+    "wagering_calculator.home_106a": "Domov",
+    "wagering_calculator.total_to_w_449e": "Skupaj za stavo",
+    "wagering_calculator.total_to_w_6e86": "skupaj za stavo × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Kalkulator stavnih zahtev"
+  },
+  "sk": {
+    "wagering_calculator.bonus_expe_d0aa": "bonus − očakávaná strata",
+    "wagering_calculator.bonus_valu_782a": "Hodnota bonusu",
+    "wagering_calculator.bonus_wage_3c4c": "bonus × wagering",
+    "wagering_calculator.calculator_4880": "Kalkulačka",
+    "wagering_calculator.expected_l_204c": "Očakávaná strata",
+    "wagering_calculator.home_106a": "Domov",
+    "wagering_calculator.total_to_w_449e": "Celkom k presádzkovaniu",
+    "wagering_calculator.total_to_w_6e86": "celkom k presádzkovaniu × (1 − RTP)",
+    "wagering_calculator.wagering_c_1255": "Wagering kalkulačka"
   }
 }

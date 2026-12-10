@@ -1,10 +1,82 @@
 {
+  "bn": {
+    "strategies_$tactic.home_106a": "হোম",
+    "strategies_$tactic.tactics_7c8d": "কৌশল"
+  },
+  "cz": {
+    "strategies_$tactic.home_106a": "Domů",
+    "strategies_$tactic.tactics_7c8d": "Taktiky"
+  },
+  "de": {
+    "strategies_$tactic.home_106a": "Startseite",
+    "strategies_$tactic.tactics_7c8d": "Taktiken"
+  },
+  "dk": {
+    "strategies_$tactic.home_106a": "Hjem",
+    "strategies_$tactic.tactics_7c8d": "Taktikker"
+  },
   "en": {
     "strategies_$tactic.home_106a": "Home",
     "strategies_$tactic.tactics_7c8d": "Tactics"
   },
+  "es": {
+    "strategies_$tactic.home_106a": "Inicio",
+    "strategies_$tactic.tactics_7c8d": "Tácticas"
+  },
+  "fi": {
+    "strategies_$tactic.home_106a": "Etusivu",
+    "strategies_$tactic.tactics_7c8d": "Taktiikat"
+  },
+  "fr": {
+    "strategies_$tactic.home_106a": "Accueil",
+    "strategies_$tactic.tactics_7c8d": "Tactiques"
+  },
+  "hi": {
+    "strategies_$tactic.home_106a": "होम",
+    "strategies_$tactic.tactics_7c8d": "रणनीतियाँ"
+  },
+  "hu": {
+    "strategies_$tactic.home_106a": "Kezdőlap",
+    "strategies_$tactic.tactics_7c8d": "Taktikák"
+  },
+  "it": {
+    "strategies_$tactic.home_106a": "Home",
+    "strategies_$tactic.tactics_7c8d": "Tattiche"
+  },
+  "nl": {
+    "strategies_$tactic.home_106a": "Home",
+    "strategies_$tactic.tactics_7c8d": "Tactieken"
+  },
+  "no": {
+    "strategies_$tactic.home_106a": "Hjem",
+    "strategies_$tactic.tactics_7c8d": "Taktikker"
+  },
+  "pl": {
+    "strategies_$tactic.home_106a": "Strona główna",
+    "strategies_$tactic.tactics_7c8d": "Taktyki"
+  },
+  "pt": {
+    "strategies_$tactic.home_106a": "Início",
+    "strategies_$tactic.tactics_7c8d": "Táticas"
+  },
+  "ro": {
+    "strategies_$tactic.home_106a": "Acasă",
+    "strategies_$tactic.tactics_7c8d": "Tactici"
+  },
   "ru": {
     "strategies_$tactic.home_106a": "Главная",
     "strategies_$tactic.tactics_7c8d": "Тактики"
+  },
+  "se": {
+    "strategies_$tactic.home_106a": "Hem",
+    "strategies_$tactic.tactics_7c8d": "Taktiker"
+  },
+  "si": {
+    "strategies_$tactic.home_106a": "Domov",
+    "strategies_$tactic.tactics_7c8d": "Taktike"
+  },
+  "sk": {
+    "strategies_$tactic.home_106a": "Domov",
+    "strategies_$tactic.tactics_7c8d": "Taktiky"
   }
 }
