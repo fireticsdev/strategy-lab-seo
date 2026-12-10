@@ -6,6 +6,7 @@ New catalogue pages are available in English and Russian. The existing simulator
 ```bash
 pnpm i
 pnpm dev                                        # http://localhost:3001
+pnpm build && pnpm start                        # server build, http://localhost:3000
 NUXT_PUBLIC_SITE_URL=https://example.com pnpm generate
 pnpm lint                                       # eslint + vue-tsc + stylelint + tests
 ```

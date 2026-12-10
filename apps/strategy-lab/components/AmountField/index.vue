@@ -30,6 +30,7 @@
           class="text-title-md"
           :class="$style.input"
           :value="text"
+          data-allow-mismatch="attribute"
           :aria-label="props.label"
           :aria-invalid="invalid || undefined"
           :data-testid="`${props.testid}-input`"
@@ -111,7 +112,9 @@
   )
   const text = computed(() => (focused.value ? draft.value : formatNumber(local.value, 2)))
 
-  // A new currency (or the first detection) turns $100 into 4498.7 ₴: snap to a round local amount.
+  // A new currency (or the first detection) turns $100 into 4498.7 ₴: snap to a round local amount. A form that
+  // hydrates after the detection (below the fold, hydrateOnVisible) shows the local amount at once; the input is
+  // marked data-allow-mismatch="attribute", as its prerendered value is in USD on purpose.
   watch(
     code,
     () => {

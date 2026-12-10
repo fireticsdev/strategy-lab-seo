@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "pnpm --filter strategy-lab dev",
     "build": "pnpm --filter strategy-lab build",
+    "start": "pnpm --filter strategy-lab start",
     "generate": "pnpm --filter strategy-lab generate",
     "test": "pnpm --filter strategy-lab test",
     "lint": "pnpm --filter \"./apps/**\" --workspace-concurrency=1 --stream lint",

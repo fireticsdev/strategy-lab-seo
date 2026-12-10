@@ -16,7 +16,7 @@ export interface OriginalGame {
 export const ORIGINAL_GAMES: OriginalGame[] = [
   {
     id: 'roulette',
-    image: '/art/originals/roulette.svg',
+    image: '/art/originals/roulette.webp',
     lab: 'roulette',
     path: '/roulette',
     title: 'Roulette',

@@ -10,15 +10,26 @@
     <i :class="$style.rays"></i>
     <i :class="$style.flare"></i>
     <div :class="$style.frame">
+      <!-- The poster is an image under the video, not its poster attribute, so phones get the 720 px file. The video
+           has no poster: it stays transparent until its first frame, the same picture, covers the image. -->
+      <img
+        :class="$style.poster"
+        :src="POSTER"
+        :srcset="POSTER_SRCSET"
+        :sizes="POSTER_SIZES"
+        alt=""
+        width="1080"
+        height="1080"
+        fetchpriority="high"
+      />
       <video
         ref="videoRef"
         :class="$style.video"
-        :poster="`${MEDIA}/hero-poster.webp`"
         muted
         loop
         playsinline
         disablePictureInPicture
-        preload="metadata"
+        preload="none"
         data-testid="hero-video"
       >
         <source
@@ -54,9 +65,30 @@
 <script setup lang="ts">
   // Decorative loop of the home hero: a golden AI chip on a circuit board with a die, casino chips and coins
   // around it, rendered frame by frame in three.js (10 s, seamless), with its gold light spilling over the hero in
-  // CSS. It plays only while on screen and stays on its poster for visitors who ask for reduced motion.
+  // CSS. It plays only while on screen and stays on its poster for visitors who ask for reduced motion or save data.
+  // The poster is the largest paint of the home page, so it is preloaded first; the video itself waits until the
+  // page has loaded and the browser is idle, and never competes with the page for the network.
   const MEDIA = '/media'
+  const POSTER = `${MEDIA}/hero-poster.webp`
+  const POSTER_SRCSET = `${MEDIA}/hero-poster-720.webp 720w, ${POSTER} 1080w`
+  /** Up to 520 px wide: next to the text on desktop, the column under it (the page less its gutters) on phones. */
+  const POSTER_SIZES = '(max-width: 1024px) min(calc(100vw - 32px), 520px), 520px'
   const SPARK_COUNT = 22
+  /** Longest wait for an idle moment after the page load before the video starts anyway. */
+  const IDLE_TIMEOUT_MS = 2000
+
+  useHead({
+    link: [
+      {
+        as: 'image',
+        fetchpriority: 'high',
+        imagesizes: POSTER_SIZES,
+        imagesrcset: POSTER_SRCSET,
+        rel: 'preload',
+        type: 'image/webp',
+      },
+    ],
+  })
 
   /**
    * Sparks drifting up through the light, the same on the server and in the browser: the place, size, speed and
@@ -89,8 +121,31 @@
     }
   }
 
-  onMounted(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let cancelIdle: (() => void) | undefined
+  let removeLoad: (() => void) | undefined
+
+  /** Runs `callback` once the page has loaded and the main thread is free. */
+  function afterLoad(callback: () => void): void {
+    const idle = (): void => {
+      // Safari has no requestIdleCallback: a plain timeout there.
+      if ('requestIdleCallback' in window) {
+        const id = window.requestIdleCallback(callback, { timeout: IDLE_TIMEOUT_MS })
+        cancelIdle = () => window.cancelIdleCallback(id)
+      } else {
+        const id = setTimeout(callback, IDLE_TIMEOUT_MS)
+        cancelIdle = () => clearTimeout(id)
+      }
+    }
+    if (document.readyState === 'complete') {
+      idle()
+    } else {
+      window.addEventListener('load', idle, { once: true })
+      removeLoad = () => window.removeEventListener('load', idle)
+    }
+  }
+
+  function start(): void {
+    if (!rootRef.value) {
       return
     }
     observer = new IntersectionObserver(([entry]) => {
@@ -100,12 +155,22 @@
         videoRef.value?.pause()
       }
     })
-    if (rootRef.value) {
-      observer.observe(rootRef.value)
+    observer.observe(rootRef.value)
+  }
+
+  onMounted(() => {
+    const connection = (navigator as { connection?: { saveData?: boolean } }).connection
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || connection?.saveData) {
+      return
     }
+    afterLoad(start)
   })
 
-  onBeforeUnmount(() => observer?.disconnect())
+  onBeforeUnmount(() => {
+    removeLoad?.()
+    cancelIdle?.()
+    observer?.disconnect()
+  })
 </script>
 
 <style module>
@@ -126,7 +191,16 @@
     mask-image: radial-gradient(closest-side, #000000 72%, transparent 100%);
   }
 
+  .poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .video {
+    position: relative;
     width: 100%;
     height: 100%;
     object-fit: cover;

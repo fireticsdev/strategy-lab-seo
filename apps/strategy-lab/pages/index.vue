@@ -48,7 +48,10 @@
       :title="t('Everything for a strategy in one place')"
       testid="home-tools"
     >
-      <LabToolGrid />
+      <LazyLabToolGrid
+        data-allow-mismatch
+        hydrateOnVisible
+      />
     </LabSection>
 
     <LabSection
@@ -62,8 +65,10 @@
       :linkLabel="t('All %s games', [formatNumber(meta.total)])"
       testid="home-top"
     >
-      <LabGameRail
+      <LazyLabGameRail
         :games="topGames"
+        data-allow-mismatch
+        hydrateOnVisible
         ranked
         hideProvider
         testid="home-top-rail"
@@ -82,12 +87,18 @@
       :linkLabel="t('All predictors')"
       testid="home-forecast"
     >
-      <LabForecast />
+      <LazyLabForecast
+        data-allow-mismatch
+        hydrateOnVisible
+      />
     </LabSection>
 
     <section :class="$style.band">
       <div class="lab-shell">
-        <LabDailyTops />
+        <LazyLabDailyTops
+          data-allow-mismatch
+          hydrateOnVisible
+        />
       </div>
     </section>
 
@@ -103,7 +114,11 @@
       :linkLabel="t('How each strategy works')"
       testid="home-game-picker"
     >
-      <LabGamePicker hideProvider />
+      <LazyLabGamePicker
+        data-allow-mismatch
+        hideProvider
+        hydrateOnVisible
+      />
     </LabSection>
 
     <LabSection
@@ -115,17 +130,24 @@
       :linkLabel="t('View all')"
       testid="home-rtp"
     >
-      <LabRtpLegend />
-      <LabGameRail
+      <LazyLabRtpLegend
+        data-allow-mismatch
+        hydrateOnVisible
+      />
+      <LazyLabGameRail
         :games="byRtp"
+        data-allow-mismatch
         hideProvider
+        hydrateOnVisible
         testid="home-rtp-rail"
       />
     </LabSection>
 
-    <LabPageArticle
+    <LazyLabPageArticle
       :class="$style.article"
       :content="content"
+      data-allow-mismatch
+      hydrateOnVisible
     />
   </div>
 </template>
@@ -133,6 +155,11 @@
 <script setup lang="ts">
   // The home page in the order a visitor needs it: build a strategy, see every tool, what is played now, the
   // predictor, today's tops, a strategy first, the RTP rating, then the long read. No block names a brand.
+  // Everything under the hero is prerendered HTML that loads its script and hydrates only when it scrolls into
+  // view (`hydrateOnVisible`), so the first screen is interactive sooner. By then the layout has applied the
+  // visitor's currency and region, so amounts, numbers and dates differ from the prerendered ones on purpose:
+  // `data-allow-mismatch` lets Vue patch them without reporting a hydration error. Vue checks it for an element's
+  // whole text, so a number next to an icon sits in its own span.
   import { FEATURED_GAMES, getGameRtp } from '@/data/catalog'
   import meta from '@/data/catalog-meta.json'
   import { ALL_TACTICS, LAB_CHECK_SESSIONS } from '@/data/lab'
@@ -237,14 +264,16 @@
     justify-items: start;
     gap: 18px;
 
+    /* Widths in em, not ch: Gilroy's tabular zero is 0.63 em (17ch = 10.7em), the fallback font's is narrower, so a
+       ch width would rewrap the text when Gilroy arrives and shift the page. */
     h1 {
-      max-width: 17ch;
+      max-width: 10.7em;
       color: var(--lab-text);
       text-wrap: balance;
     }
 
     p {
-      max-width: 58ch;
+      max-width: 36.5em;
       color: var(--lab-muted);
     }
 

@@ -7,8 +7,7 @@ export interface ForecastCooldown {
   restore: () => void
 }
 
-// TODO: 5 seconds for testing only; restore 5 * 60_000 (5 minutes) before release.
-export const FORECAST_COOLDOWN_MS = 5_000
+export const FORECAST_COOLDOWN_MS = 5 * 60_000
 const STORAGE_KEY = 'strategy-lab:forecast-cooldown'
 
 export function useForecastCooldown(): ForecastCooldown {

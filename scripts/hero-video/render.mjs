@@ -1,4 +1,4 @@
-// Renders the home hero loop (apps/strategy-lab/public/media/hero*.{webm,mp4}, hero-poster.webp) from scene.html:
+// Renders the home hero loop (apps/strategy-lab/public/media/hero*.{webm,mp4}, hero-poster*.webp) from scene.html:
 // a three.js scene drawn frame by frame in headless Chrome (GPU), then encoded with ffmpeg. Every motion in the scene
 // is a whole number of cycles per loop, so the video loops without a seam.
 //

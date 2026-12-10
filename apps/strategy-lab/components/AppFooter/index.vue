@@ -135,7 +135,8 @@
     gap: 14px;
 
     p {
-      max-width: 34ch;
+      /* 34ch of Gilroy, in em so the fallback font wraps the same (see pages/index.vue). */
+      max-width: 21.4em;
       color: var(--lab-muted);
     }
 

@@ -38,13 +38,13 @@
         <span class="lab-chip">{{ tacticCopy.trigger(tactic) }}</span>
       </div>
 
-      <LabTacticMoves
+      <LazyLabTacticMoves
         :tactic="tactic"
         compact
         testid="tactic-sheet-moves"
       />
 
-      <LabTacticDemo
+      <LazyLabTacticDemo
         :tactic="tactic"
         testid="tactic-sheet"
       />

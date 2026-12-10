@@ -16,7 +16,7 @@
           v-else
           :id="props.game.id"
           :title="props.game.title"
-          :image="props.game.icon"
+          :image="getGameCover(props.game)"
           :category="props.game.category"
         />
         <span
@@ -71,7 +71,7 @@
   // A game tile of the catalogue and the home rails: the tile opens the game sheet (play, AI strategy, test a
   // tactic, compare); the corner button adds the game to the comparison list. With `hideProvider` (home page) the
   // line under the title names the kind of game instead of its provider.
-  import { type CatalogGame, isFeatured } from '@/data/catalog'
+  import { type CatalogGame, getGameCover, isFeatured } from '@/data/catalog'
   import { labGameFor } from '@/utils/game-route'
   import { getRtpRarity } from '@/utils/rarity'
 

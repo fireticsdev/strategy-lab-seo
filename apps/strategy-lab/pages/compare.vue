@@ -253,7 +253,7 @@
                     v-else
                     :id="column.game.id"
                     :title="column.game.title"
-                    :image="column.game.icon"
+                    :image="getGameCover(column.game)"
                     :category="column.game.category"
                   />
                 </button>

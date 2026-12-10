@@ -191,14 +191,15 @@
     gap: 12px;
     min-width: 0;
 
+    /* In em, not ch (22ch and 60ch of Gilroy): the fallback font has a narrower zero, see pages/index.vue. */
     h1 {
-      max-width: 22ch;
+      max-width: 13.9em;
       color: var(--lab-text);
       text-wrap: balance;
     }
 
     p {
-      max-width: 60ch;
+      max-width: 37.8em;
       color: var(--lab-muted);
     }
   }

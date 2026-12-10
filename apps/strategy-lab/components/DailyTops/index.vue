@@ -13,7 +13,7 @@
             class="lab-live"
             aria-hidden="true"
           ></i>
-          {{ t('Today in the lab · %s', [dateLabel]) }}
+          <span>{{ t('Today in the lab · %s', [dateLabel]) }}</span>
         </span>
         <h2 class="text-headline-lg mb:text-headline-md">{{ t('Top tactics and games of the day') }}</h2>
       </div>
@@ -313,7 +313,10 @@
   /** On narrow screens the two lists share one place, switched by tabs. */
   const tab = ref<'games' | 'tactics'>('tactics')
 
-  const now = ref(new Date())
+  // The moment of the prerender first, so the browser hydrates the same date, seed and countdown the HTML shows;
+  // onMounted moves it to the visitor's clock (a new day reruns the tops).
+  const renderedAt = useState('daily-tops-rendered-at', () => Date.now())
+  const now = ref(new Date(renderedAt.value))
   const seed = computed(() => getDailySeed(now.value))
   const dateLabel = computed(() =>
     new Intl.DateTimeFormat(numberLocale.value, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(

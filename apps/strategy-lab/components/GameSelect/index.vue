@@ -41,7 +41,7 @@
       :aria-label="t('Choose a game')"
     >
       <button
-        v-for="tile in quick"
+        v-for="(tile, index) in quick"
         :key="tile.game.id"
         type="button"
         role="radio"
@@ -52,9 +52,13 @@
         <span :class="$style.cover">
           <img
             :src="tile.game.cover"
+            :srcset="getTileSrcset(tile.game.cover)"
+            :sizes="TILE_COVER_SIZES"
             alt=""
             width="104"
             height="104"
+            :loading="index < PHONE_TILES ? 'eager' : 'lazy'"
+            decoding="async"
           />
           <i
             v-if="tile.game.id === model.id"
@@ -276,6 +280,7 @@
   import { getPrimary, LAB_GAME_IDS, LAB_GAMES, type LabGame } from '@/data/lab'
   import { getPopular, type PopularKind } from '@/data/popular'
   import { getRtpRarity, type Rarity } from '@/utils/rarity'
+  import { getTileSrcset, TILE_COVER_SIZES } from '@/utils/tile-cover'
 
   interface Tile {
     game: LabGame
@@ -293,7 +298,7 @@
   const ROLL_MS = 450
   /** Two rows of ten with the finder tile at the end. */
   const MAX_TILES = 19
-  /** Games the narrowest grid (phones) shows before the finder tile. */
+  /** Games the narrowest grid (phones) shows before the finder tile; the covers past it load lazily. */
   const PHONE_TILES = 7
   const { t } = useLocale()
   const { formatNumber, formatPercent } = useMarket()

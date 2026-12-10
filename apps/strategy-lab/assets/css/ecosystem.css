@@ -73,14 +73,60 @@
   }
 }
 
+/* Stand-ins for Gilroy while it loads (font-display: swap): Arial (desktops, iOS) or Roboto (Android) scaled to
+   Gilroy's width and line metrics, so the text keeps its lines and the page does not shift when Gilroy arrives.
+   Weights up to 500 use the regular face, 600 and up the bold one. Measured against Gilroy on mixed Cyrillic and
+   Latin text; the overrides are Gilroy's ascent and descent divided by size-adjust. */
+@font-face {
+  font-family: 'Gilroy Arial';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 549;
+  size-adjust: 100.25%;
+  ascent-override: 95.8%;
+  descent-override: 24.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Gilroy Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 1000;
+  size-adjust: 95.06%;
+  ascent-override: 102.8%;
+  descent-override: 27.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Gilroy Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 549;
+  size-adjust: 109.52%;
+  ascent-override: 87.7%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Gilroy Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 550 1000;
+  size-adjust: 105.22%;
+  ascent-override: 92.9%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 body {
+  font-family: Gilroy, 'Gilroy Arial', 'Gilroy Roboto', sans-serif;
   background: var(--lab-base);
 }
 
 /* Gilroy covers Latin and Cyrillic; Hindi and Bengali fall back to the system Noto fonts. */
 html[lang='hi'] body,
 html[lang='bn'] body {
-  font-family: Gilroy, 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, sans-serif;
+  font-family:
+    Gilroy, 'Gilroy Arial', 'Gilroy Roboto', 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, sans-serif;
   letter-spacing: 0;
 }
 

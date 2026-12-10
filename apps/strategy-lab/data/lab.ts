@@ -244,7 +244,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     title: 'Roulette',
     versions: [
       market('bgaming-roulette', 'European Roulette', 'BGaming', 36 / 37, 'bgmng/EuropeanRoulette.webp'),
-      own('roulette', 'Roulette', '/roulette', `${ART}/roulette.svg`, 'api'),
+      own('roulette', 'Roulette', '/roulette', `${ART}/roulette.webp`, 'api'),
       market('habanero-roulette', 'Roulette', 'Habanero', 0.9865, 'habanero/EURoulette.webp'),
       market('spinomenal-roulette', 'European Roulette', 'Spinomenal', 0.96, 'spnmnl/EuropeanRoulette.webp'),
     ],

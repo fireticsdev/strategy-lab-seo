@@ -27,7 +27,7 @@
             v-else
             :id="game.id"
             :title="game.title"
-            :image="game.icon"
+            :image="cover"
             :category="game.category"
           />
         </span>
@@ -98,7 +98,7 @@
             ></span>
           </div>
           <template v-else>
-            <LabTacticPick
+            <LazyLabTacticPick
               v-model="tactic"
               :label="tactic === picked ? t('AI recommends') : t('Your strategy')"
               :play="canLinkGames ? sheetGame : undefined"
@@ -123,7 +123,7 @@
                   {{ t('AI pick: %s', [labels.strategy(picked)]) }}
                 </button>
               </p>
-            </LabTacticPick>
+            </LazyLabTacticPick>
             <NuxtLink
               :to="analysisLink"
               class="lab-btn lab-btn--ghost lab-btn--wide"

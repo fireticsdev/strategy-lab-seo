@@ -16,6 +16,7 @@ import {
   type LabVersion,
   multipliers,
 } from './lab'
+import localCovers from './local-covers.json'
 import { SLOTS } from './slots'
 
 export interface CatalogGame {
@@ -54,11 +55,17 @@ export const ORIGINALS: CatalogGame[] = FEATURED_GAMES.filter((game) => game.ori
 export const PREDICTOR_ORIGINALS: CatalogGame[] = ORIGINALS.filter((game) => getPlayModel(game) === 'lab')
 export const POGGIPLAY: CatalogGame[] = FEATURED_GAMES.filter((game) => game.provider === FEATURED_PROVIDER)
 
+/**
+ * Recommended games with a local cover (scripts/local-covers.mjs): the CDN serves some as animated GIFs of up to
+ * 800 KB or webp of up to 100 KB; the local copy is the first frame, at most 250 px, about 10 KB.
+ */
+const LOCAL_COVERS = new Set<string>(localCovers)
+
 export function getGameCover(game: CatalogGame): string {
   if (game.original) {
     return ORIGINAL_GAMES.find((item) => item.id === game.alias)?.image ?? `/art/originals/${game.alias}.webp`
   }
-  return game.icon
+  return LOCAL_COVERS.has(game.alias) ? `/art/covers/${game.alias}.webp` : game.icon
 }
 
 export function getGamePath(game: CatalogGame): string {

@@ -208,7 +208,7 @@
           >
             {{ labels.strategy(item.tactic) }}
           </strong>
-          <LabTacticMoves
+          <LazyLabTacticMoves
             :tactic="item.tactic"
             dense
           />

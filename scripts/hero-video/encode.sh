@@ -11,3 +11,5 @@ for SIZE in 1080 720; do
     -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 -an "$MEDIA/hero$SUFFIX.webm"
 done
 python3 -c "from PIL import Image; Image.open('frames/f0000.png').resize((1080, 1080), Image.LANCZOS).convert('RGB').save('$MEDIA/hero-poster.webp', quality=80, method=6)"
+# Phones: the poster is the largest paint of the home page, so they get a lighter one (srcset in LabHeroVideo).
+python3 -c "from PIL import Image; Image.open('frames/f0000.png').resize((720, 720), Image.LANCZOS).convert('RGB').save('$MEDIA/hero-poster-720.webp', quality=75, method=6)"

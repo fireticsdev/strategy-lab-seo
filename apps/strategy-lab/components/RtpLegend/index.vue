@@ -12,7 +12,7 @@
       :data-rarity="item.rarity"
     >
       <i aria-hidden="true"></i>
-      {{ item.label }}
+      <span>{{ item.label }}</span>
     </li>
   </ul>
 </template>

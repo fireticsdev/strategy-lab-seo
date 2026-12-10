@@ -19,7 +19,7 @@ Look: CS2 skin-site style on a dark graphite-navy base with ONE brand colour, go
 
 ## Commands
 
-- `pnpm dev` — run the app. `pnpm generate` — static build into `apps/strategy-lab/.output/public` (set `NUXT_PUBLIC_SITE_URL`).
+- `pnpm dev` — run the app. `pnpm build` then `pnpm start` — server build, runs `apps/strategy-lab/.output/server/index.mjs` (`PORT`, default 3000). `pnpm generate` — static build into `apps/strategy-lab/.output/public` (set `NUXT_PUBLIC_SITE_URL`).
 - `pnpm lint` — eslint (deploy mode), vue-tsc, stylelint, vitest. Run once when a task is finished.
 - `pnpm test` — simulation tests only. `pnpm types:icon` — regenerate `IconName` after adding an svg to `public/icon`.
 - `pnpm translate` — UI translations (needs `.env` with `TRANSLATE_API_KEY`, `TRANSLATE_PRODUCT_CONTEXT`). `pnpm translate-content` — SEO texts for missing locales (`--force`, `--locales ru,de`, `--files index.json`).
@@ -34,6 +34,7 @@ Same conventions as xray-front (`apps/spinarium`), plus:
 - Strategy demos (`utils/tactic-demo.ts`, `LabTacticDemo`) are scripted to show the rule and end on a win, ahead of the budget, with the result shown big on the last frame (owner's rule, `tests/demo.test.ts`). The risk stays in the simulated numbers next to them; never change those to look better.
 - Analytics events never contain amounts or anything describing a visitor's own gambling.
 - Breakpoint variants are desktop-first like xray-front: `tb:` (tablet and below), `mb:` (mobile).
+- Performance (Lighthouse mobile 100 is the bar): home blocks under the hero are `<LazyLab… hydrateOnVisible data-allow-mismatch>` (they hydrate after the visitor's currency and region are applied; Vue honours the attribute only for an element's whole text, so a formatted number next to an icon goes in its own `<span>`). Parts that render only after an action (sheet contents, results) are `LazyLab…`. The first frame needs only the HTML, its inline styles and the images in sight: the app script and its preloads, chunk CSS, the UI texts (`plugins/i18n-preload.server.ts`) and the Gilroy files start after the page load (`server/plugins/deferred-assets.ts`; until then the metric-matched Arial / Roboto faces in `ecosystem.css` draw the text with the same line boxes). Recommended covers are local webp (`scripts/local-covers.mjs` → `public/art/covers`, `data/local-covers.json`; rerun after a catalogue refresh), game tiles take their 160 px copies (`scripts/tile-covers.mjs` → `public/art/tiles`, `getTileSrcset`). Text widths in `em`, not `ch` (the Gilroy fallbacks in `ecosystem.css` have a narrower zero). The hero poster is an `<img>` with `srcset` under the video, which starts after the page load. Prerendered values that depend on the clock come from `useState`, then the real time in `onMounted`.
 - Components: `components/<PascalName>/index.vue`, used as `<LabPascalName>`. Typography only through presets from `ui.css`; no Tailwind arbitrary values, use `<style module>`.
 - Visible UI text through `const { t } = useLocale()` and `t('English text')` with a static string. Long-form SEO text goes to `content/`, not to `t()`.
 - New shared state through `useState`; no Pinia.
