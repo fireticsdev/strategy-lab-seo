@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsTacticInfo.how_s_work_de67": "%s কীভাবে কাজ করে"
   },
-  "cz": {
+  "cs": {
     "ComponentsTacticInfo.how_s_work_de67": "Jak funguje %s"
+  },
+  "da": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hvordan %s fungerer"
   },
   "de": {
     "ComponentsTacticInfo.how_s_work_de67": "Wie %s funktioniert"
-  },
-  "dk": {
-    "ComponentsTacticInfo.how_s_work_de67": "Hvordan %s fungerer"
   },
   "en": {
     "ComponentsTacticInfo.how_s_work_de67": "How %s works"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsTacticInfo.how_s_work_de67": "Как работает %s"
   },
-  "se": {
-    "ComponentsTacticInfo.how_s_work_de67": "Hur %s fungerar"
-  },
-  "si": {
-    "ComponentsTacticInfo.how_s_work_de67": "Kako deluje %s"
-  },
   "sk": {
     "ComponentsTacticInfo.how_s_work_de67": "Ako funguje %s"
+  },
+  "sl": {
+    "ComponentsTacticInfo.how_s_work_de67": "Kako deluje %s"
+  },
+  "sv": {
+    "ComponentsTacticInfo.how_s_work_de67": "Hur %s fungerar"
   }
 }

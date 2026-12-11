@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsPageArticle.faq_da75": "সাধারণ প্রশ্ন"
   },
-  "cz": {
+  "cs": {
     "ComponentsPageArticle.faq_da75": "Časté dotazy"
+  },
+  "da": {
+    "ComponentsPageArticle.faq_da75": "Ofte stillede spørgsmål"
   },
   "de": {
     "ComponentsPageArticle.faq_da75": "FAQ"
-  },
-  "dk": {
-    "ComponentsPageArticle.faq_da75": "Ofte stillede spørgsmål"
   },
   "en": {
     "ComponentsPageArticle.faq_da75": "FAQ"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsPageArticle.faq_da75": "Вопросы и ответы"
   },
-  "se": {
-    "ComponentsPageArticle.faq_da75": "Vanliga frågor"
-  },
-  "si": {
-    "ComponentsPageArticle.faq_da75": "Pogosta vprašanja"
-  },
   "sk": {
     "ComponentsPageArticle.faq_da75": "Časté otázky"
+  },
+  "sl": {
+    "ComponentsPageArticle.faq_da75": "Pogosta vprašanja"
+  },
+  "sv": {
+    "ComponentsPageArticle.faq_da75": "Vanliga frågor"
   }
 }

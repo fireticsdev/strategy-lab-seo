@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsPageHead.breadcrumb_3d51": "ব্রেডক্রাম্বস"
   },
-  "cz": {
+  "cs": {
     "ComponentsPageHead.breadcrumb_3d51": "Drobečková navigace"
+  },
+  "da": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brødkrummesti"
   },
   "de": {
     "ComponentsPageHead.breadcrumb_3d51": "Brotkrumen-Navigation"
-  },
-  "dk": {
-    "ComponentsPageHead.breadcrumb_3d51": "Brødkrummesti"
   },
   "en": {
     "ComponentsPageHead.breadcrumb_3d51": "Breadcrumbs"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsPageHead.breadcrumb_3d51": "Навигационная цепочка"
   },
-  "se": {
-    "ComponentsPageHead.breadcrumb_3d51": "Brödsmulor"
-  },
-  "si": {
-    "ComponentsPageHead.breadcrumb_3d51": "Navigacijska pot"
-  },
   "sk": {
     "ComponentsPageHead.breadcrumb_3d51": "Drobečková navigácia"
+  },
+  "sl": {
+    "ComponentsPageHead.breadcrumb_3d51": "Navigacijska pot"
+  },
+  "sv": {
+    "ComponentsPageHead.breadcrumb_3d51": "Brödsmulor"
   }
 }

@@ -6,11 +6,18 @@
     "ai_predictor.predictor__c285": "Predictor পেজ",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   },
-  "cz": {
+  "cs": {
     "ai_predictor.ai_predict_cb16": "AI predictor",
     "ai_predictor.home_106a": "Domů",
     "ai_predictor.one_game_d016": "Jedna hra",
     "ai_predictor.predictor__c285": "Stránky Predictor",
+    "ai_predictor.s_predicto_7fef": "%s predictor"
+  },
+  "da": {
+    "ai_predictor.ai_predict_cb16": "AI predictor",
+    "ai_predictor.home_106a": "Hjem",
+    "ai_predictor.one_game_d016": "Et spil",
+    "ai_predictor.predictor__c285": "Predictor-sider",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   },
   "de": {
@@ -18,13 +25,6 @@
     "ai_predictor.home_106a": "Startseite",
     "ai_predictor.one_game_d016": "Ein Spiel",
     "ai_predictor.predictor__c285": "Predictor-Seiten",
-    "ai_predictor.s_predicto_7fef": "%s predictor"
-  },
-  "dk": {
-    "ai_predictor.ai_predict_cb16": "AI predictor",
-    "ai_predictor.home_106a": "Hjem",
-    "ai_predictor.one_game_d016": "Et spil",
-    "ai_predictor.predictor__c285": "Predictor-sider",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   },
   "en": {
@@ -118,25 +118,25 @@
     "ai_predictor.predictor__c285": "Страницы предикторов",
     "ai_predictor.s_predicto_7fef": "Предиктор %s"
   },
-  "se": {
+  "sk": {
     "ai_predictor.ai_predict_cb16": "AI predictor",
-    "ai_predictor.home_106a": "Hem",
-    "ai_predictor.one_game_d016": "Ett spel",
-    "ai_predictor.predictor__c285": "Predictor-sidor",
+    "ai_predictor.home_106a": "Domov",
+    "ai_predictor.one_game_d016": "Jedna hra",
+    "ai_predictor.predictor__c285": "Stránky Predictor",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   },
-  "si": {
+  "sl": {
     "ai_predictor.ai_predict_cb16": "AI predictor",
     "ai_predictor.home_106a": "Domov",
     "ai_predictor.one_game_d016": "Ena igra",
     "ai_predictor.predictor__c285": "Strani Predictor",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   },
-  "sk": {
+  "sv": {
     "ai_predictor.ai_predict_cb16": "AI predictor",
-    "ai_predictor.home_106a": "Domov",
-    "ai_predictor.one_game_d016": "Jedna hra",
-    "ai_predictor.predictor__c285": "Stránky Predictor",
+    "ai_predictor.home_106a": "Hem",
+    "ai_predictor.one_game_d016": "Ett spel",
+    "ai_predictor.predictor__c285": "Predictor-sidor",
     "ai_predictor.s_predicto_7fef": "%s predictor"
   }
 }

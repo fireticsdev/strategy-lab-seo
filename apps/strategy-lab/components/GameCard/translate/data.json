@@ -15,7 +15,7 @@
     "ComponentsGameCard.strategy_t_b0d1": "Strategy, টেস্ট, তুলনা করুন",
     "ComponentsGameCard.tower_game_4068": "Tower গেম"
   },
-  "cz": {
+  "cs": {
     "ComponentsGameCard.add_to_com_b845": "Přidat k porovnání",
     "ComponentsGameCard.crash_game_b1ae": "Crash hra",
     "ComponentsGameCard.dice_f916": "Dice",
@@ -30,6 +30,22 @@
     "ComponentsGameCard.slot_5e97": "Slot",
     "ComponentsGameCard.strategy_t_b0d1": "Strategie, test, porovnání",
     "ComponentsGameCard.tower_game_4068": "Tower hra"
+  },
+  "da": {
+    "ComponentsGameCard.add_to_com_b845": "Tilføj til sammenligning",
+    "ComponentsGameCard.crash_game_b1ae": "Crash spil",
+    "ComponentsGameCard.dice_f916": "Dice",
+    "ComponentsGameCard.instant_ga_0dba": "Instant spil",
+    "ComponentsGameCard.mines_1b62": "Mines",
+    "ComponentsGameCard.new_22af": "Ny",
+    "ComponentsGameCard.plinko_8352": "Plinko",
+    "ComponentsGameCard.popular_5fa3": "Populær",
+    "ComponentsGameCard.recommende_0aef": "Anbefalet",
+    "ComponentsGameCard.remove_fro_eb0f": "Fjern fra sammenligning",
+    "ComponentsGameCard.roulette_8d36": "Roulette",
+    "ComponentsGameCard.slot_5e97": "Slot",
+    "ComponentsGameCard.strategy_t_b0d1": "Strategi, test, sammenlign",
+    "ComponentsGameCard.tower_game_4068": "Tower spil"
   },
   "de": {
     "ComponentsGameCard.add_to_com_b845": "Zum Vergleich hinzufügen",
@@ -46,22 +62,6 @@
     "ComponentsGameCard.slot_5e97": "Slot",
     "ComponentsGameCard.strategy_t_b0d1": "Strategie, testen, vergleichen",
     "ComponentsGameCard.tower_game_4068": "Tower Spiel"
-  },
-  "dk": {
-    "ComponentsGameCard.add_to_com_b845": "Tilføj til sammenligning",
-    "ComponentsGameCard.crash_game_b1ae": "Crash spil",
-    "ComponentsGameCard.dice_f916": "Dice",
-    "ComponentsGameCard.instant_ga_0dba": "Instant spil",
-    "ComponentsGameCard.mines_1b62": "Mines",
-    "ComponentsGameCard.new_22af": "Ny",
-    "ComponentsGameCard.plinko_8352": "Plinko",
-    "ComponentsGameCard.popular_5fa3": "Populær",
-    "ComponentsGameCard.recommende_0aef": "Anbefalet",
-    "ComponentsGameCard.remove_fro_eb0f": "Fjern fra sammenligning",
-    "ComponentsGameCard.roulette_8d36": "Roulette",
-    "ComponentsGameCard.slot_5e97": "Slot",
-    "ComponentsGameCard.strategy_t_b0d1": "Strategi, test, sammenlign",
-    "ComponentsGameCard.tower_game_4068": "Tower spil"
   },
   "en": {
     "ComponentsGameCard.add_to_com_b845": "Add to comparison",
@@ -271,38 +271,6 @@
     "ComponentsGameCard.strategy_t_b0d1": "Стратегия, тест, сравнение",
     "ComponentsGameCard.tower_game_4068": "Башня"
   },
-  "se": {
-    "ComponentsGameCard.add_to_com_b845": "Lägg till i jämförelse",
-    "ComponentsGameCard.crash_game_b1ae": "Crash-spel",
-    "ComponentsGameCard.dice_f916": "Dice",
-    "ComponentsGameCard.instant_ga_0dba": "Instant-spel",
-    "ComponentsGameCard.mines_1b62": "Mines",
-    "ComponentsGameCard.new_22af": "Ny",
-    "ComponentsGameCard.plinko_8352": "Plinko",
-    "ComponentsGameCard.popular_5fa3": "Populär",
-    "ComponentsGameCard.recommende_0aef": "Rekommenderat",
-    "ComponentsGameCard.remove_fro_eb0f": "Ta bort från jämförelse",
-    "ComponentsGameCard.roulette_8d36": "Roulette",
-    "ComponentsGameCard.slot_5e97": "Slot",
-    "ComponentsGameCard.strategy_t_b0d1": "Strategi, test, jämför",
-    "ComponentsGameCard.tower_game_4068": "Tower-spel"
-  },
-  "si": {
-    "ComponentsGameCard.add_to_com_b845": "Dodaj v primerjavo",
-    "ComponentsGameCard.crash_game_b1ae": "Crash igra",
-    "ComponentsGameCard.dice_f916": "Dice",
-    "ComponentsGameCard.instant_ga_0dba": "Instant igra",
-    "ComponentsGameCard.mines_1b62": "Mines",
-    "ComponentsGameCard.new_22af": "Novo",
-    "ComponentsGameCard.plinko_8352": "Plinko",
-    "ComponentsGameCard.popular_5fa3": "Priljubljeno",
-    "ComponentsGameCard.recommende_0aef": "Priporočeno",
-    "ComponentsGameCard.remove_fro_eb0f": "Odstrani iz primerjave",
-    "ComponentsGameCard.roulette_8d36": "Roulette",
-    "ComponentsGameCard.slot_5e97": "Slot",
-    "ComponentsGameCard.strategy_t_b0d1": "Strategija, test, primerjaj",
-    "ComponentsGameCard.tower_game_4068": "Tower igra"
-  },
   "sk": {
     "ComponentsGameCard.add_to_com_b845": "Pridať k porovnaniu",
     "ComponentsGameCard.crash_game_b1ae": "Crash hra",
@@ -318,5 +286,37 @@
     "ComponentsGameCard.slot_5e97": "Slot",
     "ComponentsGameCard.strategy_t_b0d1": "Stratégia, test, porovnanie",
     "ComponentsGameCard.tower_game_4068": "Tower hra"
+  },
+  "sl": {
+    "ComponentsGameCard.add_to_com_b845": "Dodaj v primerjavo",
+    "ComponentsGameCard.crash_game_b1ae": "Crash igra",
+    "ComponentsGameCard.dice_f916": "Dice",
+    "ComponentsGameCard.instant_ga_0dba": "Instant igra",
+    "ComponentsGameCard.mines_1b62": "Mines",
+    "ComponentsGameCard.new_22af": "Novo",
+    "ComponentsGameCard.plinko_8352": "Plinko",
+    "ComponentsGameCard.popular_5fa3": "Priljubljeno",
+    "ComponentsGameCard.recommende_0aef": "Priporočeno",
+    "ComponentsGameCard.remove_fro_eb0f": "Odstrani iz primerjave",
+    "ComponentsGameCard.roulette_8d36": "Roulette",
+    "ComponentsGameCard.slot_5e97": "Slot",
+    "ComponentsGameCard.strategy_t_b0d1": "Strategija, test, primerjaj",
+    "ComponentsGameCard.tower_game_4068": "Tower igra"
+  },
+  "sv": {
+    "ComponentsGameCard.add_to_com_b845": "Lägg till i jämförelse",
+    "ComponentsGameCard.crash_game_b1ae": "Crash-spel",
+    "ComponentsGameCard.dice_f916": "Dice",
+    "ComponentsGameCard.instant_ga_0dba": "Instant-spel",
+    "ComponentsGameCard.mines_1b62": "Mines",
+    "ComponentsGameCard.new_22af": "Ny",
+    "ComponentsGameCard.plinko_8352": "Plinko",
+    "ComponentsGameCard.popular_5fa3": "Populär",
+    "ComponentsGameCard.recommende_0aef": "Rekommenderat",
+    "ComponentsGameCard.remove_fro_eb0f": "Ta bort från jämförelse",
+    "ComponentsGameCard.roulette_8d36": "Roulette",
+    "ComponentsGameCard.slot_5e97": "Slot",
+    "ComponentsGameCard.strategy_t_b0d1": "Strategi, test, jämför",
+    "ComponentsGameCard.tower_game_4068": "Tower-spel"
   }
 }

@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsRaceBars.how_s_work_de67": "%s কীভাবে কাজ করে"
   },
-  "cz": {
+  "cs": {
     "ComponentsRaceBars.how_s_work_de67": "Jak funguje %s"
+  },
+  "da": {
+    "ComponentsRaceBars.how_s_work_de67": "Hvordan %s fungerer"
   },
   "de": {
     "ComponentsRaceBars.how_s_work_de67": "So funktioniert %s"
-  },
-  "dk": {
-    "ComponentsRaceBars.how_s_work_de67": "Hvordan %s fungerer"
   },
   "en": {
     "ComponentsRaceBars.how_s_work_de67": "How %s works"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsRaceBars.how_s_work_de67": "Как работает %s"
   },
-  "se": {
-    "ComponentsRaceBars.how_s_work_de67": "Hur %s fungerar"
-  },
-  "si": {
-    "ComponentsRaceBars.how_s_work_de67": "Kako deluje %s"
-  },
   "sk": {
     "ComponentsRaceBars.how_s_work_de67": "Ako funguje %s"
+  },
+  "sl": {
+    "ComponentsRaceBars.how_s_work_de67": "Kako deluje %s"
+  },
+  "sv": {
+    "ComponentsRaceBars.how_s_work_de67": "Hur %s fungerar"
   }
 }

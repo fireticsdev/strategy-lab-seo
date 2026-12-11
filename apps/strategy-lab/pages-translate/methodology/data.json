@@ -8,7 +8,7 @@
     "methodology.rounds_per_5493": "Rounds per session, at most",
     "methodology.sessions_p_4923": "Sessions per analysis"
   },
-  "cz": {
+  "cs": {
     "methodology.95_wilson_c4dc": "95% Wilson",
     "methodology.default_se_d440": "Výchozí seed",
     "methodology.home_106a": "Domů",
@@ -16,6 +16,15 @@
     "methodology.methodolog_4550": "Metodologie",
     "methodology.rounds_per_5493": "Kol za relaci, maximálně",
     "methodology.sessions_p_4923": "Relací na analýzu"
+  },
+  "da": {
+    "methodology.95_wilson_c4dc": "95% Wilson",
+    "methodology.default_se_d440": "Default seed",
+    "methodology.home_106a": "Hjem",
+    "methodology.interval_o_7ba6": "Interval for en andel",
+    "methodology.methodolog_4550": "Metodologi",
+    "methodology.rounds_per_5493": "Runder pr. session, højst",
+    "methodology.sessions_p_4923": "Sessioner pr. analyse"
   },
   "de": {
     "methodology.95_wilson_c4dc": "95% Wilson",
@@ -25,15 +34,6 @@
     "methodology.methodolog_4550": "Methodik",
     "methodology.rounds_per_5493": "Runden pro Sitzung, maximal",
     "methodology.sessions_p_4923": "Sitzungen pro Analyse"
-  },
-  "dk": {
-    "methodology.95_wilson_c4dc": "95% Wilson",
-    "methodology.default_se_d440": "Default seed",
-    "methodology.home_106a": "Hjem",
-    "methodology.interval_o_7ba6": "Interval for en andel",
-    "methodology.methodolog_4550": "Metodologi",
-    "methodology.rounds_per_5493": "Runder pr. session, højst",
-    "methodology.sessions_p_4923": "Sessioner pr. analyse"
   },
   "en": {
     "methodology.95_wilson_c4dc": "95% Wilson",
@@ -153,24 +153,6 @@
     "methodology.rounds_per_5493": "Раундов за сессию, максимум",
     "methodology.sessions_p_4923": "Сессий на анализ"
   },
-  "se": {
-    "methodology.95_wilson_c4dc": "95% Wilson",
-    "methodology.default_se_d440": "Default seed",
-    "methodology.home_106a": "Hem",
-    "methodology.interval_o_7ba6": "Intervall för en andel",
-    "methodology.methodolog_4550": "Metodologi",
-    "methodology.rounds_per_5493": "Rundor per session, maximalt",
-    "methodology.sessions_p_4923": "Sessioner per analys"
-  },
-  "si": {
-    "methodology.95_wilson_c4dc": "95% Wilson",
-    "methodology.default_se_d440": "Privzeti seed",
-    "methodology.home_106a": "Domov",
-    "methodology.interval_o_7ba6": "Interval deleža",
-    "methodology.methodolog_4550": "Metodologija",
-    "methodology.rounds_per_5493": "Krogov na sejo, največ",
-    "methodology.sessions_p_4923": "Seje na analizo"
-  },
   "sk": {
     "methodology.95_wilson_c4dc": "95% Wilson",
     "methodology.default_se_d440": "Predvolený seed",
@@ -179,5 +161,23 @@
     "methodology.methodolog_4550": "Metodológia",
     "methodology.rounds_per_5493": "Kolá na reláciu, maximálne",
     "methodology.sessions_p_4923": "Relácie na analýzu"
+  },
+  "sl": {
+    "methodology.95_wilson_c4dc": "95% Wilson",
+    "methodology.default_se_d440": "Privzeti seed",
+    "methodology.home_106a": "Domov",
+    "methodology.interval_o_7ba6": "Interval deleža",
+    "methodology.methodolog_4550": "Metodologija",
+    "methodology.rounds_per_5493": "Krogov na sejo, največ",
+    "methodology.sessions_p_4923": "Seje na analizo"
+  },
+  "sv": {
+    "methodology.95_wilson_c4dc": "95% Wilson",
+    "methodology.default_se_d440": "Default seed",
+    "methodology.home_106a": "Hem",
+    "methodology.interval_o_7ba6": "Intervall för en andel",
+    "methodology.methodolog_4550": "Metodologi",
+    "methodology.rounds_per_5493": "Rundor per session, maximalt",
+    "methodology.sessions_p_4923": "Sessioner per analys"
   }
 }

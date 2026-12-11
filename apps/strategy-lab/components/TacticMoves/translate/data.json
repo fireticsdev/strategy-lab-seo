@@ -5,23 +5,23 @@
     "ComponentsTacticMoves.first_bet_8892": "প্রথম বাজি",
     "ComponentsTacticMoves.how_to_pla_a97d": "এটি কীভাবে খেলবেন"
   },
-  "cz": {
+  "cs": {
     "ComponentsTacticMoves.after_a_lo_d40d": "Po prohře",
     "ComponentsTacticMoves.after_a_wi_84f2": "Po výhře",
     "ComponentsTacticMoves.first_bet_8892": "První sázka",
     "ComponentsTacticMoves.how_to_pla_a97d": "Jak na to"
+  },
+  "da": {
+    "ComponentsTacticMoves.after_a_lo_d40d": "Efter et tab",
+    "ComponentsTacticMoves.after_a_wi_84f2": "Efter en gevinst",
+    "ComponentsTacticMoves.first_bet_8892": "Første indsats",
+    "ComponentsTacticMoves.how_to_pla_a97d": "Sådan spiller du det"
   },
   "de": {
     "ComponentsTacticMoves.after_a_lo_d40d": "Nach einem Verlust",
     "ComponentsTacticMoves.after_a_wi_84f2": "Nach einem Gewinn",
     "ComponentsTacticMoves.first_bet_8892": "Erster Einsatz",
     "ComponentsTacticMoves.how_to_pla_a97d": "So wird es gespielt"
-  },
-  "dk": {
-    "ComponentsTacticMoves.after_a_lo_d40d": "Efter et tab",
-    "ComponentsTacticMoves.after_a_wi_84f2": "Efter en gevinst",
-    "ComponentsTacticMoves.first_bet_8892": "Første indsats",
-    "ComponentsTacticMoves.how_to_pla_a97d": "Sådan spiller du det"
   },
   "en": {
     "ComponentsTacticMoves.after_a_lo_d40d": "After a loss",
@@ -101,22 +101,22 @@
     "ComponentsTacticMoves.first_bet_8892": "Первая ставка",
     "ComponentsTacticMoves.how_to_pla_a97d": "Как играть"
   },
-  "se": {
-    "ComponentsTacticMoves.after_a_lo_d40d": "Efter en förlust",
-    "ComponentsTacticMoves.after_a_wi_84f2": "Efter en vinst",
-    "ComponentsTacticMoves.first_bet_8892": "Första insats",
-    "ComponentsTacticMoves.how_to_pla_a97d": "Så här spelar du"
-  },
-  "si": {
-    "ComponentsTacticMoves.after_a_lo_d40d": "Po izgubi",
-    "ComponentsTacticMoves.after_a_wi_84f2": "Po zmagi",
-    "ComponentsTacticMoves.first_bet_8892": "Prva stava",
-    "ComponentsTacticMoves.how_to_pla_a97d": "Kako igrati"
-  },
   "sk": {
     "ComponentsTacticMoves.after_a_lo_d40d": "Po prehre",
     "ComponentsTacticMoves.after_a_wi_84f2": "Po výhre",
     "ComponentsTacticMoves.first_bet_8892": "Prvá stávka",
     "ComponentsTacticMoves.how_to_pla_a97d": "Ako na to"
+  },
+  "sl": {
+    "ComponentsTacticMoves.after_a_lo_d40d": "Po izgubi",
+    "ComponentsTacticMoves.after_a_wi_84f2": "Po zmagi",
+    "ComponentsTacticMoves.first_bet_8892": "Prva stava",
+    "ComponentsTacticMoves.how_to_pla_a97d": "Kako igrati"
+  },
+  "sv": {
+    "ComponentsTacticMoves.after_a_lo_d40d": "Efter en förlust",
+    "ComponentsTacticMoves.after_a_wi_84f2": "Efter en vinst",
+    "ComponentsTacticMoves.first_bet_8892": "Första insats",
+    "ComponentsTacticMoves.how_to_pla_a97d": "Så här spelar du"
   }
 }

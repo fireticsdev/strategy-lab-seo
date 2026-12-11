@@ -13,7 +13,7 @@
     "ComponentsToolGrid.strategy_a_b150": "স্ট্র্যাটেজি অ্যানালিসিস",
     "ComponentsToolGrid.wagering_c_1255": "ওয়েজারিং ক্যালকুলেটর"
   },
-  "cz": {
+  "cs": {
     "ComponentsToolGrid.a_plan_of__38c5": "Plán 10 sázek pro dalších 10 kol, s šancemi pro každou z nich.",
     "ComponentsToolGrid.ai_predict_cb16": "AI prediktor",
     "ComponentsToolGrid.ai_strateg_148b": "AI výběr strategie",
@@ -26,6 +26,20 @@
     "ComponentsToolGrid.strategies_8df3": "Strategie a hry pro ně",
     "ComponentsToolGrid.strategy_a_b150": "Analýza strategie",
     "ComponentsToolGrid.wagering_c_1255": "Kalkulačka wageringu"
+  },
+  "da": {
+    "ComponentsToolGrid.a_plan_of__38c5": "En plan med 10 væddemål til de næste 10 runder, med chancen for hver enkelt.",
+    "ComponentsToolGrid.ai_predict_cb16": "AI-forudsigelse",
+    "ComponentsToolGrid.ai_strateg_148b": "AI-strategivælger",
+    "ComponentsToolGrid.every_bett_2167": "Ethvert væddemålssystem med hvert væddemål i spillet over tusindvis af sessioner: de tre der passer.",
+    "ComponentsToolGrid.game_compa_9ac2": "Spilsammenligning",
+    "ComponentsToolGrid.how_much_t_2281": "Hvor meget der skal satses for en bonus, og hvad det koster i gennemsnit.",
+    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, omkostningen for 100 væddemål og den bedste strategi for tre spil side om side.",
+    "ComponentsToolGrid.s_sessions_6185": "%s sessioner af din taktik: chancer, balancegraf, andre systemer.",
+    "ComponentsToolGrid.s_systems__a8ab": "%s systemer trin for trin og de spil, hvor hver enkelt fungerer bedst.",
+    "ComponentsToolGrid.strategies_8df3": "Strategier og spil til dem",
+    "ComponentsToolGrid.strategy_a_b150": "Strategianalyse",
+    "ComponentsToolGrid.wagering_c_1255": "Wagering-beregner"
   },
   "de": {
     "ComponentsToolGrid.a_plan_of__38c5": "Ein Plan von 10 Wetten für die nächsten 10 Runden, mit den Chancen für jede einzelne.",
@@ -40,20 +54,6 @@
     "ComponentsToolGrid.strategies_8df3": "Strategien und Spiele für sie",
     "ComponentsToolGrid.strategy_a_b150": "Strategieanalyse",
     "ComponentsToolGrid.wagering_c_1255": "Wagering-Rechner"
-  },
-  "dk": {
-    "ComponentsToolGrid.a_plan_of__38c5": "En plan med 10 væddemål til de næste 10 runder, med chancen for hver enkelt.",
-    "ComponentsToolGrid.ai_predict_cb16": "AI-forudsigelse",
-    "ComponentsToolGrid.ai_strateg_148b": "AI-strategivælger",
-    "ComponentsToolGrid.every_bett_2167": "Ethvert væddemålssystem med hvert væddemål i spillet over tusindvis af sessioner: de tre der passer.",
-    "ComponentsToolGrid.game_compa_9ac2": "Spilsammenligning",
-    "ComponentsToolGrid.how_much_t_2281": "Hvor meget der skal satses for en bonus, og hvad det koster i gennemsnit.",
-    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, omkostningen for 100 væddemål og den bedste strategi for tre spil side om side.",
-    "ComponentsToolGrid.s_sessions_6185": "%s sessioner af din taktik: chancer, balancegraf, andre systemer.",
-    "ComponentsToolGrid.s_systems__a8ab": "%s systemer trin for trin og de spil, hvor hver enkelt fungerer bedst.",
-    "ComponentsToolGrid.strategies_8df3": "Strategier og spil til dem",
-    "ComponentsToolGrid.strategy_a_b150": "Strategianalyse",
-    "ComponentsToolGrid.wagering_c_1255": "Wagering-beregner"
   },
   "en": {
     "ComponentsToolGrid.a_plan_of__38c5": "A plan of 10 bets for the next 10 rounds, with the chance of each one.",
@@ -237,34 +237,6 @@
     "ComponentsToolGrid.strategy_a_b150": "Анализ стратегии",
     "ComponentsToolGrid.wagering_c_1255": "Калькулятор вейджера"
   },
-  "se": {
-    "ComponentsToolGrid.a_plan_of__38c5": "En plan med 10 satsningar för de nästa 10 rundorna, med chanserna för var och en.",
-    "ComponentsToolGrid.ai_predict_cb16": "AI-prediktor",
-    "ComponentsToolGrid.ai_strateg_148b": "AI-strategiväljare",
-    "ComponentsToolGrid.every_bett_2167": "Varje spelsystem med varje insats i spelet över tusentals sessioner: de tre som passar.",
-    "ComponentsToolGrid.game_compa_9ac2": "Speljämförelse",
-    "ComponentsToolGrid.how_much_t_2281": "Hur mycket som ska satsas för en bonus och vad det kostar i genomsnitt.",
-    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, kostnaden för 100 satsningar och den bästa strategin för tre spel sida vid sida.",
-    "ComponentsToolGrid.s_sessions_6185": "%s sessioner av din taktik: chanser, balansdiagram, andra system.",
-    "ComponentsToolGrid.s_systems__a8ab": "%s system steg för steg och spelen där varje fungerar bäst.",
-    "ComponentsToolGrid.strategies_8df3": "Strategier och spel för dem",
-    "ComponentsToolGrid.strategy_a_b150": "Strategianalys",
-    "ComponentsToolGrid.wagering_c_1255": "Wagering-kalkylator"
-  },
-  "si": {
-    "ComponentsToolGrid.a_plan_of__38c5": "Načrt 10 stav za naslednjih 10 krogov, z možnostmi za vsako.",
-    "ComponentsToolGrid.ai_predict_cb16": "AI napovedovalec",
-    "ComponentsToolGrid.ai_strateg_148b": "Izbirnik strategij AI",
-    "ComponentsToolGrid.every_bett_2167": "Vsak stavni sistem z vsako stavo igre v tisočih sej: trije, ki se prilegajo.",
-    "ComponentsToolGrid.game_compa_9ac2": "Primerjava iger",
-    "ComponentsToolGrid.how_much_t_2281": "Koliko staviti za bonus in koliko to stane v povprečju.",
-    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, strošek 100 stav in najboljša strategija treh iger druga ob drugi.",
-    "ComponentsToolGrid.s_sessions_6185": "%s sej tvoje taktike: možnosti, graf stanja, drugi sistemi.",
-    "ComponentsToolGrid.s_systems__a8ab": "%s sistemov korak za korakom in igre, kjer vsak deluje najbolje.",
-    "ComponentsToolGrid.strategies_8df3": "Strategije in igre zanje",
-    "ComponentsToolGrid.strategy_a_b150": "Analiza strategije",
-    "ComponentsToolGrid.wagering_c_1255": "Kalkulator wageringa"
-  },
   "sk": {
     "ComponentsToolGrid.a_plan_of__38c5": "Plán 10 stávok na ďalších 10 kôl, s šancami pre každú z nich.",
     "ComponentsToolGrid.ai_predict_cb16": "AI prediktor",
@@ -278,5 +250,33 @@
     "ComponentsToolGrid.strategies_8df3": "Stratégie a hry pre ne",
     "ComponentsToolGrid.strategy_a_b150": "Analýza stratégie",
     "ComponentsToolGrid.wagering_c_1255": "Kalkulačka wageringu"
+  },
+  "sl": {
+    "ComponentsToolGrid.a_plan_of__38c5": "Načrt 10 stav za naslednjih 10 krogov, z možnostmi za vsako.",
+    "ComponentsToolGrid.ai_predict_cb16": "AI napovedovalec",
+    "ComponentsToolGrid.ai_strateg_148b": "Izbirnik strategij AI",
+    "ComponentsToolGrid.every_bett_2167": "Vsak stavni sistem z vsako stavo igre v tisočih sej: trije, ki se prilegajo.",
+    "ComponentsToolGrid.game_compa_9ac2": "Primerjava iger",
+    "ComponentsToolGrid.how_much_t_2281": "Koliko staviti za bonus in koliko to stane v povprečju.",
+    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, strošek 100 stav in najboljša strategija treh iger druga ob drugi.",
+    "ComponentsToolGrid.s_sessions_6185": "%s sej tvoje taktike: možnosti, graf stanja, drugi sistemi.",
+    "ComponentsToolGrid.s_systems__a8ab": "%s sistemov korak za korakom in igre, kjer vsak deluje najbolje.",
+    "ComponentsToolGrid.strategies_8df3": "Strategije in igre zanje",
+    "ComponentsToolGrid.strategy_a_b150": "Analiza strategije",
+    "ComponentsToolGrid.wagering_c_1255": "Kalkulator wageringa"
+  },
+  "sv": {
+    "ComponentsToolGrid.a_plan_of__38c5": "En plan med 10 satsningar för de nästa 10 rundorna, med chanserna för var och en.",
+    "ComponentsToolGrid.ai_predict_cb16": "AI-prediktor",
+    "ComponentsToolGrid.ai_strateg_148b": "AI-strategiväljare",
+    "ComponentsToolGrid.every_bett_2167": "Varje spelsystem med varje insats i spelet över tusentals sessioner: de tre som passar.",
+    "ComponentsToolGrid.game_compa_9ac2": "Speljämförelse",
+    "ComponentsToolGrid.how_much_t_2281": "Hur mycket som ska satsas för en bonus och vad det kostar i genomsnitt.",
+    "ComponentsToolGrid.rtp_the_co_79dd": "RTP, kostnaden för 100 satsningar och den bästa strategin för tre spel sida vid sida.",
+    "ComponentsToolGrid.s_sessions_6185": "%s sessioner av din taktik: chanser, balansdiagram, andra system.",
+    "ComponentsToolGrid.s_systems__a8ab": "%s system steg för steg och spelen där varje fungerar bäst.",
+    "ComponentsToolGrid.strategies_8df3": "Strategier och spel för dem",
+    "ComponentsToolGrid.strategy_a_b150": "Strategianalys",
+    "ComponentsToolGrid.wagering_c_1255": "Wagering-kalkylator"
   }
 }

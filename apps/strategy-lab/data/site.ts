@@ -16,7 +16,7 @@ export type StrategyId =
 export const SITE_NAME = 'ProbaFrame'
 export const DEFAULT_LOCALE = 'en'
 
-/** Same locale codes as Spinarium (xray-front apps/spinarium nuxt.config), plus Romanian from the brief. */
+/** Locales of the site: ISO 639-1 language codes, the same in the URL, in hreflang and in <html lang>. */
 export const LOCALES = [
   'en',
   'ru',
@@ -28,12 +28,12 @@ export const LOCALES = [
   'pl',
   'nl',
   'no',
-  'dk',
-  'se',
+  'da',
+  'sv',
   'fi',
-  'si',
+  'sl',
   'sk',
-  'cz',
+  'cs',
   'hu',
   'ro',
   'hi',
@@ -42,9 +42,9 @@ export const LOCALES = [
 
 export const LOCALE_NAMES: Record<LocaleCode, string> = {
   bn: 'বাংলা',
-  cz: 'Čeština',
+  cs: 'Čeština',
+  da: 'Dansk',
   de: 'Deutsch',
-  dk: 'Dansk',
   en: 'English',
   es: 'Español',
   fi: 'Suomi',
@@ -58,17 +58,9 @@ export const LOCALE_NAMES: Record<LocaleCode, string> = {
   pt: 'Português',
   ro: 'Română',
   ru: 'Русский',
-  se: 'Svenska',
-  si: 'Slovenščina',
   sk: 'Slovenčina',
-}
-
-/** ISO 639-1 code for hreflang and <html lang> where the URL code differs from it (as on Spinarium). */
-export const LOCALE_ISO: Partial<Record<LocaleCode, string>> = {
-  cz: 'cs',
-  dk: 'da',
-  se: 'sv',
-  si: 'sl',
+  sl: 'Slovenščina',
+  sv: 'Svenska',
 }
 
 export const GAMES: GameId[] = ['roulette', 'crash', 'dice', 'plinko']
@@ -84,12 +76,31 @@ export const STRATEGIES: StrategyId[] = [
   'flat',
 ]
 
-/** Locales with a URL prefix on Spinarium (prefix_except_default there; no Romanian). */
-export const SPINARIUM_LOCALES: string[] = LOCALES.filter((code) => code !== DEFAULT_LOCALE && code !== 'ro')
-
-export function getLocaleIso(code: string): string {
-  return LOCALE_ISO[code as LocaleCode] ?? code
-}
+/**
+ * Spinarium's prefixed languages as its nuxt.config declares them (xray-front apps/spinarium): `code` is the prefix of
+ * its URLs, `iso` the language where the two differ. English is its default, without a prefix. Its URLs answer 404 to
+ * any other prefix (/cs/crypto-casino is 404, /cz/crypto-casino is the Czech page).
+ */
+const SPINARIUM_LOCALES: readonly { code: string; iso?: string }[] = [
+  { code: 'bn' },
+  { code: 'cz', iso: 'cs' },
+  { code: 'de' },
+  { code: 'dk', iso: 'da' },
+  { code: 'es' },
+  { code: 'fi' },
+  { code: 'fr' },
+  { code: 'hi' },
+  { code: 'hu' },
+  { code: 'it' },
+  { code: 'nl' },
+  { code: 'no' },
+  { code: 'pl' },
+  { code: 'pt' },
+  { code: 'ru' },
+  { code: 'se', iso: 'sv' },
+  { code: 'si', iso: 'sl' },
+  { code: 'sk' },
+]
 
 /** Locale of a URL path: its first segment when that is a locale code, else the default ("/ru/mines" → "ru"). */
 export function getLocaleOfPath(path: string): LocaleCode {
@@ -127,4 +138,9 @@ export function getPageIdOfPath(path: string): string {
 
 export function getPagePath(id: string): string {
   return id === 'index' ? '/' : `/${id}`
+}
+
+/** Prefix of Spinarium's URLs for a language, or undefined: English, or a language Spinarium does not have. */
+export function getSpinariumPrefix(language: string): string | undefined {
+  return SPINARIUM_LOCALES.find(({ code, iso = code }) => iso === language)?.code
 }

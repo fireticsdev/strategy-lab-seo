@@ -3,17 +3,17 @@
     "ComponentsMoreTools.the_lab_to_098f": "ল্যাবের টুলগুলো",
     "ComponentsMoreTools.what_else__df91": "ল্যাব আর যা যা করতে পারে"
   },
-  "cz": {
+  "cs": {
     "ComponentsMoreTools.the_lab_to_098f": "Nástroje laboratoře",
     "ComponentsMoreTools.what_else__df91": "Co dalšího laboratoř umí"
+  },
+  "da": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-værktøjer",
+    "ComponentsMoreTools.what_else__df91": "Hvad ellers kan laboratoriet?"
   },
   "de": {
     "ComponentsMoreTools.the_lab_to_098f": "Die Lab-Tools",
     "ComponentsMoreTools.what_else__df91": "Was das Lab sonst noch kann"
-  },
-  "dk": {
-    "ComponentsMoreTools.the_lab_to_098f": "Lab-værktøjer",
-    "ComponentsMoreTools.what_else__df91": "Hvad ellers kan laboratoriet?"
   },
   "en": {
     "ComponentsMoreTools.the_lab_to_098f": "The lab tools",
@@ -67,16 +67,16 @@
     "ComponentsMoreTools.the_lab_to_098f": "Инструменты лаборатории",
     "ComponentsMoreTools.what_else__df91": "Что ещё умеет лаборатория"
   },
-  "se": {
-    "ComponentsMoreTools.the_lab_to_098f": "Lab-verktyg",
-    "ComponentsMoreTools.what_else__df91": "Vad mer kan laboratoriet göra"
-  },
-  "si": {
-    "ComponentsMoreTools.the_lab_to_098f": "Orodja laboratorija",
-    "ComponentsMoreTools.what_else__df91": "Kaj še zmore laboratorij"
-  },
   "sk": {
     "ComponentsMoreTools.the_lab_to_098f": "Nástroje laboratória",
     "ComponentsMoreTools.what_else__df91": "Čo ďalšie dokáže laboratórium"
+  },
+  "sl": {
+    "ComponentsMoreTools.the_lab_to_098f": "Orodja laboratorija",
+    "ComponentsMoreTools.what_else__df91": "Kaj še zmore laboratorij"
+  },
+  "sv": {
+    "ComponentsMoreTools.the_lab_to_098f": "Lab-verktyg",
+    "ComponentsMoreTools.what_else__df91": "Vad mer kan laboratoriet göra"
   }
 }

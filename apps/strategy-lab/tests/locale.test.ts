@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getLocaleOfPath, getPageIdOfPath } from '../data/site'
+import { getLocaleOfPath, getPageIdOfPath, getSpinariumPrefix, LOCALES } from '../data/site'
 import { getBrowserLocale } from '../utils/browser-locale'
 import { isFlagOn } from '../utils/flag'
 
@@ -11,18 +11,39 @@ describe('getBrowserLocale', () => {
     expect(getBrowserLocale(['en-US'])).toBe('en')
   })
 
-  it('maps ISO codes to the URL codes of the site', () => {
-    expect(getBrowserLocale(['cs-CZ'])).toBe('cz')
-    expect(getBrowserLocale(['da'])).toBe('dk')
-    expect(getBrowserLocale(['sv-SE'])).toBe('se')
-    expect(getBrowserLocale(['sl'])).toBe('si')
+  it('uses the ISO codes of the languages, as the URLs do', () => {
+    expect(getBrowserLocale(['cs-CZ'])).toBe('cs')
+    expect(getBrowserLocale(['da'])).toBe('da')
+    expect(getBrowserLocale(['sv-SE'])).toBe('sv')
+    expect(getBrowserLocale(['sl'])).toBe('sl')
     expect(getBrowserLocale(['nb-NO'])).toBe('no')
   })
 
-  it('does not read a URL code as a language', () => {
-    // "si" is Sinhala and "se" Northern Sami, not Slovenian and Swedish.
-    expect(getBrowserLocale(['si', 'se'])).toBeUndefined()
+  it('does not take country codes for languages', () => {
+    // "si" is Sinhala, "se" Northern Sami, "cz" and "dk" are countries: none is a language of the site.
+    expect(getBrowserLocale(['si', 'se', 'cz', 'dk'])).toBeUndefined()
     expect(getBrowserLocale(['ja-JP'])).toBeUndefined()
+  })
+})
+
+describe('locale codes', () => {
+  it('are ISO 639-1 language codes that Intl knows', () => {
+    for (const code of LOCALES) {
+      expect(code).toMatch(/^[a-z]{2}$/)
+      expect(new Intl.DisplayNames(['en'], { type: 'language' }).of(code)).not.toBe(code)
+    }
+    expect(new Intl.DisplayNames(['en'], { type: 'language' }).of('cs')).toBe('Czech')
+    expect(new Intl.DisplayNames(['en'], { type: 'language' }).of('sl')).toBe('Slovenian')
+  })
+
+  it('open links to Spinarium in its page of the same language', () => {
+    expect(getSpinariumPrefix('cs')).toBe('cz')
+    expect(getSpinariumPrefix('sv')).toBe('se')
+    expect(getSpinariumPrefix('de')).toBe('de')
+    expect(getSpinariumPrefix('en')).toBeUndefined()
+    expect(getSpinariumPrefix('ro')).toBeUndefined()
+    // Every language of the site but Romanian is on Spinarium.
+    expect(LOCALES.filter((code) => code !== 'en' && !getSpinariumPrefix(code))).toEqual(['ro'])
   })
 })
 

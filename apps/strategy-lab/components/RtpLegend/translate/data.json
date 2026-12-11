@@ -5,23 +5,23 @@
     "ComponentsRtpLegend.rtp_classe_f464": "RTP ক্লাস",
     "ComponentsRtpLegend.s_and_up_491b": "%s এবং তার বেশি"
   },
-  "cz": {
+  "cs": {
     "ComponentsRtpLegend.below_s_89b6": "pod %s",
     "ComponentsRtpLegend.card_colou_5b00": "Barva karty = třída RTP",
     "ComponentsRtpLegend.rtp_classe_f464": "Třídy RTP",
     "ComponentsRtpLegend.s_and_up_491b": "%s a více"
+  },
+  "da": {
+    "ComponentsRtpLegend.below_s_89b6": "under %s",
+    "ComponentsRtpLegend.card_colou_5b00": "Kortfarve = RTP-klasse",
+    "ComponentsRtpLegend.rtp_classe_f464": "RTP-klasser",
+    "ComponentsRtpLegend.s_and_up_491b": "%s og derover"
   },
   "de": {
     "ComponentsRtpLegend.below_s_89b6": "unter %s",
     "ComponentsRtpLegend.card_colou_5b00": "Kartenfarbe = RTP-Klasse",
     "ComponentsRtpLegend.rtp_classe_f464": "RTP-Klassen",
     "ComponentsRtpLegend.s_and_up_491b": "%s und höher"
-  },
-  "dk": {
-    "ComponentsRtpLegend.below_s_89b6": "under %s",
-    "ComponentsRtpLegend.card_colou_5b00": "Kortfarve = RTP-klasse",
-    "ComponentsRtpLegend.rtp_classe_f464": "RTP-klasser",
-    "ComponentsRtpLegend.s_and_up_491b": "%s og derover"
   },
   "en": {
     "ComponentsRtpLegend.below_s_89b6": "below %s",
@@ -101,22 +101,22 @@
     "ComponentsRtpLegend.rtp_classe_f464": "Классы RTP",
     "ComponentsRtpLegend.s_and_up_491b": "от %s"
   },
-  "se": {
-    "ComponentsRtpLegend.below_s_89b6": "under %s",
-    "ComponentsRtpLegend.card_colou_5b00": "Kortfärg = RTP-klass",
-    "ComponentsRtpLegend.rtp_classe_f464": "RTP-klasser",
-    "ComponentsRtpLegend.s_and_up_491b": "%s och uppåt"
-  },
-  "si": {
-    "ComponentsRtpLegend.below_s_89b6": "pod %s",
-    "ComponentsRtpLegend.card_colou_5b00": "Barva kartice = razred RTP",
-    "ComponentsRtpLegend.rtp_classe_f464": "Razredi RTP",
-    "ComponentsRtpLegend.s_and_up_491b": "%s in več"
-  },
   "sk": {
     "ComponentsRtpLegend.below_s_89b6": "pod %s",
     "ComponentsRtpLegend.card_colou_5b00": "Farba karty = trieda RTP",
     "ComponentsRtpLegend.rtp_classe_f464": "Triedy RTP",
     "ComponentsRtpLegend.s_and_up_491b": "%s a viac"
+  },
+  "sl": {
+    "ComponentsRtpLegend.below_s_89b6": "pod %s",
+    "ComponentsRtpLegend.card_colou_5b00": "Barva kartice = razred RTP",
+    "ComponentsRtpLegend.rtp_classe_f464": "Razredi RTP",
+    "ComponentsRtpLegend.s_and_up_491b": "%s in več"
+  },
+  "sv": {
+    "ComponentsRtpLegend.below_s_89b6": "under %s",
+    "ComponentsRtpLegend.card_colou_5b00": "Kortfärg = RTP-klass",
+    "ComponentsRtpLegend.rtp_classe_f464": "RTP-klasser",
+    "ComponentsRtpLegend.s_and_up_491b": "%s och uppåt"
   }
 }

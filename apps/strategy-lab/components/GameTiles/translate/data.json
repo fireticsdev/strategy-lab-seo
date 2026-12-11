@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsGameTiles.game_c8d4": "গেম"
   },
-  "cz": {
+  "cs": {
     "ComponentsGameTiles.game_c8d4": "Hra"
+  },
+  "da": {
+    "ComponentsGameTiles.game_c8d4": "Spil"
   },
   "de": {
     "ComponentsGameTiles.game_c8d4": "Spiel"
-  },
-  "dk": {
-    "ComponentsGameTiles.game_c8d4": "Spil"
   },
   "en": {
     "ComponentsGameTiles.game_c8d4": "Game"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsGameTiles.game_c8d4": "Игра"
   },
-  "se": {
-    "ComponentsGameTiles.game_c8d4": "Spel"
-  },
-  "si": {
-    "ComponentsGameTiles.game_c8d4": "Igra"
-  },
   "sk": {
     "ComponentsGameTiles.game_c8d4": "Hra"
+  },
+  "sl": {
+    "ComponentsGameTiles.game_c8d4": "Igra"
+  },
+  "sv": {
+    "ComponentsGameTiles.game_c8d4": "Spel"
   }
 }

@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsSearchField.clear_01bc": "মুছুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsSearchField.clear_01bc": "Vymazat"
+  },
+  "da": {
+    "ComponentsSearchField.clear_01bc": "Ryd"
   },
   "de": {
     "ComponentsSearchField.clear_01bc": "Löschen"
-  },
-  "dk": {
-    "ComponentsSearchField.clear_01bc": "Ryd"
   },
   "en": {
     "ComponentsSearchField.clear_01bc": "Clear"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsSearchField.clear_01bc": "Очистить"
   },
-  "se": {
-    "ComponentsSearchField.clear_01bc": "Rensa"
-  },
-  "si": {
-    "ComponentsSearchField.clear_01bc": "Počisti"
-  },
   "sk": {
     "ComponentsSearchField.clear_01bc": "Vymazať"
+  },
+  "sl": {
+    "ComponentsSearchField.clear_01bc": "Počisti"
+  },
+  "sv": {
+    "ComponentsSearchField.clear_01bc": "Rensa"
   }
 }

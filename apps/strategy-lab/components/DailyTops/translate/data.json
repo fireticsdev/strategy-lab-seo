@@ -15,7 +15,7 @@
     "ComponentsDailyTops.top_tactic_a5f7": "আজকের সেরা কৌশল এবং গেম",
     "ComponentsDailyTops.view_all_s_8b12": "সব %s গেম দেখুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsDailyTops.all_strate_5efe": "Všechny strategie dne",
     "ComponentsDailyTops.average_sh_9bd8": "Průměrný podíl relací, které dosáhly +50 % zisku u %s her.",
     "ComponentsDailyTops.best_in_s__b510": "nejlepší v %s · %s",
@@ -30,6 +30,22 @@
     "ComponentsDailyTops.top_games__8f16": "Nejlepší hry dne",
     "ComponentsDailyTops.top_tactic_a5f7": "Nejlepší taktiky a hry dne",
     "ComponentsDailyTops.view_all_s_8b12": "Zobrazit všech %s her"
+  },
+  "da": {
+    "ComponentsDailyTops.all_strate_5efe": "Alle strategier i dag",
+    "ComponentsDailyTops.average_sh_9bd8": "Gennemsnitlig andel af sessioner, der nåede +50 % profit på tværs af %s spil.",
+    "ComponentsDailyTops.best_in_s__b510": "bedst i %s · %s",
+    "ComponentsDailyTops.close_716f": "Luk",
+    "ComponentsDailyTops.how_each_s_873e": "Hvordan hver strategi fungerer",
+    "ComponentsDailyTops.new_run_in_0a3b": "Ny kørsel om %s · seed %s",
+    "ComponentsDailyTops.recommende_0aef": "Anbefalet",
+    "ComponentsDailyTops.running_to_ac69": "Kører i dag: %s af %s sessioner",
+    "ComponentsDailyTops.s_s_a2da": "%s · %s",
+    "ComponentsDailyTops.share_of_s_9515": "Andel af sessioner, der nåede +50 % profit med dagens bedste strategi.",
+    "ComponentsDailyTops.today_in_t_b047": "I dag i laboratoriet · %s",
+    "ComponentsDailyTops.top_games__8f16": "Topspil i dag",
+    "ComponentsDailyTops.top_tactic_a5f7": "Dagens bedste taktikker og spil",
+    "ComponentsDailyTops.view_all_s_8b12": "Se alle %s spil"
   },
   "de": {
     "ComponentsDailyTops.all_strate_5efe": "Alle Strategien heute",
@@ -46,22 +62,6 @@
     "ComponentsDailyTops.top_games__8f16": "Top-Spiele heute",
     "ComponentsDailyTops.top_tactic_a5f7": "Die besten Taktiken und Spiele des Tages",
     "ComponentsDailyTops.view_all_s_8b12": "Alle %s Spiele anzeigen"
-  },
-  "dk": {
-    "ComponentsDailyTops.all_strate_5efe": "Alle strategier i dag",
-    "ComponentsDailyTops.average_sh_9bd8": "Gennemsnitlig andel af sessioner, der nåede +50 % profit på tværs af %s spil.",
-    "ComponentsDailyTops.best_in_s__b510": "bedst i %s · %s",
-    "ComponentsDailyTops.close_716f": "Luk",
-    "ComponentsDailyTops.how_each_s_873e": "Hvordan hver strategi fungerer",
-    "ComponentsDailyTops.new_run_in_0a3b": "Ny kørsel om %s · seed %s",
-    "ComponentsDailyTops.recommende_0aef": "Anbefalet",
-    "ComponentsDailyTops.running_to_ac69": "Kører i dag: %s af %s sessioner",
-    "ComponentsDailyTops.s_s_a2da": "%s · %s",
-    "ComponentsDailyTops.share_of_s_9515": "Andel af sessioner, der nåede +50 % profit med dagens bedste strategi.",
-    "ComponentsDailyTops.today_in_t_b047": "I dag i laboratoriet · %s",
-    "ComponentsDailyTops.top_games__8f16": "Topspil i dag",
-    "ComponentsDailyTops.top_tactic_a5f7": "Dagens bedste taktikker og spil",
-    "ComponentsDailyTops.view_all_s_8b12": "Se alle %s spil"
   },
   "en": {
     "ComponentsDailyTops.all_strate_5efe": "All strategies today",
@@ -271,38 +271,6 @@
     "ComponentsDailyTops.top_tactic_a5f7": "Топ тактик и игр дня",
     "ComponentsDailyTops.view_all_s_8b12": "Все %s игр"
   },
-  "se": {
-    "ComponentsDailyTops.all_strate_5efe": "Alla strategier idag",
-    "ComponentsDailyTops.average_sh_9bd8": "Genomsnittlig andel sessioner som nådde +50 % vinst över %s spel.",
-    "ComponentsDailyTops.best_in_s__b510": "bäst i %s · %s",
-    "ComponentsDailyTops.close_716f": "Stäng",
-    "ComponentsDailyTops.how_each_s_873e": "Hur varje strategi fungerar",
-    "ComponentsDailyTops.new_run_in_0a3b": "Ny körning om %s · seed %s",
-    "ComponentsDailyTops.recommende_0aef": "Rekommenderat",
-    "ComponentsDailyTops.running_to_ac69": "Körs idag: %s av %s sessioner",
-    "ComponentsDailyTops.s_s_a2da": "%s · %s",
-    "ComponentsDailyTops.share_of_s_9515": "Andel sessioner som nådde +50 % vinst med dagens bästa strategi.",
-    "ComponentsDailyTops.today_in_t_b047": "Idag i labbet · %s",
-    "ComponentsDailyTops.top_games__8f16": "Toppspel idag",
-    "ComponentsDailyTops.top_tactic_a5f7": "Dagens bästa taktik och spel",
-    "ComponentsDailyTops.view_all_s_8b12": "Se alla %s spel"
-  },
-  "si": {
-    "ComponentsDailyTops.all_strate_5efe": "Vse strategije danes",
-    "ComponentsDailyTops.average_sh_9bd8": "Povprečni delež sej, ki so dosegle +50 % dobička pri %s igrah.",
-    "ComponentsDailyTops.best_in_s__b510": "najboljši v %s · %s",
-    "ComponentsDailyTops.close_716f": "Zapri",
-    "ComponentsDailyTops.how_each_s_873e": "Kako deluje vsaka strategija",
-    "ComponentsDailyTops.new_run_in_0a3b": "Nov zagon čez %s · seed %s",
-    "ComponentsDailyTops.recommende_0aef": "Priporočeno",
-    "ComponentsDailyTops.running_to_ac69": "Danes poteka: %s od %s sej",
-    "ComponentsDailyTops.s_s_a2da": "%s · %s",
-    "ComponentsDailyTops.share_of_s_9515": "Delež sej, ki so dosegle +50 % dobička z najboljšo strategijo dneva.",
-    "ComponentsDailyTops.today_in_t_b047": "Danes v laboratoriju · %s",
-    "ComponentsDailyTops.top_games__8f16": "Najboljše igre danes",
-    "ComponentsDailyTops.top_tactic_a5f7": "Najboljše taktike in igre dneva",
-    "ComponentsDailyTops.view_all_s_8b12": "Ogled vseh %s iger"
-  },
   "sk": {
     "ComponentsDailyTops.all_strate_5efe": "Všetky stratégie dnes",
     "ComponentsDailyTops.average_sh_9bd8": "Priemerný podiel relácií, ktoré dosiahli +50 % zisk v %s hrách.",
@@ -318,5 +286,37 @@
     "ComponentsDailyTops.top_games__8f16": "Najlepšie hry dňa",
     "ComponentsDailyTops.top_tactic_a5f7": "Najlepšie taktiky a hry dňa",
     "ComponentsDailyTops.view_all_s_8b12": "Zobraziť všetkých %s hier"
+  },
+  "sl": {
+    "ComponentsDailyTops.all_strate_5efe": "Vse strategije danes",
+    "ComponentsDailyTops.average_sh_9bd8": "Povprečni delež sej, ki so dosegle +50 % dobička pri %s igrah.",
+    "ComponentsDailyTops.best_in_s__b510": "najboljši v %s · %s",
+    "ComponentsDailyTops.close_716f": "Zapri",
+    "ComponentsDailyTops.how_each_s_873e": "Kako deluje vsaka strategija",
+    "ComponentsDailyTops.new_run_in_0a3b": "Nov zagon čez %s · seed %s",
+    "ComponentsDailyTops.recommende_0aef": "Priporočeno",
+    "ComponentsDailyTops.running_to_ac69": "Danes poteka: %s od %s sej",
+    "ComponentsDailyTops.s_s_a2da": "%s · %s",
+    "ComponentsDailyTops.share_of_s_9515": "Delež sej, ki so dosegle +50 % dobička z najboljšo strategijo dneva.",
+    "ComponentsDailyTops.today_in_t_b047": "Danes v laboratoriju · %s",
+    "ComponentsDailyTops.top_games__8f16": "Najboljše igre danes",
+    "ComponentsDailyTops.top_tactic_a5f7": "Najboljše taktike in igre dneva",
+    "ComponentsDailyTops.view_all_s_8b12": "Ogled vseh %s iger"
+  },
+  "sv": {
+    "ComponentsDailyTops.all_strate_5efe": "Alla strategier idag",
+    "ComponentsDailyTops.average_sh_9bd8": "Genomsnittlig andel sessioner som nådde +50 % vinst över %s spel.",
+    "ComponentsDailyTops.best_in_s__b510": "bäst i %s · %s",
+    "ComponentsDailyTops.close_716f": "Stäng",
+    "ComponentsDailyTops.how_each_s_873e": "Hur varje strategi fungerar",
+    "ComponentsDailyTops.new_run_in_0a3b": "Ny körning om %s · seed %s",
+    "ComponentsDailyTops.recommende_0aef": "Rekommenderat",
+    "ComponentsDailyTops.running_to_ac69": "Körs idag: %s av %s sessioner",
+    "ComponentsDailyTops.s_s_a2da": "%s · %s",
+    "ComponentsDailyTops.share_of_s_9515": "Andel sessioner som nådde +50 % vinst med dagens bästa strategi.",
+    "ComponentsDailyTops.today_in_t_b047": "Idag i labbet · %s",
+    "ComponentsDailyTops.top_games__8f16": "Toppspel idag",
+    "ComponentsDailyTops.top_tactic_a5f7": "Dagens bästa taktik och spel",
+    "ComponentsDailyTops.view_all_s_8b12": "Se alla %s spel"
   }
 }

@@ -7,12 +7,20 @@
     "ComponentsAnalysisWidget.run_the_an_dfc0": "বিশ্লেষণ চালান",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   },
-  "cz": {
+  "cs": {
     "ComponentsAnalysisWidget.about_s_se_a559": "Asi %s sekund",
     "ComponentsAnalysisWidget.bet_bbe9": "Bet",
     "ComponentsAnalysisWidget.budget_2f21": "Budget",
     "ComponentsAnalysisWidget.goal_a389": "Goal",
     "ComponentsAnalysisWidget.run_the_an_dfc0": "Spustit analýzu",
+    "ComponentsAnalysisWidget.tactic_3919": "Tactic"
+  },
+  "da": {
+    "ComponentsAnalysisWidget.about_s_se_a559": "Ca. %s sekunder",
+    "ComponentsAnalysisWidget.bet_bbe9": "Bet",
+    "ComponentsAnalysisWidget.budget_2f21": "Budget",
+    "ComponentsAnalysisWidget.goal_a389": "Goal",
+    "ComponentsAnalysisWidget.run_the_an_dfc0": "Kør analysen",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   },
   "de": {
@@ -21,14 +29,6 @@
     "ComponentsAnalysisWidget.budget_2f21": "Budget",
     "ComponentsAnalysisWidget.goal_a389": "Goal",
     "ComponentsAnalysisWidget.run_the_an_dfc0": "Analyse starten",
-    "ComponentsAnalysisWidget.tactic_3919": "Tactic"
-  },
-  "dk": {
-    "ComponentsAnalysisWidget.about_s_se_a559": "Ca. %s sekunder",
-    "ComponentsAnalysisWidget.bet_bbe9": "Bet",
-    "ComponentsAnalysisWidget.budget_2f21": "Budget",
-    "ComponentsAnalysisWidget.goal_a389": "Goal",
-    "ComponentsAnalysisWidget.run_the_an_dfc0": "Kør analysen",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   },
   "en": {
@@ -135,15 +135,15 @@
     "ComponentsAnalysisWidget.run_the_an_dfc0": "Запустить анализ",
     "ComponentsAnalysisWidget.tactic_3919": "Тактика"
   },
-  "se": {
-    "ComponentsAnalysisWidget.about_s_se_a559": "Ca %s sekunder",
+  "sk": {
+    "ComponentsAnalysisWidget.about_s_se_a559": "Asi %s sekúnd",
     "ComponentsAnalysisWidget.bet_bbe9": "Bet",
     "ComponentsAnalysisWidget.budget_2f21": "Budget",
     "ComponentsAnalysisWidget.goal_a389": "Goal",
-    "ComponentsAnalysisWidget.run_the_an_dfc0": "Kör analysen",
+    "ComponentsAnalysisWidget.run_the_an_dfc0": "Spustiť analýzu",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   },
-  "si": {
+  "sl": {
     "ComponentsAnalysisWidget.about_s_se_a559": "Približno %s sekund",
     "ComponentsAnalysisWidget.bet_bbe9": "Bet",
     "ComponentsAnalysisWidget.budget_2f21": "Budget",
@@ -151,12 +151,12 @@
     "ComponentsAnalysisWidget.run_the_an_dfc0": "Zaženi analizo",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   },
-  "sk": {
-    "ComponentsAnalysisWidget.about_s_se_a559": "Asi %s sekúnd",
+  "sv": {
+    "ComponentsAnalysisWidget.about_s_se_a559": "Ca %s sekunder",
     "ComponentsAnalysisWidget.bet_bbe9": "Bet",
     "ComponentsAnalysisWidget.budget_2f21": "Budget",
     "ComponentsAnalysisWidget.goal_a389": "Goal",
-    "ComponentsAnalysisWidget.run_the_an_dfc0": "Spustiť analýzu",
+    "ComponentsAnalysisWidget.run_the_an_dfc0": "Kör analysen",
     "ComponentsAnalysisWidget.tactic_3919": "Tactic"
   }
 }

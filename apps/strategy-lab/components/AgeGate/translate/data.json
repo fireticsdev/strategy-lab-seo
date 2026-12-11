@@ -5,23 +5,23 @@
     "ComponentsAgeGate.the_game_o_8895": "এই গেমটি একটি আসল টাকার ক্যাসিনোতে খোলে। শুধুমাত্র তখনই এগিয়ে যান যদি আপনার বয়স জুয়া খেলার আইনি সীমার মধ্যে হয় এবং আপনার এলাকায় অনলাইন ক্যাসিনো বৈধ হয়।",
     "ComponentsAgeGate.yes_i_am_s_178e": "হ্যাঁ, আমার বয়স %s+"
   },
-  "cz": {
+  "cs": {
     "ComponentsAgeGate.are_you_s__ba20": "Je vám %s let nebo více?",
     "ComponentsAgeGate.no_7fa3": "Ne",
     "ComponentsAgeGate.the_game_o_8895": "Hra se otevírá v kasinu s reálnými penězi. Pokračujte pouze tehdy, pokud jste dosáhli zákonného věku pro hazardní hry a online kasina jsou ve vaší zemi povolena.",
     "ComponentsAgeGate.yes_i_am_s_178e": "Ano, je mi %s+"
+  },
+  "da": {
+    "ComponentsAgeGate.are_you_s__ba20": "Er du %s eller ældre?",
+    "ComponentsAgeGate.no_7fa3": "Nej",
+    "ComponentsAgeGate.the_game_o_8895": "Spillet åbner i et casino med rigtige penge. Fortsæt kun, hvis du er over den lovlige lavalder for pengespil, og hvis online casinoer er tilladt, hvor du bor.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jeg er %s+"
   },
   "de": {
     "ComponentsAgeGate.are_you_s__ba20": "Bist du %s oder älter?",
     "ComponentsAgeGate.no_7fa3": "Nein",
     "ComponentsAgeGate.the_game_o_8895": "Das Spiel führt zu einem Echtgeld-Casino. Fahre nur fort, wenn du das gesetzliche Mindestalter für Glücksspiel erreicht hast und Online-Casinos an deinem Wohnort erlaubt sind.",
     "ComponentsAgeGate.yes_i_am_s_178e": "Ja, ich bin %s+"
-  },
-  "dk": {
-    "ComponentsAgeGate.are_you_s__ba20": "Er du %s eller ældre?",
-    "ComponentsAgeGate.no_7fa3": "Nej",
-    "ComponentsAgeGate.the_game_o_8895": "Spillet åbner i et casino med rigtige penge. Fortsæt kun, hvis du er over den lovlige lavalder for pengespil, og hvis online casinoer er tilladt, hvor du bor.",
-    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jeg er %s+"
   },
   "en": {
     "ComponentsAgeGate.are_you_s__ba20": "Are you %s or older?",
@@ -101,22 +101,22 @@
     "ComponentsAgeGate.the_game_o_8895": "Игра откроется в казино на реальные деньги. Продолжайте, только если вам уже можно играть и онлайн-казино разрешены там, где вы живёте.",
     "ComponentsAgeGate.yes_i_am_s_178e": "Да, мне есть %s"
   },
-  "se": {
-    "ComponentsAgeGate.are_you_s__ba20": "Är du %s eller äldre?",
-    "ComponentsAgeGate.no_7fa3": "Nej",
-    "ComponentsAgeGate.the_game_o_8895": "Spelet öppnas i ett casino med riktiga pengar. Fortsätt endast om du har uppnått laglig ålder för spel och onlinecasino är tillåtet där du bor.",
-    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jag är %s+"
-  },
-  "si": {
-    "ComponentsAgeGate.are_you_s__ba20": "Ste stari %s ali več?",
-    "ComponentsAgeGate.no_7fa3": "Ne",
-    "ComponentsAgeGate.the_game_o_8895": "Igra se odpre v igralnici s pravim denarjem. Nadaljujte le, če ste dosegli zakonsko dovoljeno starost za igre na srečo in so spletne igralnice dovoljene v vaši državi.",
-    "ComponentsAgeGate.yes_i_am_s_178e": "Da, star sem %s+"
-  },
   "sk": {
     "ComponentsAgeGate.are_you_s__ba20": "Máš %s rokov alebo viac?",
     "ComponentsAgeGate.no_7fa3": "Nie",
     "ComponentsAgeGate.the_game_o_8895": "Hra sa otvára v kasíne s reálnymi peniazmi. Pokračuj iba vtedy, ak si dosiahol zákonný vek pre hazardné hry a online kasína sú v tvojej krajine povolené.",
     "ComponentsAgeGate.yes_i_am_s_178e": "Áno, mám %s+"
+  },
+  "sl": {
+    "ComponentsAgeGate.are_you_s__ba20": "Ste stari %s ali več?",
+    "ComponentsAgeGate.no_7fa3": "Ne",
+    "ComponentsAgeGate.the_game_o_8895": "Igra se odpre v igralnici s pravim denarjem. Nadaljujte le, če ste dosegli zakonsko dovoljeno starost za igre na srečo in so spletne igralnice dovoljene v vaši državi.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Da, star sem %s+"
+  },
+  "sv": {
+    "ComponentsAgeGate.are_you_s__ba20": "Är du %s eller äldre?",
+    "ComponentsAgeGate.no_7fa3": "Nej",
+    "ComponentsAgeGate.the_game_o_8895": "Spelet öppnas i ett casino med riktiga pengar. Fortsätt endast om du har uppnått laglig ålder för spel och onlinecasino är tillåtet där du bor.",
+    "ComponentsAgeGate.yes_i_am_s_178e": "Ja, jag är %s+"
   }
 }

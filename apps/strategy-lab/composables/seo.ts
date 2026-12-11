@@ -1,5 +1,5 @@
 import { NOINDEX_PAGE_IDS } from '@/data/lab'
-import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath } from '@/data/site'
+import { DEFAULT_LOCALE, getLocalizedPath } from '@/data/site'
 import { isFlagOn } from '@/utils/flag'
 
 import type { PageContent } from './page-content'
@@ -32,13 +32,13 @@ export function useSeo(options: SeoOptions): void {
   const isListed = !NOINDEX_PAGE_IDS.includes(options.id)
   const isIndexable = isTranslated && isListed && isFlagOn(config.public.indexing)
   const url = `${siteUrl}${getLocalizedPath(options.id, locale.value)}`
-  const lang = getLocaleIso(locale.value)
+  const lang = locale.value
 
   const alternates =
     isTranslated && isListed
       ? [...locales, ...(locales.includes(DEFAULT_LOCALE) ? ['x-default'] : [])].map((code) => ({
           href: `${siteUrl}${getLocalizedPath(options.id, code === 'x-default' ? DEFAULT_LOCALE : code)}`,
-          hreflang: code === 'x-default' ? code : getLocaleIso(code),
+          hreflang: code,
           rel: 'alternate' as const,
         }))
       : []

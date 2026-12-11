@@ -36,7 +36,7 @@
           <NuxtLink
             v-if="option.isTranslated"
             :to="option.path"
-            :hreflang="getLocaleIso(option.code)"
+            :hreflang="option.code"
             class="flex items-center justify-between rounded-xl px-3 py-2 text-body-sm text-plain-800 transition-colors hover:bg-white/5 hover:text-plain-950"
             :class="option.code === locale ? 'bg-white/5 text-plain-950' : ''"
             @click="choose(option.code)"
@@ -70,7 +70,7 @@
 
 <script setup lang="ts">
   import fx from '@/assets/css/fx.module.css'
-  import { getLocaleIso, getLocalizedPath, getPageId, LOCALE_NAMES, LOCALES } from '@/data/site'
+  import { getLocalizedPath, getPageId, LOCALE_NAMES, LOCALES } from '@/data/site'
   import { LOCALE_STORAGE_KEY } from '@/utils/browser-locale'
 
   const route = useRoute()

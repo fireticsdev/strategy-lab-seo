@@ -15,7 +15,7 @@
     "ComponentsMobileNav.tools_4a93": "টুলস",
     "ComponentsMobileNav.wagering_c_1255": "ওয়েজারিং ক্যালকুলেটর"
   },
-  "cz": {
+  "cs": {
     "ComponentsMobileNav.ai_predict_cb16": "AI prediktor",
     "ComponentsMobileNav.ai_strateg_148b": "Výběr AI strategie",
     "ComponentsMobileNav.ai_strateg_bb37": "AI strategie",
@@ -30,6 +30,22 @@
     "ComponentsMobileNav.strategy_a_b150": "Analýza strategie",
     "ComponentsMobileNav.tools_4a93": "Nástroje",
     "ComponentsMobileNav.wagering_c_1255": "Wagering kalkulačka"
+  },
+  "da": {
+    "ComponentsMobileNav.ai_predict_cb16": "AI-prædiktor",
+    "ComponentsMobileNav.ai_strateg_148b": "Valg af AI-strategi",
+    "ComponentsMobileNav.ai_strateg_bb37": "AI-strategi",
+    "ComponentsMobileNav.close_716f": "Luk",
+    "ComponentsMobileNav.comparison_347c": "Sammenligning",
+    "ComponentsMobileNav.games_9cfa": "Spil",
+    "ComponentsMobileNav.games_for__4bfa": "Spil til min strategi",
+    "ComponentsMobileNav.home_106a": "Hjem",
+    "ComponentsMobileNav.mobile_nav_bacf": "Mobilnavigation",
+    "ComponentsMobileNav.more_adde": "Mere",
+    "ComponentsMobileNav.strategies_cffb": "Strategier",
+    "ComponentsMobileNav.strategy_a_b150": "Strategianalyse",
+    "ComponentsMobileNav.tools_4a93": "Værktøjer",
+    "ComponentsMobileNav.wagering_c_1255": "Gennemspilskalkulator"
   },
   "de": {
     "ComponentsMobileNav.ai_predict_cb16": "AI-Prädiktor",
@@ -46,22 +62,6 @@
     "ComponentsMobileNav.strategy_a_b150": "Strategieanalyse",
     "ComponentsMobileNav.tools_4a93": "Tools",
     "ComponentsMobileNav.wagering_c_1255": "Umsatz-Rechner"
-  },
-  "dk": {
-    "ComponentsMobileNav.ai_predict_cb16": "AI-prædiktor",
-    "ComponentsMobileNav.ai_strateg_148b": "Valg af AI-strategi",
-    "ComponentsMobileNav.ai_strateg_bb37": "AI-strategi",
-    "ComponentsMobileNav.close_716f": "Luk",
-    "ComponentsMobileNav.comparison_347c": "Sammenligning",
-    "ComponentsMobileNav.games_9cfa": "Spil",
-    "ComponentsMobileNav.games_for__4bfa": "Spil til min strategi",
-    "ComponentsMobileNav.home_106a": "Hjem",
-    "ComponentsMobileNav.mobile_nav_bacf": "Mobilnavigation",
-    "ComponentsMobileNav.more_adde": "Mere",
-    "ComponentsMobileNav.strategies_cffb": "Strategier",
-    "ComponentsMobileNav.strategy_a_b150": "Strategianalyse",
-    "ComponentsMobileNav.tools_4a93": "Værktøjer",
-    "ComponentsMobileNav.wagering_c_1255": "Gennemspilskalkulator"
   },
   "en": {
     "ComponentsMobileNav.ai_predict_cb16": "AI predictor",
@@ -271,38 +271,6 @@
     "ComponentsMobileNav.tools_4a93": "Инструменты",
     "ComponentsMobileNav.wagering_c_1255": "Калькулятор вейджера"
   },
-  "se": {
-    "ComponentsMobileNav.ai_predict_cb16": "AI-prediktor",
-    "ComponentsMobileNav.ai_strateg_148b": "Val av AI-strategi",
-    "ComponentsMobileNav.ai_strateg_bb37": "AI-strategi",
-    "ComponentsMobileNav.close_716f": "Stäng",
-    "ComponentsMobileNav.comparison_347c": "Jämförelse",
-    "ComponentsMobileNav.games_9cfa": "Spel",
-    "ComponentsMobileNav.games_for__4bfa": "Spel för min strategi",
-    "ComponentsMobileNav.home_106a": "Hem",
-    "ComponentsMobileNav.mobile_nav_bacf": "Mobilnavigering",
-    "ComponentsMobileNav.more_adde": "Mer",
-    "ComponentsMobileNav.strategies_cffb": "Strategier",
-    "ComponentsMobileNav.strategy_a_b150": "Strategianalys",
-    "ComponentsMobileNav.tools_4a93": "Verktyg",
-    "ComponentsMobileNav.wagering_c_1255": "Omsättningskalkylator"
-  },
-  "si": {
-    "ComponentsMobileNav.ai_predict_cb16": "AI napovednik",
-    "ComponentsMobileNav.ai_strateg_148b": "Izbirnik strategij AI",
-    "ComponentsMobileNav.ai_strateg_bb37": "Strategija AI",
-    "ComponentsMobileNav.close_716f": "Zapri",
-    "ComponentsMobileNav.comparison_347c": "Primerjava",
-    "ComponentsMobileNav.games_9cfa": "Igre",
-    "ComponentsMobileNav.games_for__4bfa": "Igre za mojo strategijo",
-    "ComponentsMobileNav.home_106a": "Domov",
-    "ComponentsMobileNav.mobile_nav_bacf": "Mobilna navigacija",
-    "ComponentsMobileNav.more_adde": "Več",
-    "ComponentsMobileNav.strategies_cffb": "Strategije",
-    "ComponentsMobileNav.strategy_a_b150": "Analiza strategije",
-    "ComponentsMobileNav.tools_4a93": "Orodja",
-    "ComponentsMobileNav.wagering_c_1255": "Kalkulator stav"
-  },
   "sk": {
     "ComponentsMobileNav.ai_predict_cb16": "AI prediktor",
     "ComponentsMobileNav.ai_strateg_148b": "Výber AI stratégie",
@@ -318,5 +286,37 @@
     "ComponentsMobileNav.strategy_a_b150": "Analýza stratégie",
     "ComponentsMobileNav.tools_4a93": "Nástroje",
     "ComponentsMobileNav.wagering_c_1255": "Kalkulačka stávok"
+  },
+  "sl": {
+    "ComponentsMobileNav.ai_predict_cb16": "AI napovednik",
+    "ComponentsMobileNav.ai_strateg_148b": "Izbirnik strategij AI",
+    "ComponentsMobileNav.ai_strateg_bb37": "Strategija AI",
+    "ComponentsMobileNav.close_716f": "Zapri",
+    "ComponentsMobileNav.comparison_347c": "Primerjava",
+    "ComponentsMobileNav.games_9cfa": "Igre",
+    "ComponentsMobileNav.games_for__4bfa": "Igre za mojo strategijo",
+    "ComponentsMobileNav.home_106a": "Domov",
+    "ComponentsMobileNav.mobile_nav_bacf": "Mobilna navigacija",
+    "ComponentsMobileNav.more_adde": "Več",
+    "ComponentsMobileNav.strategies_cffb": "Strategije",
+    "ComponentsMobileNav.strategy_a_b150": "Analiza strategije",
+    "ComponentsMobileNav.tools_4a93": "Orodja",
+    "ComponentsMobileNav.wagering_c_1255": "Kalkulator stav"
+  },
+  "sv": {
+    "ComponentsMobileNav.ai_predict_cb16": "AI-prediktor",
+    "ComponentsMobileNav.ai_strateg_148b": "Val av AI-strategi",
+    "ComponentsMobileNav.ai_strateg_bb37": "AI-strategi",
+    "ComponentsMobileNav.close_716f": "Stäng",
+    "ComponentsMobileNav.comparison_347c": "Jämförelse",
+    "ComponentsMobileNav.games_9cfa": "Spel",
+    "ComponentsMobileNav.games_for__4bfa": "Spel för min strategi",
+    "ComponentsMobileNav.home_106a": "Hem",
+    "ComponentsMobileNav.mobile_nav_bacf": "Mobilnavigering",
+    "ComponentsMobileNav.more_adde": "Mer",
+    "ComponentsMobileNav.strategies_cffb": "Strategier",
+    "ComponentsMobileNav.strategy_a_b150": "Strategianalys",
+    "ComponentsMobileNav.tools_4a93": "Verktyg",
+    "ComponentsMobileNav.wagering_c_1255": "Omsättningskalkylator"
   }
 }

@@ -76,8 +76,8 @@ export const MARKETS: Market[] = [
   market('NL', 'EUR', ['nl'], 'restricted'),
   market('ES', 'EUR', ['es'], 'restricted'),
   market('HU', 'HUF', ['hu'], 'restricted'),
-  market('CZ', 'CZK', ['cz'], 'restricted'),
-  market('SE', 'SEK', ['se'], 'restricted'),
+  market('CZ', 'CZK', ['cs'], 'restricted'),
+  market('SE', 'SEK', ['sv'], 'restricted'),
   // National law needs a legal check first.
   market('IN', 'INR', ['hi', 'en', 'bn'], 'review', { source: 'india' }),
   market('BD', 'BDT', ['bn', 'en'], 'review', { source: 'bangladesh' }),
@@ -99,10 +99,10 @@ export const MARKETS: Market[] = [
   market('IT', 'EUR', ['it']),
   market('PL', 'PLN', ['pl']),
   market('RO', 'RON', ['ro']),
-  market('DK', 'DKK', ['dk']),
+  market('DK', 'DKK', ['da']),
   market('NO', 'NOK', ['no']),
   market('FI', 'EUR', ['fi']),
-  market('SI', 'EUR', ['si']),
+  market('SI', 'EUR', ['sl']),
   market('SK', 'EUR', ['sk']),
   market('UA', 'UAH', ['ru', 'en'], 'allowed', { minAge: 21 }),
   market('KZ', 'KZT', ['ru'], 'allowed', { minAge: 21 }),
@@ -113,9 +113,9 @@ export const MARKETS: Market[] = [
 /** Default market per interface language when the visitor's country is unknown. */
 export const DEFAULT_MARKET: Record<LocaleCode, string> = {
   bn: 'BD',
-  cz: 'CZ',
+  cs: 'CZ',
+  da: 'DK',
   de: 'CH',
-  dk: 'DK',
   en: 'CA',
   es: 'MX',
   fi: 'FI',
@@ -129,9 +129,9 @@ export const DEFAULT_MARKET: Record<LocaleCode, string> = {
   pt: 'BR',
   ro: 'RO',
   ru: 'KZ',
-  se: 'SE',
-  si: 'SI',
   sk: 'SK',
+  sl: 'SI',
+  sv: 'SE',
 }
 
 /** Time zones of the markets above, used when the browser language has no region. */

@@ -7,7 +7,7 @@ New catalogue pages are available in English and Russian. The existing simulator
 pnpm i
 pnpm dev                                        # http://localhost:3001
 pnpm build && pnpm start                        # server build, http://localhost:3000
-NUXT_PUBLIC_SITE_URL=https://example.com pnpm generate
+NUXT_PUBLIC_SITE_URL=https://probaframe.com pnpm generate
 pnpm lint                                       # eslint + vue-tsc + stylelint + tests
 ```
 
@@ -31,30 +31,30 @@ The repository has a `Dockerfile` (Node 24, pnpm, `pnpm build`, then `node .outp
 
 1. **Service.** New project → Deploy from GitHub repo → this repository and branch. Railway picks up `railway.json`.
 2. **First deploy, no indexing.** Set `NUXT_PUBLIC_SITE_URL` to the generated `https://<service>.up.railway.app` address and leave `NUXT_PUBLIC_INDEXING` unset. Every page is `noindex` and robots.txt blocks crawling, so the test address never gets indexed.
-3. **Domain.** Buy it, then in the service: Settings → Networking → Custom Domain. Add the apex and `www`, and create the DNS records Railway shows (CNAME; for the apex the registrar needs CNAME flattening or ALIAS, as on Cloudflare). Railway issues the TLS certificate.
-4. **Release.** Pick one form of the address (apex or `www`) and set:
-   - `NUXT_PUBLIC_SITE_URL=https://<domain>`
+3. **Domain** `probaframe.com`. In the service: Settings → Networking → Custom Domain. Add `probaframe.com` and `www.probaframe.com`, and create the DNS records Railway shows (CNAME; for the apex the registrar needs CNAME flattening or ALIAS, as on Cloudflare). Railway issues the TLS certificate.
+4. **Release.** The site lives on the apex. Set:
+   - `NUXT_PUBLIC_SITE_URL=https://probaframe.com`
    - `NUXT_PUBLIC_INDEXING=true`
    - `NUXT_PUBLIC_GTM_ID`, `NUXT_INDEX_NOW_KEY` (for example `openssl rand -hex 16`) and the verification tokens.
 
-   The other form, the `up.railway.app` address and any other host now answer 301 to the chosen one (the healthcheck host is exempt).
+   `www.probaframe.com`, the `up.railway.app` address and any other host now answer 301 to `https://probaframe.com` (the healthcheck host is exempt).
 5. **Dates.** Before a release run `pnpm content-dates` and commit `apps/strategy-lab/data/content-dates.json`. It holds the sitemap `lastmod` of every page, taken from git history, and the Docker build has no history, so it uses the committed file.
 6. **Search engines.**
    - Search Console: a Domain property (DNS TXT record) or a URL-prefix property with the meta token.
    - Bing Webmaster Tools (import from Search Console, or the `msvalidate.01` token) and Yandex Webmaster.
-   - Submit `https://<domain>/sitemap.xml` to each. Request indexing by hand only for the home page and the pilot pages.
-   - IndexNow: `NUXT_PUBLIC_SITE_URL=https://<domain> NUXT_INDEX_NOW_KEY=<key> pnpm indexnow`. Later, send only the URLs whose page changed.
+   - Submit `https://probaframe.com/sitemap.xml` to each. Request indexing by hand only for the home page and the pilot pages.
+   - IndexNow: `NUXT_PUBLIC_SITE_URL=https://probaframe.com NUXT_INDEX_NOW_KEY=<key> pnpm indexnow`. Later, send only the URLs whose page changed.
 7. **CDN.** If Cloudflare proxies the domain, make sure search crawlers are not challenged or blocked, including its AI crawler blocking if AI search visibility matters.
 
-Checks after a deploy (replace the domain):
+Checks after a deploy:
 
 ```bash
-D=https://example.com
+D=https://probaframe.com
 curl -sI $D/aviator | grep -iE '^(HTTP|x-robots-tag)'   # 200, no x-robots-tag when indexing is on
 curl -s $D/robots.txt                                   # Allow: / and the Sitemap line
 curl -s $D/sitemap.xml | grep -c '<loc>'                # every translated page, each with <lastmod>
 curl -sI $D/aviator/ | grep -i '^location'              # 301 to /aviator
-curl -sI https://www.example.com/aviator | grep -i '^location'   # 301 to the chosen host
+curl -sI https://www.probaframe.com/aviator | grep -i '^location'   # 301 to https://probaframe.com/aviator
 curl -s -o /dev/null -w '%{http_code}\n' $D/no-such-page   # 404
 curl -s $D/<key>.txt                                    # the IndexNow key
 ```

@@ -5,23 +5,23 @@
     "ComponentsOutcomeBar.reached_th_f436": "লক্ষ্যে পৌঁছেছে, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "লস লিমিটে থেমেছে"
   },
-  "cz": {
+  "cs": {
     "ComponentsOutcomeBar.played_all_44e6": "Odehráno všech %s kol",
     "ComponentsOutcomeBar.ran_out_of_9a1a": "Došly žetony",
     "ComponentsOutcomeBar.reached_th_f436": "Dosaženo cíle, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Zastaveno na limitu ztráty"
+  },
+  "da": {
+    "ComponentsOutcomeBar.played_all_44e6": "Spillede alle %s runder",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Løb tør for chips",
+    "ComponentsOutcomeBar.reached_th_f436": "Nåede målet, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stoppede ved tabsgrænsen"
   },
   "de": {
     "ComponentsOutcomeBar.played_all_44e6": "Alle %s Runden gespielt",
     "ComponentsOutcomeBar.ran_out_of_9a1a": "Keine Chips mehr übrig",
     "ComponentsOutcomeBar.reached_th_f436": "Ziel erreicht, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Bei Verlustlimit gestoppt"
-  },
-  "dk": {
-    "ComponentsOutcomeBar.played_all_44e6": "Spillede alle %s runder",
-    "ComponentsOutcomeBar.ran_out_of_9a1a": "Løb tør for chips",
-    "ComponentsOutcomeBar.reached_th_f436": "Nåede målet, %s",
-    "ComponentsOutcomeBar.stopped_at_b578": "Stoppede ved tabsgrænsen"
   },
   "en": {
     "ComponentsOutcomeBar.played_all_44e6": "Played all %s rounds",
@@ -101,22 +101,22 @@
     "ComponentsOutcomeBar.reached_th_f436": "Дошли до цели, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Остановились на лимите потерь"
   },
-  "se": {
-    "ComponentsOutcomeBar.played_all_44e6": "Spelade alla %s rundor",
-    "ComponentsOutcomeBar.ran_out_of_9a1a": "Slut på marker",
-    "ComponentsOutcomeBar.reached_th_f436": "Nådde målet, %s",
-    "ComponentsOutcomeBar.stopped_at_b578": "Stoppade vid förlustgränsen"
-  },
-  "si": {
-    "ComponentsOutcomeBar.played_all_44e6": "Odigranih vseh %s rund",
-    "ComponentsOutcomeBar.ran_out_of_9a1a": "Zmanjkalo žetonov",
-    "ComponentsOutcomeBar.reached_th_f436": "Dosežen cilj, %s",
-    "ComponentsOutcomeBar.stopped_at_b578": "Ustavljeno pri limitu izgube"
-  },
   "sk": {
     "ComponentsOutcomeBar.played_all_44e6": "Oohraných všetkých %s kôl",
     "ComponentsOutcomeBar.ran_out_of_9a1a": "Došli žetóny",
     "ComponentsOutcomeBar.reached_th_f436": "Dosiahnutý cieľ, %s",
     "ComponentsOutcomeBar.stopped_at_b578": "Zastavené na limite straty"
+  },
+  "sl": {
+    "ComponentsOutcomeBar.played_all_44e6": "Odigranih vseh %s rund",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Zmanjkalo žetonov",
+    "ComponentsOutcomeBar.reached_th_f436": "Dosežen cilj, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Ustavljeno pri limitu izgube"
+  },
+  "sv": {
+    "ComponentsOutcomeBar.played_all_44e6": "Spelade alla %s rundor",
+    "ComponentsOutcomeBar.ran_out_of_9a1a": "Slut på marker",
+    "ComponentsOutcomeBar.reached_th_f436": "Nådde målet, %s",
+    "ComponentsOutcomeBar.stopped_at_b578": "Stoppade vid förlustgränsen"
   }
 }

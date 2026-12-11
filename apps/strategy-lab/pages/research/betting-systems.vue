@@ -25,7 +25,7 @@
 
     <LabSection
       :eyebrow="t('Key findings')"
-      :title="t('What %s sessions per system show', [formatNumber(settings.sessions, iso)])"
+      :title="t('What %s sessions per system show', [formatNumber(settings.sessions, locale)])"
       testid="study-findings"
     >
       <ul :class="$style.findings">
@@ -149,7 +149,7 @@
   // the rows, never typed: a new run updates them.
   import type { StudyGameResult, StudyResult } from '@/utils/sim/research'
 
-  import { getLocaleIso, SITE_NAME } from '@/data/site'
+  import { SITE_NAME } from '@/data/site'
   import { formatMoneyExact, formatNumber, formatPercent, formatPercentFixed } from '@/utils/format'
   import { getStudyChartHeight, STUDY_CHART_WIDTH } from '@/utils/research-chart'
 
@@ -169,18 +169,17 @@
 
   const study = data.value
   const settings = study.settings
-  const iso = computed(() => getLocaleIso(locale.value))
 
-  const money = (value: number): string => formatMoneyExact(value, iso.value, 'USD')
-  const cents = (value: number): string => formatMoneyExact(value, iso.value, 'USD', 2)
-  const percent = (value: number, digits = 1): string => formatPercent(value, iso.value, digits)
+  const money = (value: number): string => formatMoneyExact(value, locale.value, 'USD')
+  const cents = (value: number): string => formatMoneyExact(value, locale.value, 'USD', 2)
+  const percent = (value: number, digits = 1): string => formatPercent(value, locale.value, digits)
   const ratio = (value: number): string =>
-    new Intl.NumberFormat(iso.value, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(value)
+    new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(value)
   const goalMoney = computed(() => money(settings.bankroll + settings.goal))
   const bankMoney = computed(() => money(settings.bankroll))
   // The run date in the page language, read in UTC so the server and the browser print the same day.
   const runDate = computed(() =>
-    new Intl.DateTimeFormat(iso.value, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(settings.date)),
+    new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(settings.date)),
   )
 
   const breadcrumbs = [
@@ -192,10 +191,10 @@
   const facts = computed(() => [
     { label: t('Run on'), value: runDate.value },
     { label: t('Betting systems'), value: String(settings.strategies.length) },
-    { label: t('Sessions per system and game'), value: formatNumber(settings.sessions, iso.value) },
+    { label: t('Sessions per system and game'), value: formatNumber(settings.sessions, locale.value) },
     { label: t('Start and goal'), value: `${bankMoney.value} → ${goalMoney.value}` },
     { label: t('Base bet'), value: money(settings.baseBet) },
-    { label: t('Rounds per session, at most'), value: formatNumber(settings.maxRounds, iso.value) },
+    { label: t('Rounds per session, at most'), value: formatNumber(settings.maxRounds, locale.value) },
     { label: t('Seed'), value: String(settings.seed) },
   ])
 
@@ -261,7 +260,7 @@
           '%s lost the whole %s least often of the systems that change their bet on roulette, and reached %s in %s of sessions.',
           [labels.strategy(safest.strategy), bankMoney.value, goalMoney.value, percent(safest.goal)],
         ),
-        value: formatPercentFixed(safest.bust, iso.value, 1),
+        value: formatPercentFixed(safest.bust, locale.value, 1),
       },
       biggest && {
         id: 'bet',

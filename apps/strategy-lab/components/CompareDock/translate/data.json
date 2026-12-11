@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsCompareDock.comparison_347c": "তুলনা"
   },
-  "cz": {
+  "cs": {
     "ComponentsCompareDock.comparison_347c": "Porovnání"
+  },
+  "da": {
+    "ComponentsCompareDock.comparison_347c": "Sammenligning"
   },
   "de": {
     "ComponentsCompareDock.comparison_347c": "Vergleich"
-  },
-  "dk": {
-    "ComponentsCompareDock.comparison_347c": "Sammenligning"
   },
   "en": {
     "ComponentsCompareDock.comparison_347c": "Comparison"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsCompareDock.comparison_347c": "Сравнение"
   },
-  "se": {
-    "ComponentsCompareDock.comparison_347c": "Jämförelse"
-  },
-  "si": {
-    "ComponentsCompareDock.comparison_347c": "Primerjava"
-  },
   "sk": {
     "ComponentsCompareDock.comparison_347c": "Porovnanie"
+  },
+  "sl": {
+    "ComponentsCompareDock.comparison_347c": "Primerjava"
+  },
+  "sv": {
+    "ComponentsCompareDock.comparison_347c": "Jämförelse"
   }
 }

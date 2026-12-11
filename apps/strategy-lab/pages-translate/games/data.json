@@ -7,13 +7,21 @@
     "games.home_106a": "হোম",
     "games.lab_models_f46c": "ল্যাব মডেল"
   },
-  "cz": {
+  "cs": {
     "games.catalogue_a6f2": "Katalog",
     "games.eight_mech_98d7": "Osm mechanik s vlastním modelem: každá sázka ve hře, její šance a tržní verze.",
     "games.games_9cfa": "Hry",
     "games.games_in_t_f880": "Hry v laboratoři",
     "games.home_106a": "Domů",
     "games.lab_models_f46c": "Modely laboratoře"
+  },
+  "da": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Otte mekanikker med deres egen model: hvert væddemål i spillet, deres chance og markedsversionerne.",
+    "games.games_9cfa": "Spil",
+    "games.games_in_t_f880": "Spil i laboratoriet",
+    "games.home_106a": "Hjem",
+    "games.lab_models_f46c": "Laboratoriemodeller"
   },
   "de": {
     "games.catalogue_a6f2": "Katalog",
@@ -22,14 +30,6 @@
     "games.games_in_t_f880": "Spiele im Labor",
     "games.home_106a": "Startseite",
     "games.lab_models_f46c": "Labor-Modelle"
-  },
-  "dk": {
-    "games.catalogue_a6f2": "Katalog",
-    "games.eight_mech_98d7": "Otte mekanikker med deres egen model: hvert væddemål i spillet, deres chance og markedsversionerne.",
-    "games.games_9cfa": "Spil",
-    "games.games_in_t_f880": "Spil i laboratoriet",
-    "games.home_106a": "Hjem",
-    "games.lab_models_f46c": "Laboratoriemodeller"
   },
   "en": {
     "games.catalogue_a6f2": "Catalogue",
@@ -135,22 +135,6 @@
     "games.home_106a": "Главная",
     "games.lab_models_f46c": "Модели лаборатории"
   },
-  "se": {
-    "games.catalogue_a6f2": "Katalog",
-    "games.eight_mech_98d7": "Åtta mekaniker med sin egen modell: varje insats i spelet, dess chanser och marknadsversioner.",
-    "games.games_9cfa": "Spel",
-    "games.games_in_t_f880": "Spel i laboratoriet",
-    "games.home_106a": "Hem",
-    "games.lab_models_f46c": "Laboratoriemodeller"
-  },
-  "si": {
-    "games.catalogue_a6f2": "Katalog",
-    "games.eight_mech_98d7": "Osem mehanik z lastnim modelom: vsaka stava v igri, njene možnosti in tržne različice.",
-    "games.games_9cfa": "Igre",
-    "games.games_in_t_f880": "Igre v laboratoriju",
-    "games.home_106a": "Domov",
-    "games.lab_models_f46c": "Laboratorijski modeli"
-  },
   "sk": {
     "games.catalogue_a6f2": "Katalóg",
     "games.eight_mech_98d7": "Osem mechaník s vlastným modelom: každá stávka v hre, jej šance a trhové verzie.",
@@ -158,5 +142,21 @@
     "games.games_in_t_f880": "Hry v laboratóriu",
     "games.home_106a": "Domov",
     "games.lab_models_f46c": "Modely laboratória"
+  },
+  "sl": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Osem mehanik z lastnim modelom: vsaka stava v igri, njene možnosti in tržne različice.",
+    "games.games_9cfa": "Igre",
+    "games.games_in_t_f880": "Igre v laboratoriju",
+    "games.home_106a": "Domov",
+    "games.lab_models_f46c": "Laboratorijski modeli"
+  },
+  "sv": {
+    "games.catalogue_a6f2": "Katalog",
+    "games.eight_mech_98d7": "Åtta mekaniker med sin egen modell: varje insats i spelet, dess chanser och marknadsversioner.",
+    "games.games_9cfa": "Spel",
+    "games.games_in_t_f880": "Spel i laboratoriet",
+    "games.home_106a": "Hem",
+    "games.lab_models_f46c": "Laboratoriemodeller"
   }
 }

@@ -3,17 +3,17 @@
     "strategies_$tactic.home_106a": "হোম",
     "strategies_$tactic.tactics_7c8d": "কৌশল"
   },
-  "cz": {
+  "cs": {
     "strategies_$tactic.home_106a": "Domů",
     "strategies_$tactic.tactics_7c8d": "Taktiky"
+  },
+  "da": {
+    "strategies_$tactic.home_106a": "Hjem",
+    "strategies_$tactic.tactics_7c8d": "Taktikker"
   },
   "de": {
     "strategies_$tactic.home_106a": "Startseite",
     "strategies_$tactic.tactics_7c8d": "Taktiken"
-  },
-  "dk": {
-    "strategies_$tactic.home_106a": "Hjem",
-    "strategies_$tactic.tactics_7c8d": "Taktikker"
   },
   "en": {
     "strategies_$tactic.home_106a": "Home",
@@ -68,16 +68,16 @@
     "strategies_$tactic.how_s_did__25d4": "%s против %s других систем: исследование на %s сессиях",
     "strategies_$tactic.tactics_7c8d": "Тактики"
   },
-  "se": {
-    "strategies_$tactic.home_106a": "Hem",
-    "strategies_$tactic.tactics_7c8d": "Taktiker"
-  },
-  "si": {
-    "strategies_$tactic.home_106a": "Domov",
-    "strategies_$tactic.tactics_7c8d": "Taktike"
-  },
   "sk": {
     "strategies_$tactic.home_106a": "Domov",
     "strategies_$tactic.tactics_7c8d": "Taktiky"
+  },
+  "sl": {
+    "strategies_$tactic.home_106a": "Domov",
+    "strategies_$tactic.tactics_7c8d": "Taktike"
+  },
+  "sv": {
+    "strategies_$tactic.home_106a": "Hem",
+    "strategies_$tactic.tactics_7c8d": "Taktiker"
   }
 }

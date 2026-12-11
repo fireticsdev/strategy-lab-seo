@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsNewBadge.new_22af": "নতুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsNewBadge.new_22af": "NOVINKA"
+  },
+  "da": {
+    "ComponentsNewBadge.new_22af": "NY"
   },
   "de": {
     "ComponentsNewBadge.new_22af": "NEU"
-  },
-  "dk": {
-    "ComponentsNewBadge.new_22af": "NY"
   },
   "en": {
     "ComponentsNewBadge.new_22af": "NEW"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsNewBadge.new_22af": "NEW"
   },
-  "se": {
-    "ComponentsNewBadge.new_22af": "NY"
-  },
-  "si": {
-    "ComponentsNewBadge.new_22af": "NOVO"
-  },
   "sk": {
     "ComponentsNewBadge.new_22af": "NOVINKA"
+  },
+  "sl": {
+    "ComponentsNewBadge.new_22af": "NOVO"
+  },
+  "sv": {
+    "ComponentsNewBadge.new_22af": "NY"
   }
 }

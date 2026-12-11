@@ -7,7 +7,7 @@ import { plural } from './_plugin/i18n-plural'
 import { i18nTranslate } from './_plugin/i18n-translate'
 import { getContentIndex } from './data/content-index'
 import { LAB_PAGE_IDS, MERGED_PREDICTOR_GAMES } from './data/lab'
-import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath, LOCALE_NAMES, LOCALES, SITE_NAME } from './data/site'
+import { DEFAULT_LOCALE, getLocalizedPath, LOCALE_NAMES, LOCALES, SITE_NAME } from './data/site'
 import { isFlagOn } from './utils/flag'
 
 const currentDir = dirname(fileURLToPath(import.meta.url))
@@ -126,7 +126,7 @@ export default defineNuxtConfig({
     disablePageLocales: true,
     disableWatcher: true,
     fallbackLocale: 'en',
-    locales: LOCALES.map((code) => ({ code, iso: getLocaleIso(code), name: LOCALE_NAMES[code] })),
+    locales: LOCALES.map((code) => ({ code, iso: code, name: LOCALE_NAMES[code] })),
     meta: false,
     missingWarn: false,
     plural,

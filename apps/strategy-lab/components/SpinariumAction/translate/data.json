@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "গেমের শর্তাবলী দেখুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "Zobrazit herní podmínky"
+  },
+  "da": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spilleregler"
   },
   "de": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "Spielbedingungen ansehen"
-  },
-  "dk": {
-    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spilleregler"
   },
   "en": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "See the game terms"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "Посмотреть условия игры"
   },
-  "se": {
-    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spelvillkor"
-  },
-  "si": {
-    "ComponentsSpinariumAction.see_the_ga_cf3d": "Poglej pogoje igre"
-  },
   "sk": {
     "ComponentsSpinariumAction.see_the_ga_cf3d": "Zobraziť herné podmienky"
+  },
+  "sl": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Poglej pogoje igre"
+  },
+  "sv": {
+    "ComponentsSpinariumAction.see_the_ga_cf3d": "Se spelvillkor"
   }
 }

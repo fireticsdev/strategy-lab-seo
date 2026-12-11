@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsSelectField.close_716f": "বন্ধ করুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsSelectField.close_716f": "Zavřít"
+  },
+  "da": {
+    "ComponentsSelectField.close_716f": "Luk"
   },
   "de": {
     "ComponentsSelectField.close_716f": "Schließen"
-  },
-  "dk": {
-    "ComponentsSelectField.close_716f": "Luk"
   },
   "en": {
     "ComponentsSelectField.close_716f": "Close"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsSelectField.close_716f": "Закрыть"
   },
-  "se": {
-    "ComponentsSelectField.close_716f": "Stäng"
-  },
-  "si": {
-    "ComponentsSelectField.close_716f": "Zapri"
-  },
   "sk": {
     "ComponentsSelectField.close_716f": "Zavrieť"
+  },
+  "sl": {
+    "ComponentsSelectField.close_716f": "Zapri"
+  },
+  "sv": {
+    "ComponentsSelectField.close_716f": "Stäng"
   }
 }

@@ -11,7 +11,7 @@
     "ComponentsGameGrid.step_by_st_8b6e": "ধাপে ধাপে, ফাঁদে পড়ার আগে ক্যাশ আউট করুন",
     "ComponentsGameGrid.the_ball_b_724a": "বলটি বাউন্স করে একটি মাল্টিপ্লায়ারে এসে থামে"
   },
-  "cz": {
+  "cs": {
     "ComponentsGameGrid.cash_out_b_3066": "Vyberte výhru, než se křivka zhroutí",
     "ComponentsGameGrid.cash_out_b_da51": "Vyberte výhru, než letadlo odletí",
     "ComponentsGameGrid.open_safe__e040": "Otevírejte bezpečná políčka, vyhněte se minám",
@@ -22,6 +22,18 @@
     "ComponentsGameGrid.set_a_targ_a99c": "Nastavte cíl, kolo skončí nad nebo pod",
     "ComponentsGameGrid.step_by_st_8b6e": "Krok za krokem, vyberte výhru před pastí",
     "ComponentsGameGrid.the_ball_b_724a": "Míček poskakuje dolů k násobiteli"
+  },
+  "da": {
+    "ComponentsGameGrid.cash_out_b_3066": "Cash out før kurven crasher",
+    "ComponentsGameGrid.cash_out_b_da51": "Cash out før flyet flyver væk",
+    "ComponentsGameGrid.open_safe__e040": "Åbn sikre felter, undgå miner",
+    "ComponentsGameGrid.others_s_3600": "andre %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Vælg en chance, rul under den",
+    "ComponentsGameGrid.recommende_e679": "Anbefalet %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rød, et dusin eller et tal",
+    "ComponentsGameGrid.set_a_targ_a99c": "Sæt et mål, runden lander over eller under",
+    "ComponentsGameGrid.step_by_st_8b6e": "Skridt for skridt, cash out før en fælde",
+    "ComponentsGameGrid.the_ball_b_724a": "Bolden hopper ned til en multiplikator"
   },
   "de": {
     "ComponentsGameGrid.cash_out_b_3066": "Auszahlen, bevor die Kurve abstürzt",
@@ -34,18 +46,6 @@
     "ComponentsGameGrid.set_a_targ_a99c": "Ziel setzen, die Runde landet darüber oder darunter",
     "ComponentsGameGrid.step_by_st_8b6e": "Schritt für Schritt, auszahlen vor der Falle",
     "ComponentsGameGrid.the_ball_b_724a": "Der Ball springt hinunter zu einem Multiplikator"
-  },
-  "dk": {
-    "ComponentsGameGrid.cash_out_b_3066": "Cash out før kurven crasher",
-    "ComponentsGameGrid.cash_out_b_da51": "Cash out før flyet flyver væk",
-    "ComponentsGameGrid.open_safe__e040": "Åbn sikre felter, undgå miner",
-    "ComponentsGameGrid.others_s_3600": "andre %s",
-    "ComponentsGameGrid.pick_a_cha_cd86": "Vælg en chance, rul under den",
-    "ComponentsGameGrid.recommende_e679": "Anbefalet %s",
-    "ComponentsGameGrid.red_a_doze_47f5": "Rød, et dusin eller et tal",
-    "ComponentsGameGrid.set_a_targ_a99c": "Sæt et mål, runden lander over eller under",
-    "ComponentsGameGrid.step_by_st_8b6e": "Skridt for skridt, cash out før en fælde",
-    "ComponentsGameGrid.the_ball_b_724a": "Bolden hopper ned til en multiplikator"
   },
   "en": {
     "ComponentsGameGrid.cash_out_b_3066": "Cash out before the curve crashes",
@@ -203,30 +203,6 @@
     "ComponentsGameGrid.step_by_st_8b6e": "Шаг за шагом, заберите до ловушки",
     "ComponentsGameGrid.the_ball_b_724a": "Шарик скачет вниз к множителю"
   },
-  "se": {
-    "ComponentsGameGrid.cash_out_b_3066": "Ta ut vinsten innan kurvan kraschar",
-    "ComponentsGameGrid.cash_out_b_da51": "Ta ut vinsten innan planet flyger iväg",
-    "ComponentsGameGrid.open_safe__e040": "Öppna säkra rutor, undvik minorna",
-    "ComponentsGameGrid.others_s_3600": "andra %s",
-    "ComponentsGameGrid.pick_a_cha_cd86": "Välj en chans, rulla under",
-    "ComponentsGameGrid.recommende_e679": "Rekommenderat %s",
-    "ComponentsGameGrid.red_a_doze_47f5": "Rött, ett dussin eller ett nummer",
-    "ComponentsGameGrid.set_a_targ_a99c": "Sätt ett mål, rundan landar över eller under",
-    "ComponentsGameGrid.step_by_st_8b6e": "Steg för steg, ta ut vinsten innan en fälla",
-    "ComponentsGameGrid.the_ball_b_724a": "Bollen studsar ner till en multiplikator"
-  },
-  "si": {
-    "ComponentsGameGrid.cash_out_b_3066": "Izplačaj, preden se krivulja sesuje",
-    "ComponentsGameGrid.cash_out_b_da51": "Izplačaj, preden letalo odleti",
-    "ComponentsGameGrid.open_safe__e040": "Odpri varna polja, izogni se minam",
-    "ComponentsGameGrid.others_s_3600": "drugi %s",
-    "ComponentsGameGrid.pick_a_cha_cd86": "Izberi možnost, vrzi manj",
-    "ComponentsGameGrid.recommende_e679": "Priporočeno %s",
-    "ComponentsGameGrid.red_a_doze_47f5": "Rdeča, ducat ali ena številka",
-    "ComponentsGameGrid.set_a_targ_a99c": "Nastavi cilj, runda se konča nad ali pod",
-    "ComponentsGameGrid.step_by_st_8b6e": "Korak za korakom, izplačaj pred pastjo",
-    "ComponentsGameGrid.the_ball_b_724a": "Žogica poskakuje navzdol do množitelja"
-  },
   "sk": {
     "ComponentsGameGrid.cash_out_b_3066": "Vyberte výhru, skôr než sa krivka zrúti",
     "ComponentsGameGrid.cash_out_b_da51": "Vyberte výhru, skôr než lietadlo odletí",
@@ -238,5 +214,29 @@
     "ComponentsGameGrid.set_a_targ_a99c": "Nastavte cieľ, kolo skončí nad alebo pod",
     "ComponentsGameGrid.step_by_st_8b6e": "Krok za krokom, vyberte výhru pred pascou",
     "ComponentsGameGrid.the_ball_b_724a": "Loptička poskakuje dole k násobiteľu"
+  },
+  "sl": {
+    "ComponentsGameGrid.cash_out_b_3066": "Izplačaj, preden se krivulja sesuje",
+    "ComponentsGameGrid.cash_out_b_da51": "Izplačaj, preden letalo odleti",
+    "ComponentsGameGrid.open_safe__e040": "Odpri varna polja, izogni se minam",
+    "ComponentsGameGrid.others_s_3600": "drugi %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Izberi možnost, vrzi manj",
+    "ComponentsGameGrid.recommende_e679": "Priporočeno %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rdeča, ducat ali ena številka",
+    "ComponentsGameGrid.set_a_targ_a99c": "Nastavi cilj, runda se konča nad ali pod",
+    "ComponentsGameGrid.step_by_st_8b6e": "Korak za korakom, izplačaj pred pastjo",
+    "ComponentsGameGrid.the_ball_b_724a": "Žogica poskakuje navzdol do množitelja"
+  },
+  "sv": {
+    "ComponentsGameGrid.cash_out_b_3066": "Ta ut vinsten innan kurvan kraschar",
+    "ComponentsGameGrid.cash_out_b_da51": "Ta ut vinsten innan planet flyger iväg",
+    "ComponentsGameGrid.open_safe__e040": "Öppna säkra rutor, undvik minorna",
+    "ComponentsGameGrid.others_s_3600": "andra %s",
+    "ComponentsGameGrid.pick_a_cha_cd86": "Välj en chans, rulla under",
+    "ComponentsGameGrid.recommende_e679": "Rekommenderat %s",
+    "ComponentsGameGrid.red_a_doze_47f5": "Rött, ett dussin eller ett nummer",
+    "ComponentsGameGrid.set_a_targ_a99c": "Sätt ett mål, rundan landar över eller under",
+    "ComponentsGameGrid.step_by_st_8b6e": "Steg för steg, ta ut vinsten innan en fälla",
+    "ComponentsGameGrid.the_ball_b_724a": "Bollen studsar ner till en multiplikator"
   }
 }

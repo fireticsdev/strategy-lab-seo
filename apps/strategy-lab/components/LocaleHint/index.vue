@@ -6,12 +6,12 @@
     <div
       v-if="hint"
       :class="$style.hint"
-      :lang="getLocaleIso(hint.code)"
+      :lang="hint.code"
       data-testid="locale-hint"
     >
       <NuxtLink
         :to="hint.path"
-        :hreflang="getLocaleIso(hint.code)"
+        :hreflang="hint.code"
         :class="$style.link"
         class="text-body-strong-sm"
         data-testid="locale-hint-link"
@@ -48,14 +48,7 @@
   // from search stays on the page Google showed, and a crawler gets the same page as a person. Shown on English
   // pages only, for the language picked in the switcher before, else the first browser language the page is
   // written in; closing it keeps it closed for the visit.
-  import {
-    DEFAULT_LOCALE,
-    getLocaleIso,
-    getLocalizedPath,
-    getPageIdOfPath,
-    LOCALE_NAMES,
-    type LocaleCode,
-  } from '@/data/site'
+  import { DEFAULT_LOCALE, getLocalizedPath, getPageIdOfPath, LOCALE_NAMES, type LocaleCode } from '@/data/site'
   import { getBrowserLocale, LOCALE_STORAGE_KEY } from '@/utils/browser-locale'
 
   interface Hint {

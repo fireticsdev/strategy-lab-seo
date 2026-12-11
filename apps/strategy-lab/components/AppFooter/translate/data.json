@@ -15,7 +15,7 @@
     "ComponentsAppFooter.tools_4a93": "টুলস",
     "ComponentsAppFooter.wagering_c_1255": "Wagering ক্যালকুলেটর"
   },
-  "cz": {
+  "cs": {
     "ComponentsAppFooter.ai_predict_cb16": "AI prediktor",
     "ComponentsAppFooter.ai_strateg_148b": "AI volič strategie",
     "ComponentsAppFooter.ai_tools_t_9274": "AI nástroje pro tvorbu kasino strategie a výběr her.",
@@ -30,6 +30,22 @@
     "ComponentsAppFooter.strategy_a_b150": "Analýza strategie",
     "ComponentsAppFooter.tools_4a93": "Nástroje",
     "ComponentsAppFooter.wagering_c_1255": "Kalkulačka wageringu"
+  },
+  "da": {
+    "ComponentsAppFooter.ai_predict_cb16": "AI-prædiktor",
+    "ComponentsAppFooter.ai_strateg_148b": "AI-strategivælger",
+    "ComponentsAppFooter.ai_tools_t_9274": "AI-værktøjer til at bygge en casinostrategi og vælge spil.",
+    "ComponentsAppFooter.all_games_56b9": "Alle spil",
+    "ComponentsAppFooter.comparison_347c": "Sammenligning",
+    "ComponentsAppFooter.games_9cfa": "Spil",
+    "ComponentsAppFooter.games_for__4bfa": "Spil til min strategi",
+    "ComponentsAppFooter.methodolog_4550": "Metodologi",
+    "ComponentsAppFooter.predictors_9742": "Prædiktorer",
+    "ComponentsAppFooter.results_ar_b7ca": "Resultater er simuleringer.",
+    "ComponentsAppFooter.s_predicto_7fef": "%s-prædiktor",
+    "ComponentsAppFooter.strategy_a_b150": "Strategianalyse",
+    "ComponentsAppFooter.tools_4a93": "Værktøjer",
+    "ComponentsAppFooter.wagering_c_1255": "Wagering-beregner"
   },
   "de": {
     "ComponentsAppFooter.ai_predict_cb16": "KI-Prädiktor",
@@ -46,22 +62,6 @@
     "ComponentsAppFooter.strategy_a_b150": "Strategieanalyse",
     "ComponentsAppFooter.tools_4a93": "Tools",
     "ComponentsAppFooter.wagering_c_1255": "Wagering-Rechner"
-  },
-  "dk": {
-    "ComponentsAppFooter.ai_predict_cb16": "AI-prædiktor",
-    "ComponentsAppFooter.ai_strateg_148b": "AI-strategivælger",
-    "ComponentsAppFooter.ai_tools_t_9274": "AI-værktøjer til at bygge en casinostrategi og vælge spil.",
-    "ComponentsAppFooter.all_games_56b9": "Alle spil",
-    "ComponentsAppFooter.comparison_347c": "Sammenligning",
-    "ComponentsAppFooter.games_9cfa": "Spil",
-    "ComponentsAppFooter.games_for__4bfa": "Spil til min strategi",
-    "ComponentsAppFooter.methodolog_4550": "Metodologi",
-    "ComponentsAppFooter.predictors_9742": "Prædiktorer",
-    "ComponentsAppFooter.results_ar_b7ca": "Resultater er simuleringer.",
-    "ComponentsAppFooter.s_predicto_7fef": "%s-prædiktor",
-    "ComponentsAppFooter.strategy_a_b150": "Strategianalyse",
-    "ComponentsAppFooter.tools_4a93": "Værktøjer",
-    "ComponentsAppFooter.wagering_c_1255": "Wagering-beregner"
   },
   "en": {
     "ComponentsAppFooter.ai_predict_cb16": "AI predictor",
@@ -272,38 +272,6 @@
     "ComponentsAppFooter.tools_4a93": "Инструменты",
     "ComponentsAppFooter.wagering_c_1255": "Калькулятор вейджера"
   },
-  "se": {
-    "ComponentsAppFooter.ai_predict_cb16": "AI-prediktor",
-    "ComponentsAppFooter.ai_strateg_148b": "AI-strategiväljare",
-    "ComponentsAppFooter.ai_tools_t_9274": "AI-verktyg för att bygga en casinostrategi och välja spel.",
-    "ComponentsAppFooter.all_games_56b9": "Alla spel",
-    "ComponentsAppFooter.comparison_347c": "Jämförelse",
-    "ComponentsAppFooter.games_9cfa": "Spel",
-    "ComponentsAppFooter.games_for__4bfa": "Spel för min strategi",
-    "ComponentsAppFooter.methodolog_4550": "Metodologi",
-    "ComponentsAppFooter.predictors_9742": "Prediktorer",
-    "ComponentsAppFooter.results_ar_b7ca": "Resultaten är simuleringar.",
-    "ComponentsAppFooter.s_predicto_7fef": "%s-prediktor",
-    "ComponentsAppFooter.strategy_a_b150": "Strategianalys",
-    "ComponentsAppFooter.tools_4a93": "Verktyg",
-    "ComponentsAppFooter.wagering_c_1255": "Wagering-kalkylator"
-  },
-  "si": {
-    "ComponentsAppFooter.ai_predict_cb16": "AI napovednik",
-    "ComponentsAppFooter.ai_strateg_148b": "Izbirnik strategij AI",
-    "ComponentsAppFooter.ai_tools_t_9274": "AI orodja za gradnjo igralniške strategije in izbiro iger.",
-    "ComponentsAppFooter.all_games_56b9": "Vse igre",
-    "ComponentsAppFooter.comparison_347c": "Primerjava",
-    "ComponentsAppFooter.games_9cfa": "Igre",
-    "ComponentsAppFooter.games_for__4bfa": "Igre za mojo strategijo",
-    "ComponentsAppFooter.methodolog_4550": "Metodologija",
-    "ComponentsAppFooter.predictors_9742": "Napovedniki",
-    "ComponentsAppFooter.results_ar_b7ca": "Rezultati so simulacije.",
-    "ComponentsAppFooter.s_predicto_7fef": "%s napovednik",
-    "ComponentsAppFooter.strategy_a_b150": "Analiza strategije",
-    "ComponentsAppFooter.tools_4a93": "Orodja",
-    "ComponentsAppFooter.wagering_c_1255": "Kalkulator wageringa"
-  },
   "sk": {
     "ComponentsAppFooter.ai_predict_cb16": "AI prediktor",
     "ComponentsAppFooter.ai_strateg_148b": "AI volič stratégie",
@@ -319,5 +287,37 @@
     "ComponentsAppFooter.strategy_a_b150": "Analýza stratégie",
     "ComponentsAppFooter.tools_4a93": "Nástroje",
     "ComponentsAppFooter.wagering_c_1255": "Kalkulačka wageringu"
+  },
+  "sl": {
+    "ComponentsAppFooter.ai_predict_cb16": "AI napovednik",
+    "ComponentsAppFooter.ai_strateg_148b": "Izbirnik strategij AI",
+    "ComponentsAppFooter.ai_tools_t_9274": "AI orodja za gradnjo igralniške strategije in izbiro iger.",
+    "ComponentsAppFooter.all_games_56b9": "Vse igre",
+    "ComponentsAppFooter.comparison_347c": "Primerjava",
+    "ComponentsAppFooter.games_9cfa": "Igre",
+    "ComponentsAppFooter.games_for__4bfa": "Igre za mojo strategijo",
+    "ComponentsAppFooter.methodolog_4550": "Metodologija",
+    "ComponentsAppFooter.predictors_9742": "Napovedniki",
+    "ComponentsAppFooter.results_ar_b7ca": "Rezultati so simulacije.",
+    "ComponentsAppFooter.s_predicto_7fef": "%s napovednik",
+    "ComponentsAppFooter.strategy_a_b150": "Analiza strategije",
+    "ComponentsAppFooter.tools_4a93": "Orodja",
+    "ComponentsAppFooter.wagering_c_1255": "Kalkulator wageringa"
+  },
+  "sv": {
+    "ComponentsAppFooter.ai_predict_cb16": "AI-prediktor",
+    "ComponentsAppFooter.ai_strateg_148b": "AI-strategiväljare",
+    "ComponentsAppFooter.ai_tools_t_9274": "AI-verktyg för att bygga en casinostrategi och välja spel.",
+    "ComponentsAppFooter.all_games_56b9": "Alla spel",
+    "ComponentsAppFooter.comparison_347c": "Jämförelse",
+    "ComponentsAppFooter.games_9cfa": "Spel",
+    "ComponentsAppFooter.games_for__4bfa": "Spel för min strategi",
+    "ComponentsAppFooter.methodolog_4550": "Metodologi",
+    "ComponentsAppFooter.predictors_9742": "Prediktorer",
+    "ComponentsAppFooter.results_ar_b7ca": "Resultaten är simuleringar.",
+    "ComponentsAppFooter.s_predicto_7fef": "%s-prediktor",
+    "ComponentsAppFooter.strategy_a_b150": "Strategianalys",
+    "ComponentsAppFooter.tools_4a93": "Verktyg",
+    "ComponentsAppFooter.wagering_c_1255": "Wagering-kalkylator"
   }
 }

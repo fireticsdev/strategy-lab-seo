@@ -3,7 +3,7 @@
 // (data/content-dates.json, written by scripts/content-dates.mjs before every build).
 import contentDates from '../../data/content-dates.json'
 import { NOINDEX_PAGE_IDS } from '../../data/lab'
-import { DEFAULT_LOCALE, getLocaleIso, getLocalizedPath } from '../../data/site'
+import { DEFAULT_LOCALE, getLocalizedPath } from '../../data/site'
 
 const DATES = contentDates as Record<string, string>
 
@@ -20,7 +20,7 @@ export default defineEventHandler((event) => {
         const alternates = locales
           .map(
             (code) =>
-              `    <xhtml:link rel="alternate" hreflang="${getLocaleIso(code)}" href="${siteUrl}${getLocalizedPath(id, code)}"/>`,
+              `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${getLocalizedPath(id, code)}"/>`,
           )
           .concat(
             locales.includes(DEFAULT_LOCALE)

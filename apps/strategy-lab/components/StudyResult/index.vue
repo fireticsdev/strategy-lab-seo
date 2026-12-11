@@ -109,7 +109,7 @@
   import type { StudyGameResult, StudyRow } from '@/utils/sim/research'
 
   import { TACTIC_PAGES } from '@/data/lab'
-  import { getLocaleIso, type StrategyId } from '@/data/site'
+  import { type StrategyId } from '@/data/site'
   import { formatMoneyExact, formatPercentFixed } from '@/utils/format'
 
   const props = defineProps<{
@@ -120,12 +120,11 @@
 
   const { locale, localePath, t } = useLocale()
   const labels = useLabels()
-  const iso = computed(() => getLocaleIso(locale.value))
 
-  const money = (value: number): string => formatMoneyExact(value, iso.value, 'USD')
+  const money = (value: number): string => formatMoneyExact(value, locale.value, 'USD')
   /** A column of results in cents: $1.00 next to $0.85. */
-  const cents = (value: number): string => formatMoneyExact(value, iso.value, 'USD', 2)
-  const percent = (value: number): string => formatPercentFixed(value, iso.value, 1)
+  const cents = (value: number): string => formatMoneyExact(value, locale.value, 'USD', 2)
+  const percent = (value: number): string => formatPercentFixed(value, locale.value, 1)
 
   function signedMoney(value: number): string {
     const amount = cents(Math.abs(value))

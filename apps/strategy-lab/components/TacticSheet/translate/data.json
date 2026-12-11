@@ -6,12 +6,19 @@
     "ComponentsTacticSheet.watch_out_c7ff": "সতর্ক থাকুন",
     "ComponentsTacticSheet.what_it_gi_715a": "এটি যা দেয়"
   },
-  "cz": {
+  "cs": {
     "ComponentsTacticSheet.close_716f": "Zavřít",
     "ComponentsTacticSheet.pick_a_gam_fa8d": "Vyber si hru a hraj",
     "ComponentsTacticSheet.play_s_wit_3dc3": "Hraj %s s touto strategií",
     "ComponentsTacticSheet.watch_out_c7ff": "Pozor",
     "ComponentsTacticSheet.what_it_gi_715a": "Co ti to dá"
+  },
+  "da": {
+    "ComponentsTacticSheet.close_716f": "Luk",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Vælg et spil og spil",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spil %s med denne strategi",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pas på",
+    "ComponentsTacticSheet.what_it_gi_715a": "Hvad det giver"
   },
   "de": {
     "ComponentsTacticSheet.close_716f": "Schließen",
@@ -19,13 +26,6 @@
     "ComponentsTacticSheet.play_s_wit_3dc3": "Spiele %s mit dieser Strategie",
     "ComponentsTacticSheet.watch_out_c7ff": "Pass auf",
     "ComponentsTacticSheet.what_it_gi_715a": "Das bringt es"
-  },
-  "dk": {
-    "ComponentsTacticSheet.close_716f": "Luk",
-    "ComponentsTacticSheet.pick_a_gam_fa8d": "Vælg et spil og spil",
-    "ComponentsTacticSheet.play_s_wit_3dc3": "Spil %s med denne strategi",
-    "ComponentsTacticSheet.watch_out_c7ff": "Pas på",
-    "ComponentsTacticSheet.what_it_gi_715a": "Hvad det giver"
   },
   "en": {
     "ComponentsTacticSheet.close_716f": "Close",
@@ -118,25 +118,25 @@
     "ComponentsTacticSheet.watch_out_c7ff": "Осторожно",
     "ComponentsTacticSheet.what_it_gi_715a": "Что это даёт"
   },
-  "se": {
-    "ComponentsTacticSheet.close_716f": "Stäng",
-    "ComponentsTacticSheet.pick_a_gam_fa8d": "Välj ett spel och spela",
-    "ComponentsTacticSheet.play_s_wit_3dc3": "Spela %s med denna strategi",
-    "ComponentsTacticSheet.watch_out_c7ff": "Se upp",
-    "ComponentsTacticSheet.what_it_gi_715a": "Vad den ger"
-  },
-  "si": {
-    "ComponentsTacticSheet.close_716f": "Zapri",
-    "ComponentsTacticSheet.pick_a_gam_fa8d": "Izberi igro in igraj",
-    "ComponentsTacticSheet.play_s_wit_3dc3": "Igraj %s s to strategijo",
-    "ComponentsTacticSheet.watch_out_c7ff": "Pazi",
-    "ComponentsTacticSheet.what_it_gi_715a": "Kaj ti da"
-  },
   "sk": {
     "ComponentsTacticSheet.close_716f": "Zavrieť",
     "ComponentsTacticSheet.pick_a_gam_fa8d": "Vyber si hru a hraj",
     "ComponentsTacticSheet.play_s_wit_3dc3": "Hraj %s s touto stratégiou",
     "ComponentsTacticSheet.watch_out_c7ff": "Pozor",
     "ComponentsTacticSheet.what_it_gi_715a": "Čo ti to dá"
+  },
+  "sl": {
+    "ComponentsTacticSheet.close_716f": "Zapri",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Izberi igro in igraj",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Igraj %s s to strategijo",
+    "ComponentsTacticSheet.watch_out_c7ff": "Pazi",
+    "ComponentsTacticSheet.what_it_gi_715a": "Kaj ti da"
+  },
+  "sv": {
+    "ComponentsTacticSheet.close_716f": "Stäng",
+    "ComponentsTacticSheet.pick_a_gam_fa8d": "Välj ett spel och spela",
+    "ComponentsTacticSheet.play_s_wit_3dc3": "Spela %s med denna strategi",
+    "ComponentsTacticSheet.watch_out_c7ff": "Se upp",
+    "ComponentsTacticSheet.what_it_gi_715a": "Vad den ger"
   }
 }

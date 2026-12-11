@@ -4,20 +4,20 @@
     "strategies_index.strategies_cffb": "কৌশল",
     "strategies_index.tactics_7c8d": "ট্যাকটিকস"
   },
-  "cz": {
+  "cs": {
     "strategies_index.home_106a": "Domů",
     "strategies_index.strategies_cffb": "Strategie",
     "strategies_index.tactics_7c8d": "Taktiky"
+  },
+  "da": {
+    "strategies_index.home_106a": "Hjem",
+    "strategies_index.strategies_cffb": "Strategier",
+    "strategies_index.tactics_7c8d": "Taktikker"
   },
   "de": {
     "strategies_index.home_106a": "Startseite",
     "strategies_index.strategies_cffb": "Strategien",
     "strategies_index.tactics_7c8d": "Taktiken"
-  },
-  "dk": {
-    "strategies_index.home_106a": "Hjem",
-    "strategies_index.strategies_cffb": "Strategier",
-    "strategies_index.tactics_7c8d": "Taktikker"
   },
   "en": {
     "strategies_index.home_106a": "Home",
@@ -84,19 +84,19 @@
     "strategies_index.strategies_cffb": "Стратегии",
     "strategies_index.tactics_7c8d": "Тактики"
   },
-  "se": {
-    "strategies_index.home_106a": "Hem",
-    "strategies_index.strategies_cffb": "Strategier",
-    "strategies_index.tactics_7c8d": "Taktiker"
-  },
-  "si": {
-    "strategies_index.home_106a": "Domov",
-    "strategies_index.strategies_cffb": "Strategije",
-    "strategies_index.tactics_7c8d": "Taktike"
-  },
   "sk": {
     "strategies_index.home_106a": "Domov",
     "strategies_index.strategies_cffb": "Stratégie",
     "strategies_index.tactics_7c8d": "Taktiky"
+  },
+  "sl": {
+    "strategies_index.home_106a": "Domov",
+    "strategies_index.strategies_cffb": "Strategije",
+    "strategies_index.tactics_7c8d": "Taktike"
+  },
+  "sv": {
+    "strategies_index.home_106a": "Hem",
+    "strategies_index.strategies_cffb": "Strategier",
+    "strategies_index.tactics_7c8d": "Taktiker"
   }
 }

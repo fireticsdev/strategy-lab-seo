@@ -13,9 +13,9 @@ const CONTENT = join(ROOT, 'apps/strategy-lab/content')
 
 const LANGUAGES = {
   bn: 'Bengali',
-  cz: 'Czech',
+  cs: 'Czech',
   de: 'German',
-  dk: 'Danish',
+  da: 'Danish',
   es: 'Spanish (international)',
   fi: 'Finnish',
   fr: 'French',
@@ -28,8 +28,8 @@ const LANGUAGES = {
   pt: 'Portuguese (Brazilian)',
   ro: 'Romanian',
   ru: 'Russian',
-  se: 'Swedish',
-  si: 'Slovenian',
+  sv: 'Swedish',
+  sl: 'Slovenian',
   sk: 'Slovak',
 }
 

@@ -1,6 +1,6 @@
 // Every link to Spinarium goes through here: 18+ gate, UTM tags, analytics. The gate dialog itself is
 // LabAgeGate in the default layout, driven by the pending link below.
-import { getPageIdOfPath, SPINARIUM_LOCALES } from '@/data/site'
+import { getPageIdOfPath, getSpinariumPrefix } from '@/data/site'
 
 export interface Spinarium {
   cancel: () => void
@@ -34,8 +34,9 @@ export function useSpinarium(): Spinarium {
 
   function getHref(path: string, pageId: string): string {
     const url = new URL(path, config.public.spinariumUrl)
-    if (SPINARIUM_LOCALES.includes(locale.value)) {
-      url.pathname = `/${locale.value}${url.pathname}`
+    const prefix = getSpinariumPrefix(locale.value)
+    if (prefix) {
+      url.pathname = `/${prefix}${url.pathname}`
     }
     url.searchParams.set('utm_source', 'strategy-lab')
     url.searchParams.set('utm_medium', 'referral')

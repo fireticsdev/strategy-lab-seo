@@ -3,17 +3,17 @@
     "ComponentsMarketSwitcher.your_count_7643": "আপনার দেশ",
     "ComponentsMarketSwitcher.your_count_7922": "আপনার দেশ: সংখ্যা ফরম্যাট, বয়সের সীমা এবং কোন গেম লিঙ্কগুলো অনুমোদিত তা নির্ধারণ করে"
   },
-  "cz": {
+  "cs": {
     "ComponentsMarketSwitcher.your_count_7643": "Vaše země",
     "ComponentsMarketSwitcher.your_count_7922": "Vaše země: nastavuje formáty čísel, věkový limit a povolené odkazy na hry"
+  },
+  "da": {
+    "ComponentsMarketSwitcher.your_count_7643": "Dit land",
+    "ComponentsMarketSwitcher.your_count_7922": "Dit land: indstiller talformater, aldersgrænse og hvilke spillinks der er tilladte"
   },
   "de": {
     "ComponentsMarketSwitcher.your_count_7643": "Ihr Land",
     "ComponentsMarketSwitcher.your_count_7922": "Ihr Land: legt Zahlenformate, Altersbeschränkungen und verfügbare Spiel-Links fest"
-  },
-  "dk": {
-    "ComponentsMarketSwitcher.your_count_7643": "Dit land",
-    "ComponentsMarketSwitcher.your_count_7922": "Dit land: indstiller talformater, aldersgrænse og hvilke spillinks der er tilladte"
   },
   "en": {
     "ComponentsMarketSwitcher.your_count_7643": "Your country",
@@ -67,16 +67,16 @@
     "ComponentsMarketSwitcher.your_count_7643": "Ваша страна",
     "ComponentsMarketSwitcher.your_count_7922": "Ваша страна: от неё зависят формат чисел, возрастной порог и разрешённые ссылки на игры"
   },
-  "se": {
-    "ComponentsMarketSwitcher.your_count_7643": "Ditt land",
-    "ComponentsMarketSwitcher.your_count_7922": "Ditt land: ställer in nummerformat, åldersgräns och vilka spellänkar som är tillåtna"
-  },
-  "si": {
-    "ComponentsMarketSwitcher.your_count_7643": "Vaša država",
-    "ComponentsMarketSwitcher.your_count_7922": "Vaša država: nastavi oblike številk, starostno omejitev in dovoljene povezave do iger"
-  },
   "sk": {
     "ComponentsMarketSwitcher.your_count_7643": "Vaša krajina",
     "ComponentsMarketSwitcher.your_count_7922": "Vaša krajina: nastavuje formáty čísel, vekový limit a povolené odkazy na hry"
+  },
+  "sl": {
+    "ComponentsMarketSwitcher.your_count_7643": "Vaša država",
+    "ComponentsMarketSwitcher.your_count_7922": "Vaša država: nastavi oblike številk, starostno omejitev in dovoljene povezave do iger"
+  },
+  "sv": {
+    "ComponentsMarketSwitcher.your_count_7643": "Ditt land",
+    "ComponentsMarketSwitcher.your_count_7922": "Ditt land: ställer in nummerformat, åldersgräns och vilka spellänkar som är tillåtna"
   }
 }

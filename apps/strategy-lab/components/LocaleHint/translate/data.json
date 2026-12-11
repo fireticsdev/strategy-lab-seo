@@ -2,14 +2,14 @@
   "bn": {
     "ComponentsLocaleHint.close_716f": "বন্ধ করুন"
   },
-  "cz": {
+  "cs": {
     "ComponentsLocaleHint.close_716f": "Zavřít"
+  },
+  "da": {
+    "ComponentsLocaleHint.close_716f": "Luk"
   },
   "de": {
     "ComponentsLocaleHint.close_716f": "Schließen"
-  },
-  "dk": {
-    "ComponentsLocaleHint.close_716f": "Luk"
   },
   "en": {
     "ComponentsLocaleHint.close_716f": "Close"
@@ -50,13 +50,13 @@
   "ru": {
     "ComponentsLocaleHint.close_716f": "Закрыть"
   },
-  "se": {
-    "ComponentsLocaleHint.close_716f": "Stäng"
-  },
-  "si": {
-    "ComponentsLocaleHint.close_716f": "Zapri"
-  },
   "sk": {
     "ComponentsLocaleHint.close_716f": "Zavrieť"
+  },
+  "sl": {
+    "ComponentsLocaleHint.close_716f": "Zapri"
+  },
+  "sv": {
+    "ComponentsLocaleHint.close_716f": "Stäng"
   }
 }

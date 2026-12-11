@@ -3,17 +3,17 @@
     "ComponentsNumberField.decrease_b0fe": "কমান",
     "ComponentsNumberField.increase_1119": "বাড়ান"
   },
-  "cz": {
+  "cs": {
     "ComponentsNumberField.decrease_b0fe": "Snížit",
     "ComponentsNumberField.increase_1119": "Zvýšit"
+  },
+  "da": {
+    "ComponentsNumberField.decrease_b0fe": "Sænk",
+    "ComponentsNumberField.increase_1119": "Øg"
   },
   "de": {
     "ComponentsNumberField.decrease_b0fe": "Verringern",
     "ComponentsNumberField.increase_1119": "Erhöhen"
-  },
-  "dk": {
-    "ComponentsNumberField.decrease_b0fe": "Sænk",
-    "ComponentsNumberField.increase_1119": "Øg"
   },
   "en": {
     "ComponentsNumberField.decrease_b0fe": "Decrease",
@@ -67,16 +67,16 @@
     "ComponentsNumberField.decrease_b0fe": "Уменьшить",
     "ComponentsNumberField.increase_1119": "Увеличить"
   },
-  "se": {
-    "ComponentsNumberField.decrease_b0fe": "Minska",
-    "ComponentsNumberField.increase_1119": "Öka"
-  },
-  "si": {
-    "ComponentsNumberField.decrease_b0fe": "Zmanjšaj",
-    "ComponentsNumberField.increase_1119": "Povečaj"
-  },
   "sk": {
     "ComponentsNumberField.decrease_b0fe": "Znížiť",
     "ComponentsNumberField.increase_1119": "Zvýšiť"
+  },
+  "sl": {
+    "ComponentsNumberField.decrease_b0fe": "Zmanjšaj",
+    "ComponentsNumberField.increase_1119": "Povečaj"
+  },
+  "sv": {
+    "ComponentsNumberField.decrease_b0fe": "Minska",
+    "ComponentsNumberField.increase_1119": "Öka"
   }
 }

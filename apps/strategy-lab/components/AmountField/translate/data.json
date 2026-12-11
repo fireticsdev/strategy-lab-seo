@@ -3,17 +3,17 @@
     "ComponentsAmountField.from_s_to__d275": "%s থেকে %s পর্যন্ত",
     "ComponentsAmountField.quick_amou_66a0": "দ্রুত অ্যামাউন্ট"
   },
-  "cz": {
+  "cs": {
     "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
     "ComponentsAmountField.quick_amou_66a0": "Rychlé částky"
+  },
+  "da": {
+    "ComponentsAmountField.from_s_to__d275": "Fra %s til %s",
+    "ComponentsAmountField.quick_amou_66a0": "Hurtige beløb"
   },
   "de": {
     "ComponentsAmountField.from_s_to__d275": "Von %s bis %s",
     "ComponentsAmountField.quick_amou_66a0": "Schnellbeträge"
-  },
-  "dk": {
-    "ComponentsAmountField.from_s_to__d275": "Fra %s til %s",
-    "ComponentsAmountField.quick_amou_66a0": "Hurtige beløb"
   },
   "en": {
     "ComponentsAmountField.from_s_to__d275": "From %s to %s",
@@ -67,16 +67,16 @@
     "ComponentsAmountField.from_s_to__d275": "От %s до %s",
     "ComponentsAmountField.quick_amou_66a0": "Быстрые суммы"
   },
-  "se": {
-    "ComponentsAmountField.from_s_to__d275": "Från %s till %s",
-    "ComponentsAmountField.quick_amou_66a0": "Snabba belopp"
-  },
-  "si": {
-    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
-    "ComponentsAmountField.quick_amou_66a0": "Hitri zneski"
-  },
   "sk": {
     "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
     "ComponentsAmountField.quick_amou_66a0": "Rýchle sumy"
+  },
+  "sl": {
+    "ComponentsAmountField.from_s_to__d275": "Od %s do %s",
+    "ComponentsAmountField.quick_amou_66a0": "Hitri zneski"
+  },
+  "sv": {
+    "ComponentsAmountField.from_s_to__d275": "Från %s till %s",
+    "ComponentsAmountField.quick_amou_66a0": "Snabba belopp"
   }
 }

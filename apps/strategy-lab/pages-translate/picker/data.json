@@ -7,13 +7,21 @@
     "picker.tap_a_game_48f1": "একটি গেম ট্যাপ করুন: AI কে এর জন্য একটি কৌশল বেছে নিতে দিন, একটি পরীক্ষা করুন বা তুলনা করুন।",
     "picker.view_all_06ab": "View all"
   },
-  "cz": {
+  "cs": {
     "picker.ai_strateg_148b": "AI výběr strategie",
     "picker.ai_strateg_bb37": "AI strategie",
     "picker.home_106a": "Domů",
     "picker.lab_picks_8b24": "Tipy z laboratoře",
     "picker.tap_a_game_48f1": "Klepněte na hru: nechte AI vybrat strategii, otestujte ji nebo porovnejte.",
     "picker.view_all_06ab": "Zobrazit vše"
+  },
+  "da": {
+    "picker.ai_strateg_148b": "AI strategy picker",
+    "picker.ai_strateg_bb37": "AI strategy",
+    "picker.home_106a": "Hjem",
+    "picker.lab_picks_8b24": "Lab picks",
+    "picker.tap_a_game_48f1": "Tryk på et spil: lad AI vælge en strategi til det, test en, eller sammenlign.",
+    "picker.view_all_06ab": "Se alle"
   },
   "de": {
     "picker.ai_strateg_148b": "AI strategy picker",
@@ -22,14 +30,6 @@
     "picker.lab_picks_8b24": "Lab picks",
     "picker.tap_a_game_48f1": "Wähle ein Spiel aus: Lass die AI eine Strategie dafür finden, teste sie oder vergleiche verschiedene Ansätze.",
     "picker.view_all_06ab": "Alle anzeigen"
-  },
-  "dk": {
-    "picker.ai_strateg_148b": "AI strategy picker",
-    "picker.ai_strateg_bb37": "AI strategy",
-    "picker.home_106a": "Hjem",
-    "picker.lab_picks_8b24": "Lab picks",
-    "picker.tap_a_game_48f1": "Tryk på et spil: lad AI vælge en strategi til det, test en, eller sammenlign.",
-    "picker.view_all_06ab": "Se alle"
   },
   "en": {
     "picker.ai_strateg_148b": "AI strategy picker",
@@ -135,22 +135,6 @@
     "picker.tap_a_game_48f1": "Нажмите на игру: AI подберёт под неё стратегию, можно проверить свою или сравнить.",
     "picker.view_all_06ab": "Смотреть все"
   },
-  "se": {
-    "picker.ai_strateg_148b": "AI strategy picker",
-    "picker.ai_strateg_bb37": "AI strategy",
-    "picker.home_106a": "Hem",
-    "picker.lab_picks_8b24": "Lab picks",
-    "picker.tap_a_game_48f1": "Tryck på ett spel: låt AI välja en strategi för det, testa en eller jämför.",
-    "picker.view_all_06ab": "Se alla"
-  },
-  "si": {
-    "picker.ai_strateg_148b": "AI izbirnik strategij",
-    "picker.ai_strateg_bb37": "AI strategija",
-    "picker.home_106a": "Domov",
-    "picker.lab_picks_8b24": "Lab izbire",
-    "picker.tap_a_game_48f1": "Tapni na igro: pusti AI, da izbere strategijo zanjo, preizkusi jo ali pa primerjaj.",
-    "picker.view_all_06ab": "Prikaži vse"
-  },
   "sk": {
     "picker.ai_strateg_148b": "AI výber stratégie",
     "picker.ai_strateg_bb37": "AI stratégia",
@@ -158,5 +142,21 @@
     "picker.lab_picks_8b24": "Tipy z laboratória",
     "picker.tap_a_game_48f1": "Ťuknite na hru: nechajte AI vybrať stratégiu, otestujte ju alebo porovnajte.",
     "picker.view_all_06ab": "Zobraziť všetko"
+  },
+  "sl": {
+    "picker.ai_strateg_148b": "AI izbirnik strategij",
+    "picker.ai_strateg_bb37": "AI strategija",
+    "picker.home_106a": "Domov",
+    "picker.lab_picks_8b24": "Lab izbire",
+    "picker.tap_a_game_48f1": "Tapni na igro: pusti AI, da izbere strategijo zanjo, preizkusi jo ali pa primerjaj.",
+    "picker.view_all_06ab": "Prikaži vse"
+  },
+  "sv": {
+    "picker.ai_strateg_148b": "AI strategy picker",
+    "picker.ai_strateg_bb37": "AI strategy",
+    "picker.home_106a": "Hem",
+    "picker.lab_picks_8b24": "Lab picks",
+    "picker.tap_a_game_48f1": "Tryck på ett spel: låt AI välja en strategi för det, testa en eller jämför.",
+    "picker.view_all_06ab": "Se alla"
   }
 }

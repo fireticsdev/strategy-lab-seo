@@ -11,7 +11,7 @@ import {
   type MarketSource,
   TIMEZONE_COUNTRY,
 } from '@/data/markets'
-import { getLocaleIso, type LocaleCode } from '@/data/site'
+import { type LocaleCode } from '@/data/site'
 
 const STORAGE_KEY = 'strategy-lab-market'
 
@@ -46,11 +46,11 @@ export function useMarket(): MarketState {
         spinarium: 'review',
       },
   )
-  const numberLocale = computed(() => `${getLocaleIso(locale.value)}-${country.value}`)
+  const numberLocale = computed(() => `${locale.value}-${country.value}`)
 
   function countryName(code: string): string {
     try {
-      return new Intl.DisplayNames([getLocaleIso(locale.value)], { type: 'region' }).of(code) ?? code
+      return new Intl.DisplayNames([locale.value], { type: 'region' }).of(code) ?? code
     } catch {
       return code
     }
@@ -71,7 +71,7 @@ export function useMarket(): MarketState {
     try {
       return new Intl.NumberFormat(numberLocale.value, options).format(value)
     } catch {
-      return new Intl.NumberFormat(getLocaleIso(locale.value), options).format(value)
+      return new Intl.NumberFormat(locale.value, options).format(value)
     }
   }
 
@@ -104,7 +104,7 @@ export function useMarket(): MarketState {
     numberLocale,
     options: computed(() =>
       MARKETS.map((item) => ({ label: countryName(item.country), value: item.country })).sort((left, right) =>
-        left.label.localeCompare(right.label, getLocaleIso(locale.value)),
+        left.label.localeCompare(right.label, locale.value),
       ),
     ),
     setCountry(next) {

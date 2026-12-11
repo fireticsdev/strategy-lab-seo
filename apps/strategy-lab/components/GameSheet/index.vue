@@ -300,10 +300,9 @@
       return
     }
     dialogRef.value?.close()
-    spinarium.open(getGamePath(current), {
-      pageId: 'games',
-      target: current.original ? current.alias : 'catalog_game',
-    })
+    // The sheet lives in the layout and opens on any page: the click belongs to the page it was opened on, so
+    // registrations (utm_content) line up with the landing page, not with the catalogue.
+    spinarium.openHere(getGamePath(current), current.original ? current.alias : 'catalog_game')
   }
 
   async function recommend(next: CatalogGame): Promise<void> {

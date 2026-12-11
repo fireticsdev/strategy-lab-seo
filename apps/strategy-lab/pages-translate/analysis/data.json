@@ -6,12 +6,19 @@
     "analysis.tap_a_game_1f2e": "একটি গেমে ট্যাপ করুন: এতে একটি স্ট্র্যাটেজি টেস্ট করুন, এআই (AI)-কে একটি বেছে নিতে দিন অথবা তুলনা করুন।",
     "analysis.view_all_06ab": "সব দেখুন"
   },
-  "cz": {
+  "cs": {
     "analysis.home_106a": "Domů",
     "analysis.recommende_2d8d": "Doporučené hry",
     "analysis.strategy_a_b150": "Analýza strategie",
     "analysis.tap_a_game_1f2e": "Klepněte na hru: otestujte na ní strategii, nechte AI vybrat jednu za vás nebo je porovnejte.",
     "analysis.view_all_06ab": "Zobrazit vše"
+  },
+  "da": {
+    "analysis.home_106a": "Hjem",
+    "analysis.recommende_2d8d": "Anbefalede spil",
+    "analysis.strategy_a_b150": "Strategianalyse",
+    "analysis.tap_a_game_1f2e": "Tryk på et spil: test en strategi på det, lad AI vælge en, eller sammenlign dem.",
+    "analysis.view_all_06ab": "Se alle"
   },
   "de": {
     "analysis.home_106a": "Startseite",
@@ -19,13 +26,6 @@
     "analysis.strategy_a_b150": "Strategieanalyse",
     "analysis.tap_a_game_1f2e": "Tippe auf ein Spiel: Teste eine Strategie, lass die KI eine auswählen oder vergleiche sie.",
     "analysis.view_all_06ab": "Alle anzeigen"
-  },
-  "dk": {
-    "analysis.home_106a": "Hjem",
-    "analysis.recommende_2d8d": "Anbefalede spil",
-    "analysis.strategy_a_b150": "Strategianalyse",
-    "analysis.tap_a_game_1f2e": "Tryk på et spil: test en strategi på det, lad AI vælge en, eller sammenlign dem.",
-    "analysis.view_all_06ab": "Se alle"
   },
   "en": {
     "analysis.home_106a": "Home",
@@ -118,25 +118,25 @@
     "analysis.tap_a_game_1f2e": "Нажмите на игру: проверьте на ней стратегию, доверьте выбор AI или сравните.",
     "analysis.view_all_06ab": "Смотреть все"
   },
-  "se": {
-    "analysis.home_106a": "Hem",
-    "analysis.recommende_2d8d": "Rekommenderade spel",
-    "analysis.strategy_a_b150": "Strategianalys",
-    "analysis.tap_a_game_1f2e": "Tryck på ett spel: testa en strategi på det, låt AI välja en, eller jämför dem.",
-    "analysis.view_all_06ab": "Se alla"
-  },
-  "si": {
-    "analysis.home_106a": "Domov",
-    "analysis.recommende_2d8d": "Priporočene igre",
-    "analysis.strategy_a_b150": "Analiza strategije",
-    "analysis.tap_a_game_1f2e": "Tapnite igro: preizkusite strategijo na njej, dovolite AI, da izbere eno, ali pa jih primerjajte.",
-    "analysis.view_all_06ab": "Prikaži vse"
-  },
   "sk": {
     "analysis.home_106a": "Domov",
     "analysis.recommende_2d8d": "Odporúčané hry",
     "analysis.strategy_a_b150": "Analýza stratégie",
     "analysis.tap_a_game_1f2e": "Ťuknite na hru: otestujte na nej stratégiu, nechajte AI vybrať jednu za vás alebo ich porovnajte.",
     "analysis.view_all_06ab": "Zobraziť všetko"
+  },
+  "sl": {
+    "analysis.home_106a": "Domov",
+    "analysis.recommende_2d8d": "Priporočene igre",
+    "analysis.strategy_a_b150": "Analiza strategije",
+    "analysis.tap_a_game_1f2e": "Tapnite igro: preizkusite strategijo na njej, dovolite AI, da izbere eno, ali pa jih primerjajte.",
+    "analysis.view_all_06ab": "Prikaži vse"
+  },
+  "sv": {
+    "analysis.home_106a": "Hem",
+    "analysis.recommende_2d8d": "Rekommenderade spel",
+    "analysis.strategy_a_b150": "Strategianalys",
+    "analysis.tap_a_game_1f2e": "Tryck på ett spel: testa en strategi på det, låt AI välja en, eller jämför dem.",
+    "analysis.view_all_06ab": "Se alla"
   }
 }
