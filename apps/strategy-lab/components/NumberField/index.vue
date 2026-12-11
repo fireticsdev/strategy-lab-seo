@@ -12,12 +12,12 @@
       </span>
       <input
         type="number"
-        inputmode="decimal"
+        :inputmode="props.integer ? 'numeric' : 'decimal'"
         class="w-full min-w-0 bg-transparent text-body-strong-md text-plain-950 tabular-nums"
         :class="$style.input"
         :min="props.min"
         :max="props.max"
-        step="any"
+        :step="props.integer ? 1 : 'any'"
         :value="model"
         :aria-label="props.label"
         :data-testid="props.testid"
@@ -67,6 +67,8 @@
   const props = withDefaults(
     defineProps<{
       hint?: string
+      /** Whole numbers only (counts such as mines, tiles, rounds): a typed 2.5 becomes 3. */
+      integer?: boolean
       label: string
       max?: number
       min?: number
@@ -77,6 +79,7 @@
     }>(),
     {
       hint: '',
+      integer: false,
       max: Number.MAX_SAFE_INTEGER,
       min: 0,
       prefix: '',
@@ -90,7 +93,9 @@
   const model = defineModel<number>({ required: true })
 
   function clamp(value: number): number {
-    return Math.min(props.max, Math.max(props.min, value))
+    const next = Math.min(props.max, Math.max(props.min, value))
+
+    return props.integer ? Math.round(next) : next
   }
 
   function nudge(direction: -1 | 1): void {

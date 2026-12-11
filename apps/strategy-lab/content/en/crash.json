@@ -1,20 +1,40 @@
 {
-  "title": "Crash Odds Calculator: Cash-Out Probability and Strategy",
-  "description": "Crash odds calculator: the chance to reach any cash-out in one round or several in a row, RTP ÷ multiplier. Then the AI tests every betting system.",
-  "h1": "Crash odds calculator and strategy",
-  "lead": "Set a cash-out and see how often a round reaches it: at RTP 99%, ×2 comes in 49.5% of rounds. Then the AI tests every betting system with cash-outs from ×1.5 to ×10 and compares crash games with 97% and 99% return.",
+  "title": "Crash Game Strategy and Odds: Calculator and Cash-Out Table",
+  "description": "Crash game odds: the chance to reach any cash-out in one round, in a row or within 10 rounds, at RTP 99% against 97%. Calculator, full odds table and 8 betting strategies tested.",
+  "h1": "Crash game odds calculator and strategy",
+  "lead": "Set a cash-out and see how often a round reaches it: in the Crash model at RTP 99%, ×2 comes in 49.5% of rounds. Then the AI tests every betting system with cash-outs from ×1.5 to ×10 and compares crash games with 97% and 99% return.",
   "sections": [
     {
       "heading": "The chance to reach a multiplier",
       "body": [
-        "With return R a round reaches ×M with chance R ÷ M: at 99%, ×2 hits in 49.5% of rounds; at 97%, in 48.5%. Over a session that gap shows in how often the goal is reached."
+        "With return R a round reaches ×M with chance R ÷ M: at 99%, ×2 hits in 49.5% of rounds; at 97%, in 48.5%. Rounds are independent, so a streak multiplies the chance: ×2 three rounds in a row comes up in 12.1% of tries at 99% and in 11.4% at 97%."
+      ]
+    },
+    {
+      "heading": "99% against 97%",
+      "body": [
+        "The odds table puts the Crash model next to Aviator and Space XY at 97%. Every cash-out is about 2% more likely at 99% (0.99 ÷ 0.97), and on average a game keeps 1 of every 100 staked instead of 3. Over a session that gap shows in how often the goal is reached."
+      ]
+    },
+    {
+      "heading": "Crash game strategy: what a system can change",
+      "body": [
+        "A betting system changes how much you bet after a win or a loss. It does not change the chance of a round or the share the game keeps. What it changes is how a session ends: Martingale reaches small goals often and can lose the budget in one losing run. The analysis shows both shares for each of 8 systems."
       ]
     }
   ],
   "faq": [
     {
+      "question": "What is the chance of ×2 in a crash game?",
+      "answer": "49.5% at RTP 99% and 48.5% at 97%: the return divided by 2."
+    },
+    {
+      "question": "Is there a crash game strategy that always wins?",
+      "answer": "No. No system changes the odds of a round or the return: at RTP 99% every system gives back 99 of 100 staked on average. Systems change how often a session reaches a goal and how often it goes broke; the analysis shows both."
+    },
+    {
       "question": "What cash-out is best in a crash game?",
-      "answer": "It depends on the goal and the betting system; the AI picker tests them all."
+      "answer": "Every cash-out returns the same on average; a low one wins often and pays little. Which fits depends on the goal and the betting system, and the AI picker tests them all."
     }
   ]
 }

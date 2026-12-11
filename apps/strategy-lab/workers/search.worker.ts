@@ -1,34 +1,17 @@
 // Runs a list of plans one after another and reports each result as soon as it is done. Shared by the strategy
 // picker, the game picker, the forecast and the daily tops. Results are paced over at least `minMs` so the
 // search can be watched; the pace never runs ahead of the numbers and "skip" drops the waiting, not the work.
-import { type RtpTarget } from '../utils/sim/compare'
-import { runSimulation, type SimulationConfig } from '../utils/sim/run'
-import { getGoalShare } from '../utils/sim/stats'
+import { runSearchItem, type SearchItem, type SearchResult } from '../utils/sim/search'
+
+export type { SearchItem, SearchResult } from '../utils/sim/search'
 
 export type SearchCommand = { request: SearchRequest; type: 'run' } | { type: 'skip' }
-
-export interface SearchItem {
-  config: SimulationConfig<RtpTarget>
-  id: string
-}
 
 export type SearchMessage = { done: number; result: SearchResult; total: number; type: 'item' } | { type: 'done' }
 
 export interface SearchRequest {
   items: SearchItem[]
   minMs: number
-}
-
-export interface SearchResult {
-  bustShare: number
-  expectedProfit: number
-  /** Share of sessions that reached the take-profit; sessions that ended ahead when there is none. */
-  goalShare: number
-  id: string
-  meanWagered: number
-  medianProfit: number
-  profitableShare: number
-  rtp: number
 }
 
 let skipped = false
@@ -47,18 +30,7 @@ async function run(request: SearchRequest): Promise<void> {
   const total = request.items.length
 
   for (const [index, item] of request.items.entries()) {
-    const summary = runSimulation(item.config)
-    const sessions = Math.max(1, summary.sessionsDone)
-    const result: SearchResult = {
-      bustShare: summary.ends.bust / sessions,
-      expectedProfit: summary.expectedProfit,
-      goalShare: getGoalShare(summary, item.config.takeProfit !== null),
-      id: item.id,
-      meanWagered: summary.meanWagered,
-      medianProfit: summary.final.median - summary.bankroll,
-      profitableShare: summary.profitableShare,
-      rtp: summary.rtp,
-    }
+    const result: SearchResult = runSearchItem(item)
     await sleep(((index + 1) / total) * request.minMs - (Date.now() - start))
     self.postMessage({ done: index + 1, result, total, type: 'item' } satisfies SearchMessage)
   }

@@ -1,5 +1,6 @@
 {
   "methodology.95_wilson_c4dc": "95% Wilson",
+  "methodology.data_study_5db7": "Data study: %s betting systems × %s sessions",
   "methodology.default_se_d440": "Default seed",
   "methodology.home_106a": "Home",
   "methodology.interval_o_7ba6": "Interval of a share",

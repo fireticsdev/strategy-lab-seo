@@ -328,11 +328,8 @@
   // (workers/search.worker.ts); the matrix fills as each result arrives. The top 3 are checked again on new
   // sessions in the game and in its Spinarium or PoggiPlay counterpart, so both numbers are measured. Any
   // catalogue game can be picked (components/GameSelect).
-  import type { SearchItem, SearchResult } from '@/workers/search.worker'
-
   import {
     ALL_TACTICS,
-    getLabConfig,
     getLabTarget,
     getOwnVersion,
     getPrimary,
@@ -344,22 +341,21 @@
     LAB_SEED,
     type LabGame,
     type LabGoal,
-    type LabPlan,
   } from '@/data/lab'
   import { getDefaultGame } from '@/data/popular'
   import { type StrategyId } from '@/data/site'
+  import {
+    type PickerCell as Cell,
+    getPickerCellId as cellId,
+    type PickerFinal as FinalCell,
+    getPickerChecks,
+    getPickerCounterpart,
+    getPickerFinals,
+    getPickerSearch,
+    getPickerTop,
+    toPickerCell as toCell,
+  } from '@/utils/picker'
   import { getScaleRange, getScaleTone, type ScaleTone } from '@/utils/scale'
-
-  interface Cell {
-    goalShare: number
-    id: string
-    tactic: StrategyId
-    target: string
-  }
-
-  interface FinalCell extends Cell {
-    ownShare?: number
-  }
 
   const props = withDefaults(
     defineProps<{
@@ -406,13 +402,7 @@
   const labGame = computed(() => selected.value)
   const primary = computed(() => getPrimary(labGame.value))
   /** The version the top 3 are checked in as well: the Spinarium original, or the recommended counterpart. */
-  const ownVersion = computed(() => {
-    const own = getOwnVersion(labGame.value)
-    if (own && own.id !== primary.value.id) {
-      return own
-    }
-    return labGame.value.versions.find((version) => version.id !== primary.value.id)
-  })
+  const ownVersion = computed(() => getPickerCounterpart(labGame.value))
   /** Where "try this strategy" leads: the game itself when Spinarium has it, otherwise its Spinarium version. */
   const ctaVersion = computed(() => (primary.value.path ? primary.value : getOwnVersion(labGame.value)))
   const canPlay = computed(() => canLinkGames.value && Boolean(ctaVersion.value?.path))
@@ -446,10 +436,6 @@
     },
   )
 
-  function cellId(tactic: StrategyId, target: string): string {
-    return `${tactic}|${target}`
-  }
-
   const shareRange = computed(() => getScaleRange(searchResults.value.map((result) => result.goalShare)))
 
   function again(): void {
@@ -465,18 +451,6 @@
     }
     const strength = Math.round(12 + (result.goalShare / top) * 22)
     return { background: `color-mix(in srgb, var(--scale) ${strength}%, transparent)` }
-  }
-
-  function plan(tactic: StrategyId, target: string, seed: number, sessions: number): LabPlan {
-    return {
-      budget: form.budget,
-      game: labGame.value.id,
-      goal: form.goal,
-      seed,
-      sessions,
-      strategy: tactic,
-      target,
-    }
   }
 
   function play(): void {
@@ -502,31 +476,15 @@
     searchResults.value = []
     finals.value = []
     phase.value = 'search'
-    const rtp = primary.value.rtp
-    const found = await search.run(
-      cells.value.map((cell) =>
-        toItem(cellId(cell.tactic, cell.target), cell.tactic, cell.target, rtp, LAB_SEED, SEARCH_SESSIONS),
-      ),
-      SEARCH_MS,
-    )
+    // The same steps as utils/picker.ts runPicker(), which prints this game's answer into /picker.
+    const game = labGame.value
+    const found = await search.run(getPickerSearch(game, form), SEARCH_MS)
     searchResults.value = found.map((result) => toCell(result))
-    const top = searchResults.value.toSorted((left, right) => right.goalShare - left.goalShare).slice(0, 3)
+    const top = getPickerTop(searchResults.value)
 
     phase.value = 'check'
-    const own = ownVersion.value
-    const checks = top.flatMap((cell) => [
-      toItem(`main:${cell.id}`, cell.tactic, cell.target, rtp, LAB_SEED + 1, FINAL_SESSIONS),
-      ...(own ? [toItem(`own:${cell.id}`, cell.tactic, cell.target, own.rtp, LAB_SEED + 1, FINAL_SESSIONS)] : []),
-    ])
-    const checked = await search.run(checks, CHECK_MS)
-    const share = (id: string): number | undefined => checked.find((result) => result.id === id)?.goalShare
-    finals.value = top
-      .map((cell) => ({
-        ...cell,
-        goalShare: share(`main:${cell.id}`) ?? cell.goalShare,
-        ownShare: own ? share(`own:${cell.id}`) : undefined,
-      }))
-      .toSorted((left, right) => right.goalShare - left.goalShare)
+    const checked = await search.run(getPickerChecks(game, form, top), CHECK_MS)
+    finals.value = getPickerFinals(game, top, checked)
     phase.value = 'done'
   }
 
@@ -540,22 +498,6 @@
       return
     }
     await start()
-  }
-
-  function toCell(result: SearchResult): Cell {
-    const [tactic, target] = result.id.split('|') as [StrategyId, string]
-    return { goalShare: result.goalShare, id: cellId(tactic, target), tactic, target }
-  }
-
-  function toItem(
-    id: string,
-    tactic: StrategyId,
-    target: string,
-    rtp: number,
-    seed: number,
-    sessions: number,
-  ): SearchItem {
-    return { config: getLabConfig(labGame.value, plan(tactic, target, seed, sessions), rtp), id }
   }
 
   watch(

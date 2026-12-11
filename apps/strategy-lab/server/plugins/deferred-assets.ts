@@ -66,7 +66,10 @@ function takeLink(tag: string, deferred: Deferred): boolean {
     deferred.prefetches.push([href, as])
   } else if (rel === 'preload' && as === 'fetch') {
     deferred.fetches.push(href)
-  } else if (rel === 'stylesheet' && href.startsWith('/_nuxt/')) {
+  } else if (rel === 'stylesheet' && href.startsWith('/_nuxt/') && !import.meta.dev) {
+    // In a build these are only the sheets of chunks that render later: the page's own styles are inline. The dev
+    // server links every component's styles instead, so deferring them there drew the first frame unstyled (the
+    // 1080 px hero poster made the phone page 1088 px wide) and misled checks of the dev site.
     deferred.css.push(href)
   } else {
     return false

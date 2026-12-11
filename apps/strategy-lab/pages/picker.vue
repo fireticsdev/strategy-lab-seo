@@ -5,7 +5,11 @@
       :lead="content.lead"
       :eyebrow="t('AI strategy')"
       :breadcrumbs="breadcrumbs"
-    />
+    >
+      <template #aside>
+        <LabToolAnswer tool="picker" />
+      </template>
+    </LabPageHead>
     <LabSection testid="picker-tool">
       <LabStrategyPicker
         :key="pickerKey"

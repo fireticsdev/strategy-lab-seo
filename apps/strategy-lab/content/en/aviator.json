@@ -1,14 +1,27 @@
 {
-  "title": "Aviator Strategy: AI Picks the Best Cash-Out and Tactic",
-  "description": "Aviator strategy picked by AI: every tactic with every cash-out tested on thousands of sessions, plus a chance calculator and the same plan in Aviaspin.",
-  "h1": "Aviator strategy: let the AI pick it",
-  "lead": "The AI tests Martingale, Fibonacci, D'Alembert and five more systems with cash-outs from ×1.5 to ×10 and shows the three that reach your goal most often.",
+  "title": "How Aviator Works: Cash-Out Odds, Calculator and Strategy",
+  "description": "How an Aviator round works and the odds of every cash-out at RTP 97%: ×2 comes up in 48.5% of rounds, ×10 in 9.7%. Odds calculator, full odds table and 8 strategies tested.",
+  "h1": "How Aviator works: the odds of every cash-out",
+  "lead": "The multiplier climbs from ×1 until the plane flies off at a point fixed before the round: cash out before that or lose the bet. At RTP 97% a round reaches ×2 in 48.5% of rounds and ×10 in 9.7%.",
   "sections": [
+    {
+      "heading": "How a round works",
+      "body": [
+        "The crash point of every round is fixed before the round starts, and provably fair lets you check it afterwards. The multiplier climbs until it reaches that point: cash out below it and the bet pays your multiplier, miss it and the bet is lost.",
+        "Rounds are independent. A run of low rounds does not make a high one more likely, and no app sees the next crash point: provably fair proves a round was fixed, not what the next one will be."
+      ]
+    },
     {
       "heading": "The odds of each cash-out",
       "body": [
-        "Aviator returns 97% to player (Spribe), so a round reaches ×M with chance 0.97 ÷ M: ×1.5 in 64.7% of rounds, ×2 in 48.5%, ×10 in 9.7%.",
-        "A low cash-out wins often and pays little; a high one pays more and wins less often. The strategy picker finds the combination of cash-out and betting system that fits your goal."
+        "Aviator returns 97% to player (Spribe), so a round reaches ×N with chance 0.97 ÷ N: ×1.5 in 64.7% of rounds, ×2 in 48.5%, ×10 in 9.7%. The odds table adds streaks: ×2 three rounds in a row comes up in 11.4% of tries, ×10 at least once in 10 rounds in 64%.",
+        "Every cash-out returns the same 97% on average: a low one wins often and pays little, a high one pays more and wins less often."
+      ]
+    },
+    {
+      "heading": "Aviator strategy: what a system changes",
+      "body": [
+        "A betting system changes the size of the next bet, not the odds of the round. Martingale reaches small goals often and loses the budget in a long losing run. The analysis plays each of 8 systems with each cash-out and shows how often it reaches your goal and how often it goes broke."
       ]
     },
     {
@@ -20,12 +33,20 @@
   ],
   "faq": [
     {
-      "question": "What is the best Aviator strategy?",
-      "answer": "Run the AI picker above with your budget and goal: it shows the three strategies that reach that goal most often."
+      "question": "How does Aviator work?",
+      "answer": "The multiplier climbs from ×1 until a crash point fixed before the round. Cash out before it and the bet pays your multiplier; miss it and the bet is lost. A round reaches ×N with chance 0.97 ÷ N."
     },
     {
       "question": "What is the chance to hit ×2 in Aviator?",
       "answer": "48.5%: the return to player, 97%, divided by 2."
+    },
+    {
+      "question": "When should I cash out in Aviator?",
+      "answer": "No cash-out changes the return: each one pays back 97% on average. ×1.5 wins 64.7% of rounds, ×2 48.5%, ×10 9.7%. Pick by the risk you accept; the analysis shows how each one ends over a session."
+    },
+    {
+      "question": "What is the best Aviator strategy?",
+      "answer": "Run the AI picker with your budget and goal: it shows the three strategies that reach that goal most often."
     },
     {
       "question": "Does Martingale work in Aviator?",

@@ -161,12 +161,17 @@
   },
   "ru": {
     "$game_index.ai_strateg_bb37": "AI-стратегия",
+    "$game_index.all_the_od_3686": "Все шансы в одной таблице",
     "$game_index.chance_cal_0388": "Калькулятор шансов",
     "$game_index.home_106a": "Главная",
+    "$game_index.mines_odds_f774": "Шансы Mines для каждого поля",
+    "$game_index.odds_and_s_d17e": "Шансы и стратегия",
+    "$game_index.odds_table_fb27": "Таблица шансов",
     "$game_index.one_round_4792": "Один раунд",
     "$game_index.pick_the_b_e3d8": "Выберите ставку, тактику и бюджет: лаборатория сыграет 10 000 сессий и сравнит версии игры.",
     "$game_index.predictor__dd96": "Предиктор %s",
     "$game_index.run_the_an_dfc0": "Запустить анализ",
+    "$game_index.s_odds_of__637a": "Шансы %s для каждого вывода",
     "$game_index.strategy_a_b150": "Анализ стратегии"
   },
   "se": {

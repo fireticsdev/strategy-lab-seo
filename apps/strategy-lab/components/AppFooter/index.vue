@@ -97,6 +97,7 @@
         { name: "D'Alembert", path: '/strategies/dalembert' },
         { name: t('Wagering calculator'), path: '/wagering-calculator' },
         { name: t('Methodology'), path: '/methodology' },
+        { isNew: true, name: t('Betting systems study'), path: '/research/betting-systems' },
       ],
       title: t('Tools'),
     },

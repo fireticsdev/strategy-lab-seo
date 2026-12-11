@@ -7,6 +7,21 @@ export function formatMoney(value: number, locale = 'en', currency = 'USD'): str
   }).format(value)
 }
 
+/**
+ * Money in a data table: cents as two digits ($2.50, not $2.5), a whole amount without them ($66). With `digits`,
+ * always that many ($1.00 in a column of cents).
+ */
+export function formatMoneyExact(value: number, locale = 'en', currency = 'USD', digits?: number): string {
+  const decimals = digits ?? (Math.abs(value - Math.round(value)) < 0.005 ? 0 : 2)
+
+  return new Intl.NumberFormat(locale, {
+    currency,
+    maximumFractionDigits: decimals,
+    minimumFractionDigits: decimals,
+    style: 'currency',
+  }).format(value)
+}
+
 export function formatNumber(value: number, locale = 'en', digits = 0): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value)
 }
@@ -15,12 +30,32 @@ export function formatPercent(value: number, locale = 'en', digits = 1): string 
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, style: 'percent' }).format(value)
 }
 
+/** A share with a fixed number of decimals (9.0%, not 9%), so a column of shares lines up. */
+export function formatPercentFixed(value: number, locale = 'en', digits = 1): string {
+  return new Intl.NumberFormat(locale, {
+    maximumFractionDigits: digits,
+    minimumFractionDigits: digits,
+    style: 'percent',
+  }).format(value)
+}
+
 export function formatSignedMoney(value: number, locale = 'en', currency = 'USD'): string {
   const money = formatMoney(Math.abs(value), locale, currency)
   if (value > 0) {
     return `+${money}`
   }
   return value < 0 ? `−${money}` : money
+}
+
+/** Decimals for a share in 0..1 so that a rare outcome (1 in 65,536) does not read as 0%: 1 above 10%, up to 4. */
+export function getPercentDigits(value: number): number {
+  if (value >= 0.1) {
+    return 1
+  }
+  if (value >= 0.01) {
+    return 2
+  }
+  return value >= 0.001 ? 3 : 4
 }
 
 export function sprintfTranslate(

@@ -1,0 +1,11 @@
+{
+  "ComponentsStudyResult.average_re_dfbd": "Average result",
+  "ComponentsStudyResult.expected_s_d5c9": "expected %s",
+  "ComponentsStudyResult.largest_be_0084": "Largest bet",
+  "ComponentsStudyResult.lost_per_s_37fd": "Lost per %s wagered",
+  "ComponentsStudyResult.lost_the_s_78e3": "Lost the %s",
+  "ComponentsStudyResult.reached_s_5cc2": "Reached %s",
+  "ComponentsStudyResult.short_afte_fb5e": "Short after %s rounds",
+  "ComponentsStudyResult.system_54b5": "System",
+  "ComponentsStudyResult.under_the__df8e": "Under the share: its 95% Wilson interval. Expected: −(1 − RTP) × the amount the system wagered on average, the result the house edge predicts."
+}

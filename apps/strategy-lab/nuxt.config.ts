@@ -42,6 +42,15 @@ const prerenderRoutes = Object.entries(contentIndex)
   .flatMap(([id, locales]) => locales.map((locale) => getLocalizedPath(id, locale)))
 const prerenderSet = new Set(prerenderRoutes)
 
+/**
+ * Data files prerendered next to the pages that read them: the systems study (server/routes/research) and the
+ * default answers of /picker and /analysis (server/routes/tool-answers.json.ts).
+ */
+const DATA_FILES = [
+  ...['.json', '.csv', '-roulette.svg', '-crash.svg'].map((suffix) => `/research/betting-systems${suffix}`),
+  '/tool-answers.json',
+]
+
 /** Old predictor landings merged into their game page, in every locale: a permanent redirect keeps any link. */
 const mergedPredictorRedirects = Object.fromEntries(
   MERGED_PREDICTOR_GAMES.flatMap((game) =>
@@ -130,11 +139,13 @@ export default defineNuxtConfig({
     i18nBundleModule,
     'nuxt-i18n-micro',
     '@brickflow/ui',
-    // Registered after nuxt-i18n-micro: its prerender:routes hook drops *.xml and *.txt as internal paths.
+    // Registered after nuxt-i18n-micro: its prerender:routes hook drops *.xml, *.txt, *.json and *.svg as internal
+    // paths. The data files are static on the deployed site, so their runs happen once, at build.
     (_options, nuxt) => {
       nuxt.hook('prerender:routes', ({ routes }) => {
-        routes.add('/sitemap.xml')
-        routes.add('/robots.txt')
+        for (const route of ['/sitemap.xml', '/robots.txt', ...DATA_FILES]) {
+          routes.add(route)
+        }
       })
     },
   ],

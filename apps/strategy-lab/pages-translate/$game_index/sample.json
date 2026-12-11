@@ -1,10 +1,15 @@
 {
   "$game_index.ai_strateg_bb37": "AI strategy",
+  "$game_index.all_the_od_3686": "All the odds in one table",
   "$game_index.chance_cal_0388": "Chance calculator",
   "$game_index.home_106a": "Home",
+  "$game_index.mines_odds_f774": "Mines odds for every board",
+  "$game_index.odds_and_s_d17e": "Odds and strategy",
+  "$game_index.odds_table_fb27": "Odds table",
   "$game_index.one_round_4792": "One round",
   "$game_index.pick_the_b_e3d8": "Pick the bet, the tactic and the budget: the lab plays 10,000 sessions and compares versions of the game.",
   "$game_index.predictor__dd96": "Predictor for %s",
   "$game_index.run_the_an_dfc0": "Run the analysis",
+  "$game_index.s_odds_of__637a": "%s odds of every cash-out",
   "$game_index.strategy_a_b150": "Strategy analysis"
 }

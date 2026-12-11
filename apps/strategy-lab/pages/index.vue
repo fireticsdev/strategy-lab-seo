@@ -239,21 +239,28 @@
   }
 
   /* The video fades out on every side, so it may overlap the space around it. On one column it lies under the
-     text as a dimmed background, so the heading stays readable. */
+     text as a dimmed background, so the heading stays readable. There its light (halo, turning rays, flare: about
+     twice the frame's width) is clipped at the screen edges: the box spans the whole row, the screen, with room
+     above and below for the light, and the stage of the video sits centred in it. The hero's overflow-x: clip
+     alone let the light widen the page where clip does not apply (Safari before 16, some WebKit builds with the
+     turning rays: 390 → 1088 px); hidden overflow works everywhere and only decoration is in this box. */
   .visual {
+    --glow-room: 240px;
+
     justify-self: end;
     max-width: 520px;
     margin-block: -72px -56px;
 
     @media (max-width: 1024px) {
       position: absolute;
-      top: -32px;
-      left: 50%;
-      width: min(100%, 520px);
+      top: calc(-32px - var(--glow-room));
+      left: 0;
+      overflow: hidden;
+      width: 100%;
       max-width: none;
       margin: 0;
+      padding-block: var(--glow-room);
       opacity: 0.45;
-      transform: translateX(-50%);
     }
   }
 

@@ -6,12 +6,15 @@ import { getLocaleOfPath, getPageIdOfPath } from '@/data/site'
 
 export interface Analytics {
   track: (payload: AnalyticsEvent) => void
-  /** track() at most once per visit (tab session) for this key on this page: the first real use of a tool. */
+  /** track() at most once per visit (tab session) for this key on this page in this language: the first real use of a
+   * tool. The locale is part of the key, so using the en page first does not hide the use of the same tool in ru. */
   trackOnce: (payload: AnalyticsEvent, key: string) => void
 }
 
 export type AnalyticsEvent =
   | { calculator: string; event: 'calculator_use' }
+  /** The embed code of a data study chart was copied; `chart` is the game of the chart. */
+  | { chart: string; event: 'research_embed_copy' }
   | { count: number; event: 'platform_compare' }
   | { event: 'daily_tops_open'; game: string }
   | { event: 'experiment_complete'; game: string; strategy: string; surface?: 'quick_tactic' }
@@ -39,7 +42,8 @@ export function useAnalytics(): Analytics {
       if (import.meta.server) {
         return
       }
-      const id = `${ONCE_PREFIX}:${payload.event}:${key}:${getPageContext().page_id}`
+      const { locale, page_id: pageId } = getPageContext()
+      const id = `${ONCE_PREFIX}:${payload.event}:${key}:${locale}:${pageId}`
       try {
         if (sessionStorage.getItem(id)) {
           return

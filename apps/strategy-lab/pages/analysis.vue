@@ -5,7 +5,11 @@
       :lead="content.lead"
       :eyebrow="t('Strategy analysis')"
       :breadcrumbs="breadcrumbs"
-    />
+    >
+      <template #aside>
+        <LabToolAnswer tool="analysis" />
+      </template>
+    </LabPageHead>
     <LabSection testid="analysis-tool">
       <LabAnalysisWidget
         :key="widgetKey"

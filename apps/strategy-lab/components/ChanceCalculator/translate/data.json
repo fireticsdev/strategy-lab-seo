@@ -536,6 +536,7 @@
     "ComponentsChanceCalculator.rounds_in__35b1": "Раундов подряд",
     "ComponentsChanceCalculator.rows_df34": "Ряды",
     "ComponentsChanceCalculator.s_a_55_boa_f297": "%s: поле 5×5 из 25 клеток, RTP %s. Шанс открыть k безопасных клеток подряд = C(25 − мины, k) ÷ C(25, k). Честная выплата = RTP ÷ шанс.",
+    "ComponentsChanceCalculator.s_model_at_10f9": "Модель %s при RTP %s: раунд доходит до ×N с шансом RTP ÷ N.",
     "ComponentsChanceCalculator.s_rounds_i_4343": "%s раунда подряд доходят",
     "ComponentsChanceCalculator.s_rows_4a79": "%s рядов",
     "ComponentsChanceCalculator.single_zer_89c8": "Один ноль, 37 лунок. Каждая ставка в среднем возвращает %s.",

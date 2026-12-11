@@ -7,19 +7,38 @@
       :breadcrumbs="breadcrumbs"
     >
       <template #aside>
-        <dl
-          class="lab-card"
-          :class="$style.facts"
-          data-testid="methodology-facts"
-        >
-          <div
-            v-for="item in facts"
-            :key="item.label"
+        <div :class="$style.aside">
+          <dl
+            class="lab-card"
+            :class="$style.facts"
+            data-testid="methodology-facts"
           >
-            <dt class="text-body-xs">{{ item.label }}</dt>
-            <dd class="text-title-md">{{ item.value }}</dd>
-          </div>
-        </dl>
+            <div
+              v-for="item in facts"
+              :key="item.label"
+            >
+              <dt class="text-body-xs">{{ item.label }}</dt>
+              <dd class="text-title-md">{{ item.value }}</dd>
+            </div>
+          </dl>
+          <NuxtLink
+            :to="localePath('/research/betting-systems')"
+            class="text-body-strong-sm"
+            :class="$style.study"
+            data-testid="methodology-study"
+          >
+            {{
+              t('Data study: %s betting systems × %s sessions', [
+                SYSTEMS_STUDY.strategies.length,
+                formatNumber(SYSTEMS_STUDY.sessions),
+              ])
+            }}
+            <BrickIcon
+              name="arrow-right"
+              class="size-4"
+            />
+          </NuxtLink>
+        </div>
       </template>
     </LabPageHead>
     <LabPageArticle :content="content" />
@@ -31,6 +50,7 @@
   // How the numbers are made: models, RTP sources, seed, session rules and tests. The facts beside the heading are
   // the constants the code runs with, so the page cannot drift from the simulator.
   import { LAB_ROUNDS, LAB_SEED, LAB_SESSIONS } from '@/data/lab'
+  import { SYSTEMS_STUDY } from '@/data/research'
 
   const { localePath, t } = useLocale()
   const { formatNumber } = useMarket()
@@ -51,6 +71,27 @@
 </script>
 
 <style module>
+  .aside {
+    display: grid;
+    gap: 16px;
+  }
+
+  /* The data study run with these constants, as a gold-marked link under them. */
+  .study {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-inline-start: 2px solid var(--lab-accent-line);
+    background: var(--lab-accent-soft);
+    color: var(--lab-text);
+  }
+
+  .study:hover {
+    color: var(--lab-accent);
+  }
+
   /* The constants of the simulator, one per line. */
   .facts {
     display: grid;

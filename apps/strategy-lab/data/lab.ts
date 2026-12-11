@@ -270,7 +270,13 @@ export const PREDICTOR_GAMES: LabGameId[] = ['aviator', 'mines']
  * Game pages whose first screen is the one-round chance calculator instead of the short strategy answer: the main
  * search intent there is the odds of a round (crash odds, mines probability, plinko probability per slot).
  */
-export const CALCULATOR_FIRST_GAMES: LabGameId[] = ['crash', 'mines', 'plinko']
+export const CALCULATOR_FIRST_GAMES: LabGameId[] = ['aviator', 'crash', 'mines', 'plinko']
+/**
+ * Game pages with the printable odds table under the analysis (`LabOddsTable`): every cash-out of a crash-type game,
+ * every Mines board. Added one game at a time, where people search for the exact answer and the model is the page
+ * game's own version (Plinko keeps its slot table in the calculator).
+ */
+export const ODDS_TABLE_GAMES: LabGameId[] = ['aviator', 'crash', 'mines']
 
 /** Predictor landings merged into the game page: their old URLs redirect there. */
 export const MERGED_PREDICTOR_GAMES: LabGameId[] = ['chicken-road', 'roulette']
@@ -292,6 +298,7 @@ export const LAB_PAGE_IDS: string[] = [
   'ai-predictor',
   'wagering-calculator',
   'methodology',
+  'research/betting-systems',
 ]
 
 export interface LabPlan {

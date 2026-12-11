@@ -1,6 +1,5 @@
 {
   "ComponentsChanceCalculator.a_dozen_pa_78b1": "A dozen, pays ×3",
-  "ComponentsChanceCalculator.a_round_re_c237": "A round reaches ×N with chance RTP ÷ N. RTP of %s: %s.",
   "ComponentsChanceCalculator.bars_how_o_cfd4": "Bars: how often the ball lands in each slot. A ball pays more than the stake in %s of drops.",
   "ComponentsChanceCalculator.cash_out_a_acae": "Cash out at, ×",
   "ComponentsChanceCalculator.chance_1ea2": "Chance",
@@ -23,6 +22,7 @@
   "ComponentsChanceCalculator.rounds_in__35b1": "Rounds in a row",
   "ComponentsChanceCalculator.rows_df34": "Rows",
   "ComponentsChanceCalculator.s_a_55_boa_f297": "%s: a 5×5 board of 25 tiles, RTP %s. Chance to open k safe tiles in a row = C(25 − mines, k) ÷ C(25, k). Fair payout = RTP ÷ chance.",
+  "ComponentsChanceCalculator.s_model_at_10f9": "%s model at RTP %s: a round reaches ×N with chance RTP ÷ N.",
   "ComponentsChanceCalculator.s_rounds_i_4343": "%s rounds in a row reach it",
   "ComponentsChanceCalculator.s_rows_4a79": "%s rows",
   "ComponentsChanceCalculator.single_zer_89c8": "Single zero, 37 pockets. Every bet returns %s of the stake on average.",

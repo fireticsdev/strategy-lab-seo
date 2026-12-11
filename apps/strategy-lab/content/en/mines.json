@@ -1,13 +1,20 @@
 {
-  "title": "Mines Probability Calculator and Strategy: Odds for Any Board",
-  "description": "Mines probability calculator for a 5×5 board: the chance to open any number of safe tiles with 1 to 24 mines and the fair payout. Then the AI tests every tactic.",
-  "h1": "Mines odds calculator and strategy",
+  "title": "Mines Probability Calculator, Odds Chart and Strategy",
+  "description": "Mines probability calculator and odds chart for a 5×5 board: the chance to open safe tiles with 1 to 24 mines and the fair payout at RTP 97%. Then the AI tests every tactic.",
+  "h1": "Mines odds calculator, chart and strategy",
   "lead": "Pick the mines and the tiles to open: with 3 mines, five safe tiles in a row come up in 49.6% of rounds. Then the AI tests every betting system on four boards and shows the three strategies that reach your goal most often.",
   "sections": [
     {
       "heading": "The chance to open safe tiles",
       "body": [
         "A 5×5 board has 25 tiles. With 3 mines two safe tiles in a row come up in 77% of rounds, five in 49.6%. The payout is the return to player divided by that chance."
+      ]
+    },
+    {
+      "heading": "The odds chart of every board",
+      "body": [
+        "The odds table on this page gives the boards at once: 1, 3, 5, 10 and 20 mines against 1 to 24 opened tiles, with the fair payout at RTP 97% under each chance. It is a model of the rules, not the paytable of a casino.",
+        "3 mines and 10 tiles is the same chance as 10 mines and 3 tiles, 19.8%: the formula does not change when mines and opened tiles swap places."
       ]
     },
     {
@@ -25,6 +32,10 @@
     {
       "question": "How many tiles should I open?",
       "answer": "Fewer tiles win more often and pay less. The odds calculator shows the exact chance for any board."
+    },
+    {
+      "question": "How many mines should I pick?",
+      "answer": "Every board returns the same 97% on average. More mines pay more for each tile and end the round sooner: five safe tiles come up in 80% of rounds with 1 mine and in 29.2% with 5 mines."
     }
   ]
 }

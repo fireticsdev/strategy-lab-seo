@@ -1,0 +1,70 @@
+{
+  "title": "8 Betting Systems Tested in 10,000 Sessions: Who Turns $100 into $150?",
+  "description": "Martingale, Fibonacci, Labouchère and five more systems, 10,000 seeded sessions each on roulette and a crash game. Who reaches $150, who loses $100. Free data.",
+  "h1": "8 betting systems × 10,000 sessions: who turns $100 into $150?",
+  "lead": "Martingale, Fibonacci, D'Alembert, Labouchère, Paroli, Oscar's Grind, 1-3-2-6 and flat betting got the same $100, the same $1 base bet and the same goal: stop at $150. Each played 10,000 sessions on European roulette and 10,000 on a crash game, with a fixed seed anyone can rerun.",
+  "sections": [
+    {
+      "heading": "How the test was run",
+      "body": [
+        "Every session starts with $100 and a $1 base bet. It ends when the balance reaches $150, when it can no longer cover the $1 bet (counted as losing the $100), or after 200 rounds.",
+        "European roulette: a bet on red pays ×2 and wins 18 of 37 spins, RTP 97.3%, with a $500 table limit. Crash game: a cash-out at ×2 every round; a round reaches ×2 with chance RTP ÷ 2, at RTP 99%.",
+        "When a system asks for more than the balance or the table limit, the bet is cut to that amount. The random numbers come from a seeded generator (xoshiro128**), seed 20261211: the same settings give the same table to the cent."
+      ]
+    },
+    {
+      "heading": "The eight systems",
+      "body": [
+        "Martingale doubles the bet after a loss and returns to $1 after a win. Fibonacci moves one step up the sequence 1, 1, 2, 3, 5, 8… after a loss and two steps back after a win. D'Alembert adds $1 after a loss and takes $1 off after a win.",
+        "Labouchère starts from the line 1-2-3-4 and bets the first plus the last number: a win crosses them out, a loss adds the bet to the end of the line. Oscar's Grind raises the bet by $1 only after a win and aims for +$1 per cycle.",
+        "Paroli doubles after a win and returns to $1 after three wins in a row or any loss. 1-3-2-6 bets 1, 3, 2, then 6 units through a run of wins and restarts after a loss. Flat betting stakes $1 every round."
+      ]
+    },
+    {
+      "heading": "Why the average loss stays the same",
+      "body": [
+        "Every bet loses the house edge on average: 2.7% of the amount on European roulette, 1% on a crash game at RTP 99%. A system decides how much to bet and when; it cannot change the edge of a single bet.",
+        "So the average result of a system is close to minus the edge times the amount it wagered, and the loss per $100 wagered sits near the edge for all eight. The table prints that expected value next to the simulated one."
+      ]
+    },
+    {
+      "heading": "What a system does change",
+      "body": [
+        "It changes how the result is spread. Systems that raise the bet after a loss trade many small wins for a rare large loss: they reach the goal often and lose the whole budget in the other sessions.",
+        "Systems that raise only after a win risk little per round: they rarely lose the budget within 200 rounds and rarely reach the goal. Flat betting stakes the least in total, so on average it loses the least money; at $1 a round it needs 125 wins out of 200 to gain $50."
+      ]
+    },
+    {
+      "heading": "Limits of the study",
+      "body": [
+        "These are models of the game rules, with one goal, one round limit and one base bet. A longer session, another goal or another table limit moves the shares of sessions; it does not move the edge.",
+        "To test your own budget, goal, bet and game, run the strategy analysis: it plays 10,000 sessions of any system on any game of the catalogue."
+      ]
+    },
+    {
+      "heading": "Reuse and citation",
+      "body": [
+        "The chart, the CSV and the JSON are free to reuse with a link to this page (CC BY 4.0). Cite as: ProbaFrame, 8 betting systems × 10,000 sessions, December 2026.",
+        "A new run with other settings will get its own date; this table stays as published."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best betting system for roulette?",
+      "answer": "None changes the house edge: every system lost about the same share of what it wagered. If the aim is to reach a target before the budget runs out, the systems that raise after a loss get there most often and lose everything in the remaining sessions; the table shows how often."
+    },
+    {
+      "question": "Does the Martingale system work?",
+      "answer": "It reaches a small target often, because one win recovers every loss before it. A long losing run costs the whole budget, and on average Martingale lost money like the other seven systems."
+    },
+    {
+      "question": "Why compare roulette with a crash game?",
+      "answer": "Both have a fixed chance per round, so the same system can play both. The crash game in the study returns 99% instead of 97.3%, which shows what changes when only the edge changes."
+    },
+    {
+      "question": "Can I rerun the study?",
+      "answer": "Yes. The settings, the seed and the engine are fixed, and the JSON file holds the full settings. The strategy analysis runs the same systems with your own budget, goal and game."
+    }
+  ]
+}

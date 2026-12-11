@@ -26,7 +26,7 @@
       "heading": "Sessions, seed and confidence",
       "body": [
         "A session starts with a budget of 100 units, one unit being 1% of your budget, and a base bet of one unit. It stops at the goal (+50% or +100%), when the budget is gone, or after 200 rounds.",
-        "The analysis plays 10,000 sessions. The numbers printed in the page HTML use 4,000 sessions with the same seed, 20261209. The AI strategy picker screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor plays the next 10 rounds 10,000 times for every strategy and bet.",
+        "The analysis plays 10,000 sessions. The short answer printed in the HTML of a game page uses 4,000 sessions with the same seed, 20261209; the short answers of the picker and the analysis pages are the tools' own runs with their default form, so pressing the button gives the same numbers. The AI strategy picker screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor plays the next 10 rounds 10,000 times for every strategy and bet.",
         "The random numbers come from a seeded generator (xoshiro128**): the same seed gives the same rounds, so any run can be repeated. The analysis shows a 95% Wilson interval next to its shares of sessions."
       ]
     },

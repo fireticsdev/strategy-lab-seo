@@ -145,6 +145,7 @@
   },
   "ru": {
     "methodology.95_wilson_c4dc": "95%, Уилсон",
+    "methodology.data_study_5db7": "Исследование: %s систем ставок × %s сессий",
     "methodology.default_se_d440": "Seed по умолчанию",
     "methodology.home_106a": "Главная",
     "methodology.interval_o_7ba6": "Интервал доли",

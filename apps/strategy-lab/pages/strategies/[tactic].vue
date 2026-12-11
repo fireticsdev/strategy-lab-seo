@@ -12,6 +12,24 @@
       testid="tactic-steps"
     >
       <LabTacticGuide :tactic="tactic" />
+      <NuxtLink
+        :to="localePath('/research/betting-systems')"
+        class="text-body-strong-sm"
+        :class="$style.study"
+        data-testid="tactic-study"
+      >
+        {{
+          t('How %s did against %s other systems in %s sessions', [
+            labels.strategy(tactic),
+            SYSTEMS_STUDY.strategies.length - 1,
+            formatNumber(SYSTEMS_STUDY.sessions),
+          ])
+        }}
+        <BrickIcon
+          name="arrow-right"
+          class="size-4"
+        />
+      </NuxtLink>
     </LabSection>
     <LabMoreTools
       exclude="strategies"
@@ -23,6 +41,7 @@
 
 <script setup lang="ts">
   import { TACTIC_PAGES } from '@/data/lab'
+  import { SYSTEMS_STUDY } from '@/data/research'
   import { type StrategyId } from '@/data/site'
 
   definePageMeta({
@@ -33,6 +52,7 @@
   const route = useRoute()
   const { localePath, t } = useLocale()
   const labels = useLabels()
+  const { formatNumber } = useMarket()
   const tactic = String(route.params.tactic) as StrategyId
   const id = `strategies/${tactic}`
   const content = await usePageContent(id)
@@ -57,3 +77,19 @@
     ],
   })
 </script>
+
+<style module>
+  /* The data study where this strategy played against the other seven. */
+  .study {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--lab-accent);
+  }
+
+  .study:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

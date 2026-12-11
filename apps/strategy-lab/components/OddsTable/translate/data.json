@@ -1,0 +1,14 @@
+{
+  "ru": {
+    "ComponentsOddsTable.1_in_s_ed35": "1 из %s",
+    "ComponentsOddsTable.at_least_o_3553": "Хотя бы раз за %s раундов",
+    "ComponentsOddsTable.cash_out_84f5": "Вывод",
+    "ComponentsOddsTable.chance_to__5512": "Шанс дойти до каждого вывода в модели %s при RTP %s. Один раунд: RTP ÷ N. Раунды независимы, поэтому шанс серии перемножается.",
+    "ComponentsOddsTable.chance_to__6329": "Шанс открыть безопасные клетки подряд на поле 5×5, под ним — честная выплата при RTP %s: RTP ÷ шанс. Это модель правил, а не таблица выплат казино.",
+    "ComponentsOddsTable.mines_on_t_dbf7": "Мин на поле",
+    "ComponentsOddsTable.one_round__fc6e": "Один раунд в %s, RTP %s",
+    "ComponentsOddsTable.one_round_4792": "Один раунд",
+    "ComponentsOddsTable.s_rounds_i_66ad": "%s раунда подряд",
+    "ComponentsOddsTable.tiles_open_b663": "Открыто клеток"
+  }
+}

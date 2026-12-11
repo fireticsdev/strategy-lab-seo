@@ -1,0 +1,13 @@
+{
+  "ru": {
+    "ComponentsStudyResult.average_re_dfbd": "Средний результат",
+    "ComponentsStudyResult.expected_s_d5c9": "ожидание %s",
+    "ComponentsStudyResult.largest_be_0084": "Самая крупная ставка",
+    "ComponentsStudyResult.lost_per_s_37fd": "Потеря на %s ставок",
+    "ComponentsStudyResult.lost_the_s_78e3": "Потеряли %s",
+    "ComponentsStudyResult.reached_s_5cc2": "Дошли до %s",
+    "ComponentsStudyResult.short_afte_fb5e": "Не дошли за %s раундов",
+    "ComponentsStudyResult.system_54b5": "Система",
+    "ComponentsStudyResult.under_the__df8e": "Под долей — её 95% интервал Уилсона. Ожидание: −(1 − RTP) × средняя сумма ставок системы, результат, который предсказывает преимущество казино."
+  }
+}

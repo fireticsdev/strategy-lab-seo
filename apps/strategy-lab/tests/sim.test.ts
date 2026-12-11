@@ -35,6 +35,14 @@ import { drawRounds } from '../utils/sim/rounds'
 import { createSimulation, replaySessions, runSimulation, type SimulationConfig } from '../utils/sim/run'
 import { createSlotModel } from '../utils/sim/slot'
 import { getGoalShare, getWilsonInterval } from '../utils/sim/stats'
+import {
+  CASHOUT_TABLE_MULTIPLIERS,
+  getCashoutTable,
+  getMinesTable,
+  MINES_TABLE_MINES,
+  MINES_TABLE_TILES,
+  type MinesCell,
+} from '../utils/sim/tables'
 import { getRoundView } from '../utils/view'
 
 const ROUNDS = 1_000_000
@@ -583,5 +591,41 @@ describe('daily conditions', () => {
   it('counts down to the next UTC midnight', () => {
     expect(getMsToNextDay(new Date(Date.UTC(2026, 11, 9, 23, 59, 59)))).toBe(1000)
     expect(getMsToNextDay(new Date(Date.UTC(2026, 11, 9)))).toBe(86_400_000)
+  })
+})
+
+describe('odds tables', () => {
+  it('cash-out rows are RTP ÷ N per round, its cube for three in a row and 1 − (1 − p)^10 over ten rounds', () => {
+    const rows = getCashoutTable(0.97)
+    expect(rows.map((row) => row.multiplier)).toEqual([...CASHOUT_TABLE_MULTIPLIERS])
+    const double = rows.find((row) => row.multiplier === 2)
+    expect(double?.chance).toBeCloseTo(0.485, 10)
+    expect(double?.streak).toBeCloseTo(0.485 ** 3, 10)
+    expect(double?.inWindow).toBeCloseTo(1 - 0.515 ** 10, 10)
+    expect(rows.find((row) => row.multiplier === 10)?.chance).toBeCloseTo(0.097, 10)
+    // A higher RTP raises every chance in the same proportion (Crash 99% against Aviator 97%).
+    expect(getCashoutTable(0.99)[3]?.chance).toBeCloseTo(0.495, 10)
+  })
+
+  it('mines cells are the hypergeometric chance C(25 − m, k) ÷ C(25, k) and the fair payout RTP ÷ chance', () => {
+    const table = getMinesTable(0.97)
+    expect(table.map((row) => row.tiles)).toEqual([...MINES_TABLE_TILES])
+    const cell = (tiles: number, mines: number): MinesCell | undefined =>
+      table.find((row) => row.tiles === tiles)?.cells[MINES_TABLE_MINES.indexOf(mines as never)]
+    // 3 mines, 5 tiles: C(22, 5) ÷ C(25, 5) = 26,334 ÷ 53,130.
+    expect(cell(5, 3)?.chance).toBeCloseTo(26_334 / 53_130, 12)
+    expect(cell(5, 3)?.payout).toBeCloseTo(0.97 / (26_334 / 53_130), 10)
+    // 1 mine, 24 tiles: only the board where the mine is the last tile, 1 in 25.
+    expect(cell(24, 1)?.chance).toBeCloseTo(1 / 25, 12)
+    // One tile past 20 mines: 5 safe tiles of 25.
+    expect(cell(1, 20)?.chance).toBeCloseTo(0.2, 12)
+    // More tiles than safe ones: no cell.
+    expect(cell(6, 20)).toBeUndefined()
+    expect(cell(24, 3)).toBeUndefined()
+    // Chances fall as more tiles are opened, in every column.
+    for (const index of MINES_TABLE_MINES.keys()) {
+      const column = table.map((row) => row.cells[index]?.chance).filter((value) => value !== undefined)
+      expect(column).toEqual([...column].sort((left, right) => right - left))
+    }
   })
 })

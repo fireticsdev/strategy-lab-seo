@@ -1,0 +1,10 @@
+{
+  "ru": {
+    "ComponentsToolAnswer.of_s_syste_4040": "Из %s систем на тех же раундах чаще всех до цели доходит %s: %s.",
+    "ComponentsToolAnswer.s_on_s_wit_5f25": "%s в %s, ставка %s, бюджет %s, цель %s: %s из 100 сессий доходят до цели, %s теряют все фишки.",
+    "ComponentsToolAnswer.s_sessions_6f1c": "%s сессий на стратегию в поиске, %s в финальной проверке · RTP %s · seed %s",
+    "ComponentsToolAnswer.s_simulate_8535": "%s симулированных сессий · RTP %s · seed %s",
+    "ComponentsToolAnswer.short_answ_4b06": "Короткий ответ",
+    "ComponentsToolAnswer.the_ai_pic_baad": "Выбор AI для %s, бюджет %s, цель %s: %s со ставкой %s доходит до цели в %s из 100 сессий."
+  }
+}

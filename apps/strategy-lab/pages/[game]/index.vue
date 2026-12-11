@@ -4,7 +4,7 @@
       :title="content.h1"
       :lead="content.lead"
       :cover="game.cover"
-      :eyebrow="t('AI strategy')"
+      :eyebrow="isCalculatorFirst ? t('Odds and strategy') : t('AI strategy')"
       :breadcrumbs="breadcrumbs"
     >
       <template #actions>
@@ -49,6 +49,19 @@
             {{ t('Chance calculator') }}
           </span>
           <LabChanceCalculator :game="gameId" />
+          <a
+            v-if="hasOddsTable"
+            href="#odds"
+            class="text-body-strong-xs"
+            :class="$style.more"
+            data-testid="game-odds-link"
+          >
+            {{ t('All the odds in one table') }}
+            <BrickIcon
+              name="chevron-down"
+              class="size-3.5"
+            />
+          </a>
         </div>
         <LabQuickAnswer
           v-else
@@ -79,6 +92,16 @@
       />
     </LabSection>
     <LabSection
+      v-if="hasOddsTable"
+      id="odds"
+      class="scroll-mt-24"
+      :eyebrow="t('Odds table')"
+      :title="gameId === 'mines' ? t('Mines odds for every board') : t('%s odds of every cash-out', [game.title])"
+      testid="game-odds"
+    >
+      <LabOddsTable :game="gameId" />
+    </LabSection>
+    <LabSection
       v-if="!isCalculatorFirst"
       band
       :eyebrow="t('One round')"
@@ -97,7 +120,14 @@
 
 <script setup lang="ts">
   import { getPredictorGame } from '@/data/catalog'
-  import { CALCULATOR_FIRST_GAMES, getLabGame, LAB_GAME_IDS, type LabGameId, PREDICTOR_GAMES } from '@/data/lab'
+  import {
+    CALCULATOR_FIRST_GAMES,
+    getLabGame,
+    LAB_GAME_IDS,
+    type LabGameId,
+    ODDS_TABLE_GAMES,
+    PREDICTOR_GAMES,
+  } from '@/data/lab'
 
   definePageMeta({
     key: (route) => route.path,
@@ -116,6 +146,7 @@
   const content = await usePageContent(game.id)
   // Odds pages open with the calculator; the short strategy answer then leads the analysis section.
   const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId)
+  const hasOddsTable = ODDS_TABLE_GAMES.includes(gameId)
   // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
   // own predictor landing when it has one, else the hub opened on that Original.
   const original = getPredictorGame(game.id)
@@ -161,6 +192,15 @@
     @media (max-width: 600px) {
       padding: 16px;
     }
+  }
+
+  /* A plain link down to the odds table of the page. */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 6px;
+    color: var(--lab-accent);
   }
 
   .eyebrow {

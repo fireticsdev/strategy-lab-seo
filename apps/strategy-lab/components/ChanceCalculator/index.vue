@@ -22,7 +22,7 @@
         :label="t('Rounds in a row')"
         :min="1"
         :max="50"
-        :step="1"
+        integer
         testid="chance-streak"
       />
     </div>
@@ -35,15 +35,15 @@
         :label="t('Mines on the board')"
         :min="1"
         :max="24"
-        :step="1"
+        integer
         testid="chance-mines"
       />
       <LabNumberField
         v-model="tiles"
         :label="t('Tiles to open')"
         :min="1"
-        :max="24"
-        :step="1"
+        :max="25 - mines"
+        integer
         testid="chance-tiles"
       />
     </div>
@@ -155,6 +155,7 @@
   // goes left or right with equal chance at each peg; the payouts are the model table (getPlinkoTable) scaled to the
   // page game's RTP, not the paytable of a specific game, and the text says so.
   import { getPrimary, LAB_GAMES, type LabGameId } from '@/data/lab'
+  import { getPercentDigits } from '@/utils/format'
   import { drawProbability } from '@/utils/sim/draw'
   import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
 
@@ -181,6 +182,10 @@
   const tiles = ref(5)
   const risk = ref<PlinkoRisk>('medium')
   const rows = ref<PlinkoRows>(12)
+  // Only the safe tiles can be opened: more mines lower the most tiles to open.
+  watch(mines, (value) => {
+    tiles.value = Math.min(tiles.value, 25 - value)
+  })
   const rowOptions = computed(() =>
     ([8, 12, 16] as const).map((value) => ({ label: t('%s rows', [value]), value })),
   )
@@ -211,18 +216,31 @@
       case 'roulette':
         return t('Single zero, 37 pockets. Every bet returns %s of the stake on average.', [formatPercent(rtp, 1)])
       default:
-        return t('A round reaches ×N with chance RTP ÷ N. RTP of %s: %s.', [game.title, formatPercent(rtp, 1)])
+        // The model is named with its RTP in the tool itself: the chance is exact for this model, not every crash game.
+        return t('%s model at RTP %s: a round reaches ×N with chance RTP ÷ N.', [
+          getPrimary(game).title,
+          formatPercent(rtp, 1),
+        ])
     }
   })
 
   const results = computed(() => {
     if (mode.value === 'mines') {
-      const valid = mines.value >= 1 && mines.value <= 24 && tiles.value >= 1 && tiles.value <= 25 - mines.value
+      // Counts are whole numbers: the hypergeometric chance has no meaning for 2.5 mines.
+      const valid =
+        Number.isInteger(mines.value) &&
+        Number.isInteger(tiles.value) &&
+        mines.value >= 1 &&
+        mines.value <= 24 &&
+        tiles.value >= 1 &&
+        tiles.value <= 25 - mines.value
       const chance = valid ? drawProbability(25, mines.value, tiles.value, 0) : 0
+      // 3 tiles past 22 mines is 1 in 2,300: enough decimals that it reads 0.0435% and 99.9565%, not 0% and 100%.
+      const digits = getPercentDigits(Math.min(chance, 1 - chance))
       return [
-        { label: t('Chance to open them all'), value: valid ? formatPercent(chance, 1) : '—' },
+        { label: t('Chance to open them all'), value: valid ? formatPercent(chance, digits) : '—' },
         { label: t('Fair payout at this RTP'), value: valid ? `×${formatNumber(rtp / chance, 2)}` : '—' },
-        { label: t('Hit a mine on the way'), value: valid ? formatPercent(1 - chance, 1) : '—' },
+        { label: t('Hit a mine on the way'), value: valid ? formatPercent(1 - chance, digits) : '—' },
       ]
     }
     if (mode.value === 'roulette') {
@@ -232,13 +250,18 @@
         { label: t('One number, pays ×36'), value: formatPercent(1 / 37, 1) },
       ]
     }
-    const valid = multiplier.value >= 1.01 && multiplier.value <= 1000 && streak.value >= 1 && streak.value <= 50
+    const valid =
+      multiplier.value >= 1.01 &&
+      multiplier.value <= 1000 &&
+      Number.isInteger(streak.value) &&
+      streak.value >= 1 &&
+      streak.value <= 50
     const chance = valid ? getCashoutChance(multiplier.value, rtp) : 0
     return [
       { label: t('One round reaches it'), value: valid ? formatPercent(chance, 1) : '—' },
       {
-        label: t('%s rounds in a row reach it', [Math.round(streak.value)]),
-        value: valid ? formatPercent(chance ** Math.round(streak.value), 2) : '—',
+        label: t('%s rounds in a row reach it', [streak.value]),
+        value: valid ? formatPercent(chance ** streak.value, 2) : '—',
       },
       { label: t('Returned per 100 staked'), value: formatNumber(rtp * 100, 1) },
     ]
@@ -261,17 +284,6 @@
       0,
     ),
   )
-
-  /** Enough decimals that the rarest slot (1 in 65,536 on 16 rows) does not read as 0%. */
-  function getPercentDigits(value: number): number {
-    if (value >= 0.1) {
-      return 1
-    }
-    if (value >= 0.01) {
-      return 2
-    }
-    return value >= 0.001 ? 3 : 4
-  }
 
   const predictorNote = computed(() =>
     t('The same chance holds for every round: the base the AI predictor and strategy picker work from.'),

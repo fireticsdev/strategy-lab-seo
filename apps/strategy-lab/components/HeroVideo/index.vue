@@ -4,61 +4,64 @@
     :class="$style.root"
     aria-hidden="true"
   >
-    <!-- The light of the scene spills out of the frame: a gold halo reaching under the heading, slow rays, a flare
-         across the chip and sparks drifting up. One colour, gold, as everywhere on the site. -->
-    <i :class="$style.halo"></i>
-    <i :class="$style.rays"></i>
-    <i :class="$style.flare"></i>
-    <div :class="$style.frame">
-      <!-- The poster is an image under the video, not its poster attribute, so phones get the 720 px file. The video
+    <!-- The stage is the square of the video; its light spills out of the frame: a gold halo reaching under the
+         heading, slow rays, a flare across the chip and sparks drifting up. One colour, gold, as everywhere on the
+         site. The root around the stage is where the page may clip that light (the screen edges on one column). -->
+    <div :class="$style.stage">
+      <i :class="$style.halo"></i>
+      <i :class="$style.rays"></i>
+      <i :class="$style.flare"></i>
+      <div :class="$style.frame">
+        <!-- The poster is an image under the video, not its poster attribute, so phones get the 720 px file. The video
            has no poster: it stays transparent until its first frame, the same picture, covers the image. -->
-      <img
-        :class="$style.poster"
-        :src="POSTER"
-        :srcset="POSTER_SRCSET"
-        :sizes="POSTER_SIZES"
-        alt=""
-        width="1080"
-        height="1080"
-        fetchpriority="high"
-      />
-      <video
-        ref="videoRef"
-        :class="$style.video"
-        muted
-        loop
-        playsinline
-        disablePictureInPicture
-        preload="none"
-        data-testid="hero-video"
-      >
-        <source
-          :src="`${MEDIA}/hero-720.webm`"
-          type="video/webm"
-          media="(max-width: 1024px)"
+        <img
+          :class="$style.poster"
+          :src="POSTER"
+          :srcset="POSTER_SRCSET"
+          :sizes="POSTER_SIZES"
+          alt=""
+          width="1080"
+          height="1080"
+          fetchpriority="high"
         />
-        <source
-          :src="`${MEDIA}/hero-720.mp4`"
-          type="video/mp4"
-          media="(max-width: 1024px)"
-        />
-        <source
-          :src="`${MEDIA}/hero.webm`"
-          type="video/webm"
-        />
-        <source
-          :src="`${MEDIA}/hero.mp4`"
-          type="video/mp4"
-        />
-      </video>
+        <video
+          ref="videoRef"
+          :class="$style.video"
+          muted
+          loop
+          playsinline
+          disablePictureInPicture
+          preload="none"
+          data-testid="hero-video"
+        >
+          <source
+            :src="`${MEDIA}/hero-720.webm`"
+            type="video/webm"
+            media="(max-width: 1024px)"
+          />
+          <source
+            :src="`${MEDIA}/hero-720.mp4`"
+            type="video/mp4"
+            media="(max-width: 1024px)"
+          />
+          <source
+            :src="`${MEDIA}/hero.webm`"
+            type="video/webm"
+          />
+          <source
+            :src="`${MEDIA}/hero.mp4`"
+            type="video/mp4"
+          />
+        </video>
+      </div>
+      <span :class="$style.sparks">
+        <i
+          v-for="spark in SPARKS"
+          :key="spark.id"
+          :style="spark.style"
+        ></i>
+      </span>
     </div>
-    <span :class="$style.sparks">
-      <i
-        v-for="spark in SPARKS"
-        :key="spark.id"
-        :style="spark.style"
-      ></i>
-    </span>
   </div>
 </template>
 
@@ -174,12 +177,20 @@
 </script>
 
 <style module>
-  /* The frame of the video fades into the page on every side; the light around it is not clipped. */
+  /* The root holds the stage; the page places it and may clip the light there. */
   .root {
     position: relative;
     width: 100%;
-    aspect-ratio: 1;
     pointer-events: none;
+  }
+
+  /* The square of the video, at most 520 px and centred in the root. The frame fades into the page on every side;
+     the light around it is not clipped here. */
+  .stage {
+    position: relative;
+    width: min(100%, 520px);
+    margin-inline: auto;
+    aspect-ratio: 1;
     isolation: isolate;
   }
 
