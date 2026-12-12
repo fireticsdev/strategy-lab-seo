@@ -168,6 +168,15 @@ export default defineNuxtConfig({
   // keep their names across builds, so browsers reuse them for a day and refresh them in the background for a week.
   routeRules: {
     '/**': { swr: 3600 },
+    // Cloudflare keeps files without a cache header for hours: a changed robots.txt or sitemap must show within minutes.
+    ...Object.fromEntries(
+      ['/robots.txt', '/sitemap.xml'].map((path) => [
+        path,
+        { headers: { 'cache-control': 'public, max-age=300' } },
+      ]),
+    ),
+    // The visitor's own country (server/api/country.get.ts): a cached answer would give everyone the first one.
+    '/api/country': { cache: false, headers: { 'cache-control': 'private, no-store' } },
     ...mergedPredictorRedirects,
     ...Object.fromEntries(
       ['/art/**', '/data/**', '/fonts/**', '/icon/**', '/media/**'].map((path) => [
@@ -183,11 +192,12 @@ export default defineNuxtConfig({
     indexNowKey: process.env.NUXT_INDEX_NOW_KEY ?? '',
     public: {
       contentLocales: contentIndex,
+      /** GA4 measurement ID (G-…), used only when there is no GTM container: with one, GA4 is a tag inside it. */
+      ga4Id: process.env.NUXT_PUBLIC_GA4_ID ?? '',
       gtmId: process.env.NUXT_PUBLIC_GTM_ID ?? '',
       indexing: isIndexing,
       siteName: SITE_NAME,
       siteUrl,
-      spinariumApiUrl: process.env.NUXT_PUBLIC_SPINARIUM_API_URL || 'https://api.spinarium5.com',
       spinariumUrl: process.env.NUXT_PUBLIC_SPINARIUM_URL || 'https://spinarium5.com',
     },
   },

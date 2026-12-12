@@ -17,9 +17,9 @@ Environment (all names with examples in `.env.example`):
 | --- | --- |
 | `NUXT_PUBLIC_SITE_URL` | Final `https://` origin: canonical, hreflang, sitemap; any other host is redirected to it (301) |
 | `NUXT_PUBLIC_INDEXING` | `true` only on the release domain. Otherwise every page is `noindex`, robots.txt says `Disallow: /` and responses carry `X-Robots-Tag` |
-| `NUXT_PUBLIC_GTM_ID` | Google Tag Manager container for GA4 |
+| `NUXT_PUBLIC_GTM_ID` | Google Tag Manager container (GA4 is a tag inside it). Loads after the first frame |
+| `NUXT_PUBLIC_GA4_ID` | GA4 measurement ID, used only without a GTM container: page views and every site event go straight to GA4 |
 | `NUXT_PUBLIC_SPINARIUM_URL` | Casino host for outbound links (default `https://spinarium5.com`) |
-| `NUXT_PUBLIC_SPINARIUM_API_URL` | Country API for the currency and market (default `https://api.spinarium5.com`) |
 | `NUXT_GOOGLE_SITE_VERIFICATION`, `NUXT_BING_SITE_VERIFICATION`, `NUXT_YANDEX_VERIFICATION` | Ownership meta tags for Search Console, Bing Webmaster Tools, Yandex Webmaster |
 | `NUXT_INDEX_NOW_KEY` | IndexNow key, served at `/<key>.txt` |
 

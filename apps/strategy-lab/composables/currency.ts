@@ -1,6 +1,6 @@
-// Display currency. Simulations always run in USD; this converts what is shown and typed. Detection follows
-// xray-front: a manual choice is kept and wins; otherwise ask Spinarium which currency fits the visitor's country
-// (country_currency/map) and, if that request is blocked, fall back to the region of the browser language.
+// Display currency. Simulations always run in USD; this converts what is shown and typed. A manual choice is kept and
+// wins; otherwise the currency of the visitor's country (/api/country, from Cloudflare), then of the region of the
+// browser language.
 import { CURRENCIES, type CurrencyInfo, DEFAULT_CURRENCY, REGION_CURRENCY } from '@/data/currencies'
 import { formatMoney, formatSignedMoney, toNiceAmount, toRoundAmount } from '@/utils/format'
 
@@ -27,7 +27,6 @@ const DETECT_TIMEOUT_MS = 3000
 const STORAGE_KEY = 'strategy-lab:currency'
 
 export function useCurrency(): Currency {
-  const config = useRuntimeConfig()
   const { locale } = useLocale()
 
   const code = useState('currency', () => DEFAULT_CURRENCY)
@@ -72,12 +71,12 @@ export function useCurrency(): Currency {
     }
   }
 
-  async function fromApi(): Promise<null | string> {
+  async function fromCountry(): Promise<null | string> {
     try {
-      const url = new URL('/country_currency/map', config.public.spinariumApiUrl)
-      const response = await fetch(url, { signal: AbortSignal.timeout(DETECT_TIMEOUT_MS) })
-      const data = (await response.json()) as { currency?: unknown; status?: unknown }
-      return data.status === 'success' && isSupported(data.currency) ? data.currency : null
+      const response = await fetch('/api/country', { signal: AbortSignal.timeout(DETECT_TIMEOUT_MS) })
+      const { country } = (await response.json()) as { country?: unknown }
+      const currency = typeof country === 'string' ? REGION_CURRENCY[country] : undefined
+      return isSupported(currency) ? currency : null
     } catch {
       return null
     }
@@ -105,7 +104,7 @@ export function useCurrency(): Currency {
       code.value = stored
       return
     }
-    const detected = (await fromApi()) ?? fromBrowser()
+    const detected = (await fromCountry()) ?? fromBrowser()
     if (detected) {
       code.value = detected
     }

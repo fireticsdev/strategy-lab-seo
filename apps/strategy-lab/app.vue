@@ -16,15 +16,8 @@
   const { isLoading } = useLoadingIndicator({ throttle: 120 })
   const { t } = useLocale()
 
+  // GTM or GA4 load in plugins/analytics.client.ts, after the first frame.
   useHead({
-    script: config.public.gtmId
-      ? [
-          {
-            async: true,
-            src: `https://www.googletagmanager.com/gtm.js?id=${config.public.gtmId}`,
-          },
-        ]
-      : [],
     titleTemplate: (title) => title || config.public.siteName,
   })
 </script>

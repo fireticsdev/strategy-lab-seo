@@ -42,7 +42,7 @@
       >
         {{ t('Step %s of %s', [stage + 1, stages.length]) }}
       </span>
-      <h3 class="text-headline-sm">{{ stageTitle }}</h3>
+      <h2 class="text-headline-sm">{{ stageTitle }}</h2>
     </header>
 
     <div
@@ -486,8 +486,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
+    /* Phones show the bars only; the label stays for screen readers as the button's name. */
     @media (max-width: 600px) {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
     }
   }
 
@@ -495,7 +499,7 @@
     display: grid;
     gap: 4px;
 
-    h3 {
+    h2 {
       color: var(--lab-text);
     }
   }

@@ -2,7 +2,7 @@
 // - Before launch (NUXT_PUBLIC_INDEXING off) every response carries X-Robots-Tag: noindex, so a preview host such as
 //   *.up.railway.app never enters the index; robots.txt also blocks crawling (server/routes/robots.txt.ts).
 // - Once indexing is on, a request on any other host (the Railway domain, www) gets a 301 to the site's own host.
-// - /path/ redirects to /path (prerendered pages would otherwise answer on both forms).
+// - /path/ and /path/index.html redirect to /path (prerendered pages are files and would answer on every form).
 // - Nuxt payloads (/_payload.json) are never indexed.
 // - The IndexNow key file (/<key>.txt) answers with the key.
 // The handler goes first in the h3 stack: Nitro serves public files and prerendered pages before any
@@ -41,8 +41,12 @@ export default defineNitroPlugin((nitroApp) => {
         return sendRedirect(event, `${config.public.siteUrl}${url.pathname}${url.search}`, 301)
       }
 
-      if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
-        return sendRedirect(event, `${url.pathname.replace(/\/+$/, '') || '/'}${url.search}`, 301)
+      if (url.pathname.endsWith('/index.html') || (url.pathname.length > 1 && url.pathname.endsWith('/'))) {
+        return sendRedirect(
+          event,
+          `${url.pathname.replace(/\/(index\.html)?$/, '').replace(/\/+$/, '') || '/'}${url.search}`,
+          301,
+        )
       }
 
       if (indexNowKey && url.pathname === `/${indexNowKey}.txt`) {

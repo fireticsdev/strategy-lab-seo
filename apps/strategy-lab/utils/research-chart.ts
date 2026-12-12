@@ -22,7 +22,7 @@ export const STUDY_CHART_WIDTH = 720
 
 const COLORS = {
   background: '#0c111f',
-  bust: '#f05252',
+  bust: '#f66b6b',
   goal: '#3ddc84',
   line: 'rgba(142, 168, 232, 0.17)',
   muted: '#9ca8c6',

@@ -1,4 +1,5 @@
-// GA4 events through the GTM dataLayer. Never send amounts a visitor lost or anything that
+// GA4 events: through the GTM dataLayer, or straight to GA4 when the site has no container (plugins/analytics.client.ts).
+// Never send amounts a visitor lost or anything that
 // describes their personal gambling: only which tool was used and with which preset.
 // Every event carries the page id and the locale of the page it was sent from, so tool use, outbound clicks and
 // registrations (utm_content = page id, utm_term = locale) line up per landing page, language and country.
@@ -29,6 +30,13 @@ export type AnalyticsEvent =
   | { event: 'tactic_sheet_open'; strategy: string }
 
 const ONCE_PREFIX = 'strategy-lab-event'
+
+/** gtag() of GA4 without a GTM container: events then go to it directly, as a container's triggers would send them. */
+let ga4: ((...command: unknown[]) => void) | undefined
+
+export function setGa4(gtag: (...command: unknown[]) => void): void {
+  ga4 = gtag
+}
 
 export function useAnalytics(): Analytics {
   return {
@@ -67,5 +75,9 @@ function getPageContext(): { locale: string; page_id: string } {
 function push(payload: AnalyticsEvent): void {
   const target = window as unknown as { dataLayer?: unknown[] }
   target.dataLayer ??= []
-  target.dataLayer.push({ ...getPageContext(), ...payload })
+  const data = { ...getPageContext(), ...payload }
+  // Taken before the push: gtag.js writes its own keys (gtm.uniqueEventId) into the object it reads.
+  const { event, ...parameters } = data
+  target.dataLayer.push(data)
+  ga4?.('event', event, parameters)
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { getLocaleOfPath, getPageIdOfPath, getSpinariumPrefix, LOCALES } from '../data/site'
+import { getVisitorCountry } from '../server/utils/country'
 import { getBrowserLocale } from '../utils/browser-locale'
 import { isFlagOn } from '../utils/flag'
 
@@ -66,5 +67,15 @@ describe('isFlagOn', () => {
     for (const value of [false, 0, '', '0', 'false', 'off', 'no', undefined, null]) {
       expect(isFlagOn(value)).toBe(false)
     }
+  })
+})
+
+describe('visitor country', () => {
+  it('reads the Cloudflare header and drops unknown values', () => {
+    expect(getVisitorCountry('UA')).toBe('UA')
+    expect(getVisitorCountry(' de ')).toBe('DE')
+    expect(getVisitorCountry('XX')).toBeNull()
+    expect(getVisitorCountry('T1')).toBeNull()
+    expect(getVisitorCountry(undefined)).toBeNull()
   })
 })

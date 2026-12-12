@@ -24,7 +24,9 @@
   --lab-line-soft: rgba(142, 168, 232, 0.09);
   --lab-text: #f3f6ff;
   --lab-muted: #9ca8c6;
-  --lab-faint: #6a7699;
+
+  /* Lightest that keeps 4.5:1 for small text on every panel tone (WCAG AA, Lighthouse color-contrast). */
+  --lab-faint: #7884a8;
   --lab-accent: #ffc53d;
   --lab-accent-fill: linear-gradient(180deg, #ffd869 0%, #ffb41f 100%);
   --lab-accent-soft: rgba(255, 197, 61, 0.12);
@@ -46,7 +48,9 @@
   --lab-gain: #3ddc84;
   --lab-gain-soft: rgba(61, 220, 132, 0.14);
   --lab-warn: #ff9f1a;
-  --lab-loss: #f05252;
+
+  /* Light enough for 4.5:1 as text on its own tint (scale cells, forecast rounds). */
+  --lab-loss: #f66b6b;
 
   /* The middle of a data scale (utils/scale.ts): between gain (best third) and loss (worst third). */
   --lab-mid: #ffd23f;
@@ -197,7 +201,7 @@ a:hover {
   --color-plain-500: #465784;
   --color-plain-550: #516393;
   --color-plain-600: #6071a0;
-  --color-plain-650: #6a7699;
+  --color-plain-650: #7884a8;
   --color-plain-700: #8491b2;
   --color-plain-750: #9ca8c6;
   --color-plain-800: #aeb8d2;

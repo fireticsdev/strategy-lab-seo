@@ -10,5 +10,13 @@ export default defineEventHandler((event) => {
     return ['User-agent: *', 'Disallow: /', ''].join('\n')
   }
 
-  return ['User-agent: *', 'Allow: /', '', `Sitemap: ${config.public.siteUrl}/sitemap.xml`, ''].join('\n')
+  // /api/ answers per visitor (the country for the currency): nothing there to crawl.
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /api/',
+    '',
+    `Sitemap: ${config.public.siteUrl}/sitemap.xml`,
+    '',
+  ].join('\n')
 })
