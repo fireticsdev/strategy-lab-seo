@@ -16,8 +16,18 @@
             ></i>
             {{ t('AI strategy lab · no sign-up') }}
           </span>
-          <h1 class="text-display-lg tb:text-display-md mb:text-display-sm">{{ content.h1 }}</h1>
-          <p class="text-body-lg mb:text-body-md">{{ content.lead }}</p>
+          <h1
+            class="text-display-lg tb:text-display-md mb:text-display-sm"
+            :lang="content.lang"
+          >
+            {{ content.h1 }}
+          </h1>
+          <p
+            class="text-body-lg mb:text-body-md"
+            :lang="content.lang"
+          >
+            {{ content.lead }}
+          </p>
           <dl :class="$style.stats">
             <div>
               <dt class="text-body-xs">{{ t('games in the catalogue') }}</dt>

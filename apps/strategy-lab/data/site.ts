@@ -119,6 +119,12 @@ export function getLocalizedPath(id: string, locale: string): string {
   return path === '/' ? `/${locale}` : `/${locale}${path}`
 }
 
+/** Open Graph locale (language_TERRITORY) of a language: its most likely region in Unicode CLDR (en → en_US). */
+export function getOgLocale(code: string): string {
+  const { language, region } = new Intl.Locale(code).maximize()
+  return region ? `${language}_${region}` : language
+}
+
 /** Page id is the path without the leading slash; the home page is "index". */
 export function getPageId(path: string): string {
   const clean = path.replace(/^\/+|\/+$/g, '')

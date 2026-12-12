@@ -6,7 +6,10 @@
       :data-faq="hasFaq || undefined"
       data-testid="page-article"
     >
-      <div :class="$style.sections">
+      <div
+        :class="$style.sections"
+        :lang="props.content.lang"
+      >
         <section
           v-for="(section, index) in sections"
           :key="section.heading"
@@ -47,6 +50,7 @@
         <div
           class="lab-card"
           :class="$style.list"
+          :lang="props.content.lang"
         >
           <details
             v-for="(item, index) in props.content.faq"
@@ -74,9 +78,10 @@
 <script setup lang="ts">
   // The SEO text of a page as the last chapter: numbered cards on the left, the questions as one list on the right
   // with the first answer open. Sits on a band, so the page ends on a filled block, not on loose paragraphs.
-  import type { PageContent } from '@/composables/page-content'
+  import type { LocalizedPageContent } from '@/composables/page-content'
 
-  const props = withDefaults(defineProps<{ content: PageContent }>(), {})
+  // The text keeps its own language (lang): English on a locale without its own text, under the translated UI.
+  const props = withDefaults(defineProps<{ content: LocalizedPageContent }>(), {})
 
   const { t } = useLocale()
   const sections = computed(() => props.content.sections ?? [])

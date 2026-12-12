@@ -3,6 +3,11 @@
 // the English text under a translated UI and is noindex (composables/seo.ts); it is not in the sitemap.
 import { DEFAULT_LOCALE } from '@/data/site'
 
+/** Page text with the language it is written in: the page's locale, or English where it has no text of its own. */
+export interface LocalizedPageContent extends PageContent {
+  lang: string
+}
+
 export interface PageContent {
   description: string
   faq?: PageFaqItem[]
@@ -34,7 +39,7 @@ export function isPageTranslated(id: string, locale: string): boolean {
   return Boolean(loaders[`../content/${locale}/${id}.json`])
 }
 
-export async function usePageContent(id: string): Promise<PageContent> {
+export async function usePageContent(id: string): Promise<LocalizedPageContent> {
   const { locale } = useLocale()
   const contentLocale = isPageTranslated(id, locale.value) ? locale.value : DEFAULT_LOCALE
   const loader = loaders[`../content/${contentLocale}/${id}.json`]
@@ -49,5 +54,5 @@ export async function usePageContent(id: string): Promise<PageContent> {
     throw createError({ fatal: true, statusCode: 404, statusMessage: 'Page not found' })
   }
 
-  return data.value
+  return { ...data.value, lang: contentLocale }
 }

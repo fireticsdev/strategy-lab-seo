@@ -1,8 +1,8 @@
 import { NOINDEX_PAGE_IDS } from '@/data/lab'
-import { DEFAULT_LOCALE, getLocalizedPath } from '@/data/site'
+import { DEFAULT_LOCALE, getLocalizedPath, getOgLocale } from '@/data/site'
 import { isFlagOn } from '@/utils/flag'
 
-import type { PageContent } from './page-content'
+import type { LocalizedPageContent } from './page-content'
 
 // Title, description, canonical, hreflang, Open Graph and Schema.org for one content page.
 export interface SeoBreadcrumb {
@@ -12,7 +12,7 @@ export interface SeoBreadcrumb {
 
 export interface SeoOptions {
   breadcrumbs?: SeoBreadcrumb[]
-  content: PageContent
+  content: LocalizedPageContent
   id: string
   preview?: boolean
   /** Extra JSON-LD nodes, e.g. WebApplication for a simulator page. */
@@ -43,11 +43,24 @@ export function useSeo(options: SeoOptions): void {
         }))
       : []
 
+  const faq = options.content.faq ?? []
   const graph: Record<string, unknown>[] = [
     {
-      '@type': 'WebPage',
+      // FAQPage is a WebPage with its visible questions. Google shows FAQ rich results only for government and health
+      // sites, but the markup stays valid and other engines and AI search read it.
+      '@type': faq.length ? 'FAQPage' : 'WebPage',
       description: options.content.description,
-      inLanguage: lang,
+      // The language of the text, which is English on a locale without its own text.
+      inLanguage: options.content.lang,
+      ...(faq.length
+        ? {
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+              name: item.question,
+            })),
+          }
+        : {}),
       name: options.content.title,
       url,
     },
@@ -70,8 +83,6 @@ export function useSeo(options: SeoOptions): void {
     })
   }
 
-  // No FAQPage node: Google no longer shows FAQ rich results, and the questions are visible text on the page.
-
   useSeoMeta({
     description: options.content.description,
     ogDescription: options.content.description,
@@ -79,7 +90,11 @@ export function useSeo(options: SeoOptions): void {
     ogImageAlt: siteName,
     ogImageHeight: 630,
     ogImageWidth: 1200,
-    ogLocale: lang,
+    ogLocale: getOgLocale(options.content.lang),
+    ogLocaleAlternate: alternates
+      .map((link) => link.hreflang)
+      .filter((code) => code !== 'x-default' && code !== lang)
+      .map((code) => getOgLocale(code)),
     ogSiteName: siteName,
     ogTitle: options.content.title,
     ogType: 'website',

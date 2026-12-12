@@ -3,6 +3,7 @@
     <LabPageHead
       :title="content.h1"
       :lead="content.lead"
+      :lang="content.lang"
       :eyebrow="t('Strategies')"
       :breadcrumbs="breadcrumbs"
     />

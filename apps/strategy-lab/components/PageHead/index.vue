@@ -61,8 +61,18 @@
             >
               {{ eyebrow }}
             </span>
-            <h1 class="text-display-md tb:text-display-sm mb:text-headline-lg">{{ title }}</h1>
-            <p class="text-body-lg mb:text-body-md">{{ lead }}</p>
+            <h1
+              class="text-display-md tb:text-display-sm mb:text-headline-lg"
+              :lang="lang"
+            >
+              {{ title }}
+            </h1>
+            <p
+              class="text-body-lg mb:text-body-md"
+              :lang="lang"
+            >
+              {{ lead }}
+            </p>
             <div
               v-if="$slots.actions"
               :class="$style.actions"
@@ -94,10 +104,12 @@
       breadcrumbs?: SeoBreadcrumb[]
       cover?: string
       eyebrow?: string
+      /** Language of the title and lead (usePageContent): English on a locale without its own text. */
+      lang?: string
       lead: string
       title: string
     }>(),
-    { breadcrumbs: () => [], cover: undefined, eyebrow: undefined },
+    { breadcrumbs: () => [], cover: undefined, eyebrow: undefined, lang: undefined },
   )
   const slots = useSlots()
 

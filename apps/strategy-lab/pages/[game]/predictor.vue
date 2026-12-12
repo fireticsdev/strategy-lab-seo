@@ -3,6 +3,7 @@
     <LabPageHead
       :title="content.h1"
       :lead="content.lead"
+      :lang="content.lang"
       :cover="game.cover"
       :eyebrow="t('AI predictor')"
       :breadcrumbs="breadcrumbs"

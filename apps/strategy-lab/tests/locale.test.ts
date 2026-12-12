@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getLocaleOfPath, getPageIdOfPath, getSpinariumPrefix, LOCALES } from '../data/site'
+import { getLocaleOfPath, getOgLocale, getPageIdOfPath, getSpinariumPrefix, LOCALES } from '../data/site'
 import { getVisitorCountry } from '../server/utils/country'
 import { getBrowserLocale } from '../utils/browser-locale'
 import { isFlagOn } from '../utils/flag'
@@ -35,6 +35,15 @@ describe('locale codes', () => {
     }
     expect(new Intl.DisplayNames(['en'], { type: 'language' }).of('cs')).toBe('Czech')
     expect(new Intl.DisplayNames(['en'], { type: 'language' }).of('sl')).toBe('Slovenian')
+  })
+
+  it('give Open Graph locales as language_TERRITORY', () => {
+    expect(getOgLocale('en')).toBe('en_US')
+    expect(getOgLocale('sv')).toBe('sv_SE')
+    expect(getOgLocale('cs')).toBe('cs_CZ')
+    for (const code of LOCALES) {
+      expect(getOgLocale(code)).toMatch(/^[a-z]{2}_[A-Z]{2}$/)
+    }
   })
 
   it('open links to Spinarium in its page of the same language', () => {
