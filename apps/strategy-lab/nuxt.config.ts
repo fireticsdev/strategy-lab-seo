@@ -5,8 +5,8 @@ import { i18nBundleModule } from './_plugin/i18n-bundle'
 import { i18nKey } from './_plugin/i18n-key'
 import { plural } from './_plugin/i18n-plural'
 import { i18nTranslate } from './_plugin/i18n-translate'
-import { getContentIndex } from './data/content-index'
-import { LAB_PAGE_IDS, MERGED_PREDICTOR_GAMES } from './data/lab'
+import { getContentIndex, getPageSummaries } from './data/content-index'
+import { LAB_PAGE_IDS, MERGED_PREDICTOR_GAMES, NOINDEX_PAGE_IDS } from './data/lab'
 import { DEFAULT_LOCALE, getLocalizedPath, LOCALE_NAMES, LOCALES, SITE_NAME } from './data/site'
 import { isFlagOn } from './utils/flag'
 
@@ -33,6 +33,12 @@ const verificationMeta = [
 
 const contentIndex = Object.fromEntries(
   Object.entries(getContentIndex(join(currentDir, 'content'))).filter(([id]) => LAB_PAGE_IDS.includes(id)),
+)
+/** Title and description of every indexable English page, for /llms.txt (server/routes/llms.txt.ts). */
+const llmsPages = Object.fromEntries(
+  Object.entries(getPageSummaries(join(currentDir, 'content'), DEFAULT_LOCALE)).filter(
+    ([id]) => LAB_PAGE_IDS.includes(id) && !NOINDEX_PAGE_IDS.includes(id),
+  ),
 )
 // Every page that has English content exists in every locale. Only the locales with their own content file are
 // prerendered: they are the indexable pages, in the sitemap and hreflang. The others show the English SEO text under
@@ -73,7 +79,12 @@ function isMissingLocalizedPage(path: string): boolean {
 export default defineNuxtConfig({
   app: {
     head: {
-      link: [{ href: '/probaframe-mark.png', rel: 'icon', sizes: '192x192', type: 'image/png' }],
+      link: [
+        { href: '/favicon.ico', rel: 'icon', sizes: '48x48' },
+        { href: '/probaframe-mark.png', rel: 'icon', sizes: '192x192', type: 'image/png' },
+        { href: '/apple-touch-icon.png', rel: 'apple-touch-icon' },
+        { href: '/site.webmanifest', rel: 'manifest' },
+      ],
       meta: [
         { charset: 'utf-8' },
         { content: 'width=device-width, initial-scale=1, viewport-fit=cover', name: 'viewport' },
@@ -143,7 +154,7 @@ export default defineNuxtConfig({
     // paths. The data files are static on the deployed site, so their runs happen once, at build.
     (_options, nuxt) => {
       nuxt.hook('prerender:routes', ({ routes }) => {
-        for (const route of ['/sitemap.xml', '/robots.txt', ...DATA_FILES]) {
+        for (const route of ['/sitemap.xml', '/robots.txt', '/llms.txt', ...DATA_FILES]) {
           routes.add(route)
         }
       })
@@ -167,10 +178,18 @@ export default defineNuxtConfig({
   // refreshed in the background (errors are not cached). Hashed /_nuxt files are immutable already; public files
   // keep their names across builds, so browsers reuse them for a day and refresh them in the background for a week.
   routeRules: {
-    '/**': { swr: 3600 },
+    '/**': {
+      // No CSP: the first frame is inline styles and scripts (server/plugins/deferred-assets.ts).
+      headers: {
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'strict-transport-security': 'max-age=31536000',
+        'x-content-type-options': 'nosniff',
+      },
+      swr: 3600,
+    },
     // Cloudflare keeps files without a cache header for hours: a changed robots.txt or sitemap must show within minutes.
     ...Object.fromEntries(
-      ['/robots.txt', '/sitemap.xml'].map((path) => [
+      ['/llms.txt', '/robots.txt', '/sitemap.xml'].map((path) => [
         path,
         { headers: { 'cache-control': 'public, max-age=300' } },
       ]),
@@ -190,6 +209,7 @@ export default defineNuxtConfig({
     contentIndex,
     /** IndexNow key: served at /<key>.txt (server/plugins/canonical-url.ts), used by scripts/indexnow.mjs. */
     indexNowKey: process.env.NUXT_INDEX_NOW_KEY ?? '',
+    llmsPages,
     public: {
       contentLocales: contentIndex,
       /** GA4 measurement ID (G-…), used only when there is no GTM container: with one, GA4 is a tag inside it. */

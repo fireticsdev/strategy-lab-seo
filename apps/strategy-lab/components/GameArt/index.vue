@@ -8,7 +8,8 @@
       :src="image"
       alt=""
       :class="$style.photo"
-      loading="lazy"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority === 'high' ? 'high' : undefined"
       decoding="async"
       width="400"
       height="400"
@@ -34,7 +35,12 @@
   // stands in when the image is missing or fails to load.
   import { ORIGINAL_GAMES } from '@/data/games'
 
-  const { label = undefined, slug } = defineProps<{ label?: string; slug: string }>()
+  // `priority`: the image is in the first screen (eager), or is its largest one (high, the LCP).
+  const {
+    label = undefined,
+    priority = undefined,
+    slug,
+  } = defineProps<{ label?: string; priority?: 'eager' | 'high'; slug: string }>()
   const failed = ref(false)
   const image = computed(() => ORIGINAL_GAMES.find((item) => item.id === slug || item.lab === slug)?.image)
   watch(

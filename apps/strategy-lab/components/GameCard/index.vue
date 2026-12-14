@@ -11,6 +11,7 @@
         <LabGameArt
           v-if="props.game.original"
           :slug="props.game.alias"
+          :priority="props.priority"
         />
         <LabGameCover
           v-else
@@ -18,6 +19,7 @@
           :title="props.game.title"
           :image="getGameCover(props.game)"
           :category="props.game.category"
+          :priority="props.priority"
         />
         <span
           v-if="flag"
@@ -75,7 +77,8 @@
   import { labGameFor } from '@/utils/game-route'
   import { getRtpRarity } from '@/utils/rarity'
 
-  const props = defineProps<{ game: CatalogGame; hideProvider?: boolean }>()
+  // `priority`: the cover is in the first screen (eager) or is its largest image (high), see LabGameArt.
+  const props = defineProps<{ game: CatalogGame; hideProvider?: boolean; priority?: 'eager' | 'high' }>()
   const { t } = useLocale()
   const { formatPercent } = useMarket()
   const sheet = useGameSheet()

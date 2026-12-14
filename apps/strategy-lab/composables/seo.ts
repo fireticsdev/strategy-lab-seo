@@ -19,6 +19,17 @@ export interface SeoOptions {
   schema?: Record<string, unknown>[]
 }
 
+/** The site's maker as one Schema.org node: the home page carries it, the study's Dataset names it as creator. */
+export function getOrganization(siteUrl: string, siteName: string): Record<string, unknown> {
+  return {
+    '@id': `${siteUrl}/#organization`,
+    '@type': 'Organization',
+    logo: { '@type': 'ImageObject', height: 192, url: `${siteUrl}/probaframe-mark.png`, width: 192 },
+    name: siteName,
+    url: `${siteUrl}/`,
+  }
+}
+
 export function useSeo(options: SeoOptions): void {
   const config = useRuntimeConfig()
   const { locale } = useLocale()
@@ -43,6 +54,7 @@ export function useSeo(options: SeoOptions): void {
         }))
       : []
 
+  const siteId = `${siteUrl}/#website`
   const faq = options.content.faq ?? []
   const graph: Record<string, unknown>[] = [
     {
@@ -52,6 +64,7 @@ export function useSeo(options: SeoOptions): void {
       description: options.content.description,
       // The language of the text, which is English on a locale without its own text.
       inLanguage: options.content.lang,
+      isPartOf: { '@id': siteId },
       ...(faq.length
         ? {
             mainEntity: faq.map((item) => ({
@@ -67,8 +80,20 @@ export function useSeo(options: SeoOptions): void {
     ...(options.schema ?? []),
   ]
 
-  if (options.id === 'index' && locale.value === DEFAULT_LOCALE && isTranslated) {
-    graph.push({ '@type': 'WebSite', name: siteName, url: `${siteUrl}/` })
+  // The site and its maker, on the home page in every language it is written in; other pages point to the site by @id.
+  // No sameAs or contact point: the site has no profiles or public address yet.
+  if (options.id === 'index' && isTranslated) {
+    const organization = getOrganization(siteUrl, siteName)
+
+    graph.push(organization, {
+      '@id': siteId,
+      '@type': 'WebSite',
+      alternateName: 'Proba Frame',
+      inLanguage: locales,
+      name: siteName,
+      publisher: { '@id': organization['@id'] },
+      url: `${siteUrl}/`,
+    })
   }
 
   if (options.breadcrumbs?.length) {
@@ -102,6 +127,10 @@ export function useSeo(options: SeoOptions): void {
     robots: isIndexable ? 'index,follow' : 'noindex,follow',
     title: options.content.title,
     twitterCard: 'summary_large_image',
+    twitterDescription: options.content.description,
+    twitterImage: `${siteUrl}/probaframe-social.png`,
+    twitterImageAlt: siteName,
+    twitterTitle: options.content.title,
   })
 
   useHead({

@@ -2,7 +2,9 @@
 // - Before launch (NUXT_PUBLIC_INDEXING off) every response carries X-Robots-Tag: noindex, so a preview host such as
 //   *.up.railway.app never enters the index; robots.txt also blocks crawling (server/routes/robots.txt.ts).
 // - Once indexing is on, a request on any other host (the Railway domain, www) gets a 301 to the site's own host.
-// - /path/ and /path/index.html redirect to /path (prerendered pages are files and would answer on every form).
+// - /path/ and /path/index.html redirect to /path (prerendered pages are files and would answer on every form), and a
+//   page path with capitals to its lowercase form (the router matches any case). Files keep their case: build assets
+//   under /_nuxt/ carry case-sensitive hashes.
 // - Nuxt payloads (/_payload.json) are never indexed.
 // - The IndexNow key file (/<key>.txt) answers with the key.
 // The handler goes first in the h3 stack: Nitro serves public files and prerendered pages before any
@@ -10,6 +12,7 @@
 import { eventHandler, getRequestURL, sendRedirect, setResponseHeader } from 'h3'
 
 import { isFlagOn } from '../../utils/flag'
+import { getLowercasePath } from '../utils/url'
 
 /** Hosts that must answer as they are: local runs, the prerender fetches and the Railway healthcheck. */
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'healthcheck.railway.app', 'localhost'])
@@ -47,6 +50,12 @@ export default defineNitroPlugin((nitroApp) => {
           `${url.pathname.replace(/\/(index\.html)?$/, '').replace(/\/+$/, '') || '/'}${url.search}`,
           301,
         )
+      }
+
+      const lowercase = getLowercasePath(url.pathname)
+
+      if (lowercase) {
+        return sendRedirect(event, `${lowercase}${url.search}`, 301)
       }
 
       if (indexNowKey && url.pathname === `/${indexNowKey}.txt`) {

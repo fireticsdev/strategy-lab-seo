@@ -369,7 +369,7 @@
     schema: [
       {
         '@type': 'Dataset',
-        creator: { '@type': 'Organization', name: SITE_NAME, url: `${siteUrl}/` },
+        creator: getOrganization(siteUrl, SITE_NAME),
         dateModified: settings.date,
         datePublished: settings.date,
         description: content.description,

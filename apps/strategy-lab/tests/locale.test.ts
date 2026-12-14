@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { getLocaleOfPath, getOgLocale, getPageIdOfPath, getSpinariumPrefix, LOCALES } from '../data/site'
 import { getVisitorCountry } from '../server/utils/country'
+import { getLowercasePath } from '../server/utils/url'
 import { getBrowserLocale } from '../utils/browser-locale'
 import { isFlagOn } from '../utils/flag'
 
@@ -86,5 +87,20 @@ describe('visitor country', () => {
     expect(getVisitorCountry('XX')).toBeNull()
     expect(getVisitorCountry('T1')).toBeNull()
     expect(getVisitorCountry(undefined)).toBeNull()
+  })
+})
+
+describe('getLowercasePath', () => {
+  it('lowercases a page path with capitals', () => {
+    expect(getLowercasePath('/AI-Predictor')).toBe('/ai-predictor')
+    expect(getLowercasePath('/RU/Mines/Predictor')).toBe('/ru/mines/predictor')
+  })
+
+  it('keeps lowercase paths, files and build assets', () => {
+    expect(getLowercasePath('/ai-predictor')).toBeUndefined()
+    expect(getLowercasePath('/')).toBeUndefined()
+    expect(getLowercasePath('/_nuxt/Bx3kQ.js')).toBeUndefined()
+    expect(getLowercasePath('/art/covers/Aviaspin.webp')).toBeUndefined()
+    expect(getLowercasePath('/research/Betting-Systems.json')).toBeUndefined()
   })
 })

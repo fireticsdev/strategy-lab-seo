@@ -4,7 +4,8 @@
     :src="image"
     alt=""
     :class="$style.photo"
-    loading="lazy"
+    :loading="priority ? 'eager' : 'lazy'"
+    :fetchpriority="priority === 'high' ? 'high' : undefined"
     decoding="async"
     width="160"
     height="160"
@@ -97,12 +98,14 @@
 <script setup lang="ts">
   // Catalogue cover: the game's own artwork when the catalogue has it, otherwise a generated card
   // (deterministic per game) so a missing or broken image never leaves a hole.
+  // `priority`: the image is in the first screen (eager), or is its largest one (high, the LCP).
   const {
     category,
     id,
     image = undefined,
+    priority = undefined,
     title,
-  } = defineProps<{ category: string; id: number; image?: string; title: string }>()
+  } = defineProps<{ category: string; id: number; image?: string; priority?: 'eager' | 'high'; title: string }>()
   const failed = ref(false)
 
   const uid = useId()

@@ -45,6 +45,27 @@
       :class="$style.base"
     >
       <p>© {{ year }} {{ SITE_NAME }}</p>
+      <!-- The page in every language it is written in: plain links, so crawlers reach each version from any page. -->
+      <p
+        v-if="languages.length > 1"
+        :class="$style.languages"
+      >
+        <BrickIcon
+          name="globe"
+          class="size-4"
+        />
+        <NuxtLink
+          v-for="language in languages"
+          :key="language.code"
+          :to="language.path"
+          :hreflang="language.code"
+          :lang="language.code"
+          :aria-current="language.code === locale ? 'true' : undefined"
+          @click="storeLocale(language.code)"
+        >
+          {{ language.name }}
+        </NuxtLink>
+      </p>
       <p>
         <span :class="$style.age">18+</span>
         {{ t('Results are simulations.') }}
@@ -55,8 +76,9 @@
 
 <script setup lang="ts">
   import { getPredictorPath, PREDICTOR_ORIGINALS } from '@/data/catalog'
-  import { LAB_GAME_IDS, LAB_GAMES } from '@/data/lab'
-  import { SITE_NAME } from '@/data/site'
+  import { getOwnVersion, LAB_GAME_IDS, LAB_GAMES, PREDICTOR_GAMES } from '@/data/lab'
+  import { getLocalizedPath, getPageIdOfPath, LOCALE_NAMES, LOCALES, SITE_NAME } from '@/data/site'
+  import { storeLocale } from '@/utils/browser-locale'
 
   interface FooterLink {
     isNew?: boolean
@@ -64,8 +86,35 @@
     path: string
   }
 
-  const { localePath, t } = useLocale()
+  const { locale, localePath, t } = useLocale()
+  const route = useRoute()
   const year = new Date().getFullYear()
+
+  const languages = computed(() => {
+    const path = getPageIdOfPath(route.path)
+    const id = hasPageContent(path) ? path : 'index'
+
+    return LOCALES.filter((code) => isPageTranslated(id, code)).map((code) => ({
+      code,
+      name: LOCALE_NAMES[code],
+      path: getLocalizedPath(id, code),
+    }))
+  })
+
+  // The predictor plays the recommended Originals only. The landings (/aviator/predictor) go first, named by their page's
+  // game, the query they answer; the other Originals open the hub on themselves.
+  const predictors: FooterLink[] = PREDICTOR_ORIGINALS.map((game) => {
+    const landing = PREDICTOR_GAMES.findIndex((id) => getOwnVersion(LAB_GAMES[id])?.id === game.alias)
+    const page = PREDICTOR_GAMES[landing]
+
+    return {
+      name: t('%s predictor', [page ? LAB_GAMES[page].title : game.title]),
+      order: landing === -1 ? PREDICTOR_GAMES.length : landing,
+      path: getPredictorPath(game) ?? '/ai-predictor',
+    }
+  })
+    .sort((left, right) => left.order - right.order)
+    .map(({ name, path }) => ({ name, path }))
   const columns: { links: FooterLink[]; title: string; wide?: boolean }[] = [
     {
       links: [
@@ -77,14 +126,7 @@
       wide: true,
     },
     {
-      links: [
-        { isNew: true, name: t('AI predictor'), path: '/ai-predictor' },
-        // The predictor plays the recommended Originals only.
-        ...PREDICTOR_ORIGINALS.map((game) => ({
-          name: t('%s predictor', [game.title]),
-          path: getPredictorPath(game) ?? '/ai-predictor',
-        })),
-      ],
+      links: [{ isNew: true, name: t('AI predictor'), path: '/ai-predictor' }, ...predictors],
       title: t('Predictors'),
     },
     {
@@ -204,6 +246,18 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+    }
+  }
+
+  .languages a {
+    transition: color 0.15s ease;
+
+    &[aria-current] {
+      color: var(--lab-muted);
+    }
+
+    &:hover {
+      color: var(--lab-accent);
     }
   }
 

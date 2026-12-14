@@ -23,8 +23,9 @@
       leaveActiveClass="transition duration-100 ease-in"
       leaveToClass="-translate-y-1 opacity-0"
     >
+      <!-- v-show, not v-if: the links to the translated versions stay in the server HTML, where crawlers find them. -->
       <div
-        v-if="isOpen"
+        v-show="isOpen"
         class="absolute top-12 right-0 grid w-80 grid-cols-2 gap-0.5 rounded-2xl border border-white/8 p-1.5 mb:w-72"
         :class="[fx.surface]"
         data-testid="locale-switcher-list"
@@ -71,7 +72,7 @@
 <script setup lang="ts">
   import fx from '@/assets/css/fx.module.css'
   import { getLocalizedPath, getPageId, LOCALE_NAMES, LOCALES } from '@/data/site'
-  import { LOCALE_STORAGE_KEY } from '@/utils/browser-locale'
+  import { storeLocale } from '@/utils/browser-locale'
 
   const route = useRoute()
   const { availableLocale, locale } = useLocale()
@@ -111,11 +112,7 @@
   /** A manual choice is stored, so a later visit keeps it. */
   function choose(code: string): void {
     isOpen.value = false
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, code)
-    } catch {
-      // Storage can be blocked; the choice then holds for this visit only.
-    }
+    storeLocale(code)
   }
 
   function onDocumentClick(event: MouseEvent): void {

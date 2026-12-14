@@ -79,11 +79,15 @@
         ></li>
       </template>
       <li
-        v-for="game in visible"
+        v-for="(game, index) in visible"
         v-else
         :key="game.id"
       >
-        <LabGameCard :game="game" />
+        <!-- The first row is the first screen of /games: its covers load at once, the first one is the LCP. -->
+        <LabGameCard
+          :game="game"
+          :priority="index === 0 ? 'high' : index < FIRST_SCREEN ? 'eager' : undefined"
+        />
       </li>
     </ul>
 
@@ -108,6 +112,8 @@
   type Sort = 'az' | 'new' | 'popular' | 'rtp'
 
   const PAGE = 48
+  /** Cards in the first screen: a row on desktop, three rows on phones. */
+  const FIRST_SCREEN = 6
   const SORTS: Sort[] = ['popular', 'rtp', 'new', 'az']
   const { t } = useLocale()
   const route = useRoute()

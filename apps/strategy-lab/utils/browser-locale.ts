@@ -5,6 +5,15 @@ import { type LocaleCode, LOCALES } from '../data/site'
 /** The language a visitor picked in the switcher; it wins over the browser languages. */
 export const LOCALE_STORAGE_KEY = 'strategy-lab-locale'
 
+/** Keeps a language picked by hand. Storage can be blocked: the choice then holds for this visit only. */
+export function storeLocale(code: string): void {
+  try {
+    localStorage.setItem(LOCALE_STORAGE_KEY, code)
+  } catch {
+    // Blocked storage: nothing to keep.
+  }
+}
+
 const ISO_TO_LOCALE: Record<string, LocaleCode> = {
   ...Object.fromEntries(LOCALES.map((code) => [code, code])),
   nb: 'no',

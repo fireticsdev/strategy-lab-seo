@@ -1,0 +1,12 @@
+{
+  "name": "ProbaFrame",
+  "short_name": "ProbaFrame",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d0f15",
+  "theme_color": "#0d0f15",
+  "icons": [
+    { "src": "/probaframe-mark.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
