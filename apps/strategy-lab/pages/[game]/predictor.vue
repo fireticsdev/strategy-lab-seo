@@ -26,6 +26,24 @@
         :game="game"
         lockGame
       />
+      <nav
+        :class="$style.related"
+        data-testid="predictor-related"
+      >
+        <NuxtLink
+          v-for="link in related"
+          :key="link.path"
+          :to="link.path"
+          class="text-body-strong-sm"
+          :class="$style.link"
+        >
+          {{ link.name }}
+          <BrickIcon
+            name="arrow-right"
+            class="size-4"
+          />
+        </NuxtLink>
+      </nav>
     </LabSection>
     <LabPageArticle :content="content" />
   </div>
@@ -33,6 +51,7 @@
 
 <script setup lang="ts">
   import { getLabGame, type LabGameId, PREDICTOR_GAMES } from '@/data/lab'
+  import { SYSTEMS_STUDY } from '@/data/research'
 
   definePageMeta({
     key: (route) => route.path,
@@ -41,6 +60,7 @@
 
   const route = useRoute()
   const { localePath, t } = useLocale()
+  const { formatNumber } = useMarket()
   const game = getLabGame(String(route.params.game))
 
   if (!game) {
@@ -55,6 +75,20 @@
     { name: t('Home'), path: localePath('/') },
     { name: game.title, path: localePath(`/${game.id}`) },
     { name: t('Predictor'), path: localePath(`/${id}`) },
+  ]
+
+  // Where to go deeper: the game's odds, the most searched system and the study of all eight. Named by what each page
+  // answers, so the links also tell crawlers what the pages are about.
+  const related = [
+    { name: t('%s odds and calculator', [game.title]), path: localePath(`/${game.id}`) },
+    { name: t('Martingale simulator'), path: localePath('/strategies/martingale') },
+    {
+      name: t('Do betting systems work? %s systems in %s sessions', [
+        SYSTEMS_STUDY.strategies.length,
+        formatNumber(SYSTEMS_STUDY.sessions),
+      ]),
+      path: localePath('/research/betting-systems'),
+    },
   ]
 
   useSeo({
@@ -72,3 +106,25 @@
     ],
   })
 </script>
+
+<style module>
+  /* Links to the game's odds, Martingale and the study, under the strategy picker. */
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 32px;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lab-accent);
+  }
+
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

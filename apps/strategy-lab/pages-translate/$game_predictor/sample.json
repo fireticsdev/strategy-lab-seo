@@ -1,8 +1,11 @@
 {
   "$game_predictor.ai_predict_cb16": "AI predictor",
   "$game_predictor.ai_strateg_f46f": "AI strategy for %s",
+  "$game_predictor.do_betting_ee25": "Do betting systems work? %s systems in %s sessions",
   "$game_predictor.for_a_whol_fd23": "For a whole session rather than 10 rounds: the AI picks the betting system and the bet.",
   "$game_predictor.home_106a": "Home",
+  "$game_predictor.martingale_cf2d": "Martingale simulator",
   "$game_predictor.predictor_5da1": "Predictor",
+  "$game_predictor.s_odds_and_30f3": "%s odds and calculator",
   "$game_predictor.whole_sess_2903": "Whole session"
 }
