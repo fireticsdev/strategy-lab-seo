@@ -32,6 +32,13 @@
             >
               {{ paragraph }}
             </p>
+            <NuxtLink
+              v-if="section.link"
+              :to="localePath(section.link.path)"
+              class="text-body-strong-sm"
+            >
+              {{ section.link.label }}
+            </NuxtLink>
           </div>
         </section>
       </div>
@@ -83,7 +90,7 @@
   // The text keeps its own language (lang): English on a locale without its own text, under the translated UI.
   const props = withDefaults(defineProps<{ content: LocalizedPageContent }>(), {})
 
-  const { t } = useLocale()
+  const { localePath, t } = useLocale()
   const sections = computed(() => props.content.sections ?? [])
   const hasFaq = computed(() => Boolean(props.content.faq?.length))
 </script>
@@ -169,6 +176,13 @@
 
     p {
       color: var(--lab-muted);
+    }
+
+    a {
+      justify-self: start;
+      color: var(--lab-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   }
 

@@ -13,6 +13,7 @@ export interface PageContent {
   faq?: PageFaqItem[]
   h1: string
   lead: string
+  plinkoOdds?: PlinkoOddsCopy
   sections?: PageSection[]
   title: string
 }
@@ -25,6 +26,17 @@ export interface PageFaqItem {
 export interface PageSection {
   body: string[]
   heading: string
+  link?: { label: string; path: string }
+}
+
+export interface PlinkoOddsCopy {
+  centre: string
+  description: string
+  download: string
+  edge: string
+  either: string
+  heading: string
+  rows: string
 }
 
 const loaders = import.meta.glob<PageContent>('../content/*/**/*.json', { import: 'default' })

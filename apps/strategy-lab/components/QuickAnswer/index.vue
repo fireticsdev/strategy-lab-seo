@@ -63,22 +63,27 @@
   const plan = { ...getDefaultPlan(game, props.strategy), sessions: LAB_PRERENDER_SESSIONS }
   const primary = getPrimary(game)
   const own = getOwnVersion(game)
+  // Crash already opens on the recommended game. Compare it with a real lower-RTP alternative.
+  const reference =
+    primary.id === own?.id
+      ? (game.versions.find((version) => !version.own && version.rtp < primary.rtp) ?? primary)
+      : primary
+  const versions = own && own.rtp > reference.rtp ? [reference, own] : [primary]
   const target = getLabTarget(game, plan.target)
 
   const results = useState<VersionResult[]>(`quick:${props.game}:${props.strategy}`, () =>
-    compareVersions(
-      getLabConfig(game, plan, primary.rtp),
-      [primary, ...(own ? [own] : [])].map((version) => ({ id: version.id, rtp: version.rtp })),
-    ),
+    compareVersions(getLabConfig(game, plan, primary.rtp), versions),
   )
 
   const rows = computed(() =>
-    [primary, ...(own ? [own] : [])].map((version) => ({
+    versions.map((version) => ({
       goalShare: results.value.find((item) => item.id === version.id)?.goalShare ?? 0,
       id: version.id,
       label: `${version.title} · ${labLabels.provider(version)}`,
       own: version.own,
       rtp: version.rtp,
+      title:
+        reference.title === own?.title ? `${version.title} (RTP ${formatPercent(version.rtp, 2)})` : version.title,
     })),
   )
 
@@ -104,9 +109,9 @@
     return t('%s: %s of 100 sessions reach the goal in %s and %s of 100 in %s, where the RTP is higher.', [
       planText,
       formatNumber(base.goalShare * 100, 0),
-      game.title,
+      base.title,
       formatNumber(mine.goalShare * 100, 0),
-      own?.title ?? '',
+      mine.title,
     ])
   })
 

@@ -51,7 +51,7 @@
           </span>
           <LabChanceCalculator :game="gameId" />
           <a
-            v-if="hasOddsTable"
+            v-if="hasOddsTable || content.plinkoOdds"
             href="#odds"
             class="text-body-strong-xs"
             :class="$style.more"
@@ -70,6 +70,18 @@
         />
       </template>
     </LabPageHead>
+    <LabSection
+      v-if="content.plinkoOdds"
+      id="odds"
+      class="scroll-mt-24"
+      :eyebrow="t('Odds table')"
+      :title="content.plinkoOdds.heading"
+      :lead="content.plinkoOdds.description"
+      :lang="content.lang"
+      testid="game-odds"
+    >
+      <LabPlinkoOdds :copy="content.plinkoOdds" />
+    </LabSection>
     <LabSection
       id="analysis"
       class="scroll-mt-24"

@@ -1,25 +1,53 @@
 {
-  "title": "Plinko Probability Calculator: Odds of Every Slot, 8 to 16 Rows",
-  "description": "Plinko probability calculator: the exact chance of every slot on 8, 12 and 16 rows, C(n, k) ÷ 2^n, with a model payout table. Then the AI tests every tactic.",
-  "h1": "Plinko probability calculator and strategy",
-  "lead": "Pick 8, 12 or 16 rows and see how often the ball lands in each slot: on 16 rows an edge slot gets one ball in 65,536. Then the AI tests every betting system at low, medium and high risk.",
+  "title": "Plinko Odds Calculator for 8, 12 and 16 Rows",
+  "description": "Calculate Plinko odds for every slot on 8, 12 or 16 rows. Compare the centre and both edges, explore model payouts by risk level and download the CSV.",
+  "h1": "Plinko probability calculator",
+  "lead": "On a 12-row board, the centre catches 22.56% of drops. Each outer slot catches just 1 in 4,096. Choose a row count to see the odds for each slot, then change the risk level to compare payouts.",
   "sections": [
     {
-      "heading": "The odds of every slot",
+      "heading": "How to calculate the probability of a Plinko slot",
       "body": [
-        "On 12 rows the ball lands in the middle most of the time; each edge slot gets one ball in 4,096. Risk changes the payouts, not the path.",
-        "Versions differ in the payout table: 96%, 97% or 99% return. The picker checks the top strategies in the recommended version too."
-      ]
+        "For n rows, there are 2ⁿ equally likely paths. Count slots from the left starting at 1. To land in slot 7, the ball must turn right exactly 6 times. The order of those turns can vary.",
+        "On 12 rows, C(12, 6) gives 924 paths to slot 7 out of 4,096. Only one path reaches the far left. The CSV lists both counts for every slot so you can reproduce the calculation."
+      ],
+      "link": {
+        "label": "Compare with Mines odds when each pick changes the next one",
+        "path": "/mines"
+      }
+    },
+    {
+      "heading": "What changes at high risk?",
+      "body": [
+        "In this model, risk changes the payout assigned to each slot. The paths stay equally likely. A larger edge multiplier can come with a smaller payout near the centre, where more balls land.",
+        "To calculate the expected return, multiply each slot’s probability by its payout and add the results. Include both sides of the board and count the centre once. Actual paytables can differ from this model."
+      ],
+      "link": {
+        "label": "How the simulations model payouts and risk",
+        "path": "/methodology"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is the best Plinko strategy?",
-      "answer": "Run the AI picker with your budget and goal: it tests every risk level with every betting system."
+      "question": "What are the odds of hitting the edge on 16 rows?",
+      "answer": "A particular edge has a probability of 1 in 65,536. Counting both edges gives 2 in 65,536, or 1 in 32,768. These are long-run rates. A run of that many drops can still miss both edges."
     },
     {
-      "question": "How often does the ball hit the edge?",
-      "answer": "Once in 4,096 drops for each edge slot on 12 rows."
+      "question": "Does the ball usually land in the centre?",
+      "answer": "The centre is the most likely individual slot. On 12 rows it receives 22.56% of drops, leaving 77.44% for all other slots combined."
+    },
+    {
+      "question": "Can I calculate the odds of a 1,000× payout?",
+      "answer": "Check which slots pay 1,000× on that board and add their probabilities. If only the two outer slots pay it on a 16-row board, the chance is 1 in 32,768. The multiplier alone does not tell you the odds."
     }
-  ]
+  ],
+  "plinkoOdds": {
+    "heading": "Plinko odds by row count",
+    "description": "Each peg sends the ball left or right with equal probability. One edge means a specific outer slot. Either edge counts both the far left and the far right.",
+    "rows": "Rows",
+    "centre": "Centre slot",
+    "edge": "One edge",
+    "either": "Either edge",
+    "download": "Download all slot odds (CSV)"
+  }
 }

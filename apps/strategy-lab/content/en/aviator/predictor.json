@@ -1,27 +1,31 @@
 {
-  "title": "Aviator Predictor: Forecast for the Next 10 Rounds",
-  "description": "Aviator predictor on the Aviaspin model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and gives the best one with its chance. Then try it.",
-  "h1": "Aviator predictor: the next 10 rounds",
-  "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out on the Aviaspin model (RTP 99%), a crash game like Aviator, and picks the one with the best chance to finish in profit. Then try the forecast on 10 rounds.",
+  "title": "Aviator Predictor Explained | 10-Round Simulator",
+  "description": "Can an Aviator predictor tell you the next multiplier? Test 10 simulated rounds, compare cash-out odds at 97% and 99% RTP and see why streaks can mislead.",
+  "h1": "Aviator predictor and 10-round simulator",
+  "lead": "No predictor can see today’s next random multiplier from past rounds. This tool simulates independent rounds using the Aviaspin model at 99% RTP. The Spribe Aviator model uses 97% RTP.",
   "sections": [
     {
-      "heading": "How the forecast is made",
+      "heading": "What the simulation measures",
       "body": [
-        "Step one shows sample rounds of the Aviaspin model: every round is independent, so past rounds do not change the next ones. Step two plays the next 10 rounds 10,000 times for ×1.5, ×2, ×3 and ×10 with each of the 8 strategies. Step three keeps the strategy and cash-out with the highest chance to finish the 10 rounds in profit.",
-        "Each of the 10 cards shows the action and its chance: RTP ÷ the multiplier, 0.99 ÷ the multiplier for Aviaspin."
-      ]
+        "The simulator compares cash-outs and betting systems over repeated sets of ten rounds. It ranks them by how often the session finishes ahead. A system can finish ahead frequently and still lose money on average if the losses are large.",
+        "At ×2, the chance of a hit is 49.5% in the Aviaspin model and 48.5% in the Aviator model. A percentage describes the probability before the round. The result of a particular round remains unknown."
+      ],
+      "link": {
+        "label": "Calculate the probability of a streak or a hit in ten rounds",
+        "path": "/crash"
+      }
     },
     {
-      "heading": "Try the forecast",
+      "heading": "Try a fresh set of rounds",
       "body": [
-        "The button plays 10 new rounds with the forecast and shows each result, then the total."
+        "Run the same plan again and compare the final balances. The sample rounds illustrate how results vary. They provide no live information about a flight or its crash point."
       ]
     }
   ],
   "faq": [
     {
-      "question": "How does the Aviator predictor work?",
-      "answer": "It computes the chance of every cash-out over the next 10 rounds and recommends the best one. It does not see future multipliers: they are random."
+      "question": "Do Aviator prediction signals work today?",
+      "answer": "A list of past multipliers cannot identify the next result in an independent game. A provably fair check can help verify a completed round. It cannot reveal the next crash point in advance."
     },
     {
       "question": "Which cash-out does it pick with flat bets?",

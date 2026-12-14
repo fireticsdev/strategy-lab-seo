@@ -1,25 +1,40 @@
 {
-  "title": "Roulette Strategy Simulator: AI Picks the Best System",
-  "description": "Roulette strategy picked by AI: red, dozens or single numbers with Martingale, Fibonacci, D'Alembert and five more systems, tested on thousands of sessions.",
-  "h1": "Roulette strategy: let the AI pick it",
-  "lead": "The AI tests every betting system on red, a dozen and single numbers and shows the three strategies that reach your goal most often.",
+  "title": "Roulette Strategy Simulator and European Roulette Odds",
+  "description": "Compare 8 roulette strategies on a single-zero wheel. See red, dozen and straight-up odds, then test how often each system hits a goal or loses the bankroll.",
+  "h1": "Roulette strategy simulator and odds",
+  "lead": "A European wheel has 18 red pockets, 18 black pockets and one green zero. Compare eight systems over simulated sessions and see how often each reaches your goal or runs out of money.",
   "sections": [
     {
-      "heading": "The odds of each bet",
+      "heading": "Why red wins less than half the time",
       "body": [
-        "European roulette has 37 pockets: red wins with chance 18/37 (48.6%), a dozen 12/37 (32.4%), one number 1/37 (2.7%).",
-        "Tables differ in return: 97.3% for standard European roulette, 98.65% or 99% for some. The picker compares the top strategies across them."
-      ]
+        "On a single-zero wheel, red wins on 18 of 37 pockets (48.65%). It loses on the 18 black pockets and zero. A dozen wins on 12 of 37 pockets (32.43%). A single number wins on 1 of 37 (2.70%).",
+        "Including the stake, those bets pay 2×, 3× and 36× respectively. Multiply each payout by its probability and all three give the same expected return of 36/37, about 97.30%."
+      ],
+      "link": {
+        "label": "See the roulette results for eight systems over 10,000 sessions each",
+        "path": "/research/betting-systems"
+      }
+    },
+    {
+      "heading": "Why a frequent win can hide a large loss",
+      "body": [
+        "Starting at one unit, six consecutive losses with Martingale cost 1 + 2 + 4 + 8 + 16 + 32 = 63 units. The next bet would require 64 units. A starting balance of 100 would leave just 37.",
+        "Compare the share of sessions that hit the goal with the share that lose the entire balance. A high success rate alone says little about the size of the losses."
+      ],
+      "link": {
+        "label": "Test the Martingale doubling sequence in the simulator",
+        "path": "/strategies/martingale"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is the best roulette strategy?",
-      "answer": "Run the AI picker with your budget and goal: it tests every bet with every system."
+      "question": "Can a roulette strategy remove the house edge?",
+      "answer": "No. On a standard single-zero wheel with full losses on zero, the house edge is 1/37, about 2.70% of the amount staked. Changing bet size changes exposure and the range of possible losses."
     },
     {
-      "question": "European or American roulette?",
-      "answer": "European: one zero instead of two, so a higher return."
+      "question": "How does American roulette differ?",
+      "answer": "A standard American wheel adds a second green pocket, 00. Red then wins on 18 of 38 pockets and the house edge on red rises to 2/38, about 5.26%. The simulator above uses the single-zero model."
     }
   ]
 }
