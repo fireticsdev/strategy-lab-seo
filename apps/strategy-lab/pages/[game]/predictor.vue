@@ -26,7 +26,7 @@
         :game="game"
         lockGame
       />
-      <nav
+      <div
         :class="$style.related"
         data-testid="predictor-related"
       >
@@ -43,7 +43,7 @@
             class="size-4"
           />
         </NuxtLink>
-      </nav>
+      </div>
     </LabSection>
     <LabPageArticle :content="content" />
   </div>
