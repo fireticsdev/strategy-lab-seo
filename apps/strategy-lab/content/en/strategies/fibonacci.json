@@ -1,6 +1,6 @@
 {
   "title": "Fibonacci Betting System: Simulator and Best Games",
-  "description": "Fibonacci betting strategy: the games where it reaches the goal most often, tested on thousands of sessions.",
+  "description": "Fibonacci betting system: bets follow 1, 1, 2, 3, 5, 8, one step up after a loss and two back after a win. The games where it reaches your goal most often.",
   "h1": "Fibonacci betting system: where it works best",
   "lead": "Bets follow 1, 1, 2, 3, 5, 8… One step up after a loss, two back after a win. The lab finds the games where it reaches your goal most often.",
   "sections": [

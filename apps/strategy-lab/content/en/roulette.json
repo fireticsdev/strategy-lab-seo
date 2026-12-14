@@ -1,6 +1,6 @@
 {
   "title": "Roulette Strategy Simulator: AI Picks the Best System",
-  "description": "Roulette strategy picked by AI: red, dozens or numbers with Martingale, Fibonacci, D'Alembert and five more on thousands of sessions.",
+  "description": "Roulette strategy picked by AI: red, dozens or single numbers with Martingale, Fibonacci, D'Alembert and five more systems, tested on thousands of sessions.",
   "h1": "Roulette strategy: let the AI pick it",
   "lead": "The AI tests every betting system on red, a dozen and single numbers and shows the three strategies that reach your goal most often.",
   "sections": [

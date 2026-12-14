@@ -1,6 +1,6 @@
 {
   "title": "Mines Predictor: Forecast for the Next 10 Rounds",
-  "description": "Mines predictor on the Tower model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance to finish in profit.",
+  "description": "Mines predictor on the Tower model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance of a profit.",
   "h1": "Mines predictor: the next 10 rounds",
   "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out from ×1.5 to ×5 on the Tower model (RTP 99%), a step-by-step game like Mines, and recommends the one with the best chance to finish in profit. Then try it.",
   "sections": [
