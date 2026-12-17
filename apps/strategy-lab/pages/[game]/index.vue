@@ -5,6 +5,7 @@
       :lead="content.lead"
       :lang="content.lang"
       :cover="game.cover"
+      :coverAlt="game.title"
       :eyebrow="isCalculatorFirst ? t('Odds and strategy') : t('AI strategy')"
       :breadcrumbs="breadcrumbs"
     >
@@ -24,6 +25,7 @@
           :to="localePath(predictor.path)"
           class="lab-btn lab-btn--ghost"
           data-testid="game-predictor"
+          @click="predictorGame = predictor.alias"
         >
           <BrickIcon
             name="brain"
@@ -127,7 +129,10 @@
       exclude="analysis"
       testid="game-links"
     />
-    <LabPageArticle :content="content" />
+    <LabPageArticle
+      :content="content"
+      :sources="sources"
+    />
   </div>
 </template>
 
@@ -156,16 +161,19 @@
   }
 
   const gameId = game.id as LabGameId
+  const sources = game.source ? [game.source] : []
   const content = await usePageContent(game.id)
   // Odds pages open with the calculator; the short strategy answer then leads the analysis section.
   const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId)
   const hasOddsTable = ODDS_TABLE_GAMES.includes(gameId)
   // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
-  // own predictor landing when it has one, else the hub opened on that Original.
+  // own predictor landing when it has one, else the hub, opened on that Original by the click.
+  const predictorGame = usePredictorGame()
   const original = getPredictorGame(game.id)
   const predictor = original
     ? {
-        path: PREDICTOR_GAMES.includes(gameId) ? `/${gameId}/predictor` : `/ai-predictor?game=${original.alias}`,
+        alias: original.alias,
+        path: PREDICTOR_GAMES.includes(gameId) ? `/${gameId}/predictor` : '/ai-predictor',
         title: original.title,
       }
     : undefined
@@ -187,6 +195,7 @@
         operatingSystem: 'Any',
       },
     ],
+    sources,
   })
 </script>
 

@@ -131,7 +131,8 @@
           </span>
           <img
             :src="getGameCover(row.game)"
-            alt=""
+            :alt="row.game.title"
+            aria-hidden="true"
             width="56"
             height="56"
             :class="$style.cover"

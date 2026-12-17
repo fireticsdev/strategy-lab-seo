@@ -24,13 +24,21 @@
 
 <script setup lang="ts">
   // One short screen at a time: choose a strategy, see it play, test it in the games, play (LabTacticGuide).
+  import { TACTIC_PAGES } from '@/data/lab'
 
   const { localePath, t } = useLocale()
+  const labels = useLabels()
   const content = await usePageContent('strategies')
   const breadcrumbs = [
     { name: t('Home'), path: localePath('/') },
     { name: t('Tactics'), path: localePath('/strategies') },
   ]
 
-  useSeo({ breadcrumbs, content, id: 'strategies' })
+  useSeo({
+    breadcrumbs,
+    content,
+    id: 'strategies',
+    items: TACTIC_PAGES.map((id) => ({ name: labels.strategy(id), path: localePath(`/strategies/${id}`) })),
+    type: 'CollectionPage',
+  })
 </script>

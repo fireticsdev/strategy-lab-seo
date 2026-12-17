@@ -25,6 +25,8 @@
 </template>
 
 <script setup lang="ts">
+  import { LAB_GAME_IDS, LAB_GAMES } from '@/data/lab'
+
   const { localePath, t } = useLocale()
   const content = await usePageContent('games')
   const breadcrumbs = [
@@ -32,5 +34,12 @@
     { name: t('Games'), path: localePath('/games') },
   ]
 
-  useSeo({ breadcrumbs, content, id: 'games' })
+  useSeo({
+    breadcrumbs,
+    content,
+    id: 'games',
+    // The games with a page of their own; the rest of the catalogue opens in the game sheet.
+    items: LAB_GAME_IDS.map((id) => ({ name: LAB_GAMES[id].title, path: localePath(`/${id}`) })),
+    type: 'CollectionPage',
+  })
 </script>

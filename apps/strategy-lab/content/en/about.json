@@ -1,0 +1,49 @@
+{
+  "title": "About ProbaFrame: Casino Odds and Strategy Testing",
+  "description": "ProbaFrame computes casino game odds and tests betting strategies in a simulator. What you can do here, how the numbers are made and how games are chosen.",
+  "h1": "About ProbaFrame",
+  "lead": "ProbaFrame computes the odds of casino games and shows how betting strategies behave over thousands of simulated sessions.",
+  "sections": [
+    {
+      "heading": "What you can do here",
+      "body": [
+        "Eight games have a calculator with the chance of every bet. The strategy picker tests eight betting systems on your budget and shows the three that reach your goal most often.",
+        "The predictor plans your next 10 rounds from the model chances. It does not see the rounds of a real game."
+      ],
+      "link": {
+        "label": "Try the strategy picker",
+        "path": "/picker"
+      }
+    },
+    {
+      "heading": "Where the numbers come from",
+      "body": [
+        "Every number comes from an exact formula or from a simulator with a fixed seed, so anyone can repeat it. AI searches through the options but writes no numbers. Automated tests check the models before each release."
+      ],
+      "link": {
+        "label": "How the numbers are computed",
+        "path": "/methodology"
+      }
+    },
+    {
+      "heading": "How games are chosen",
+      "body": [
+        "The catalogue lists more than 9,000 games with the RTP they declare. Play buttons open games at one online casino. Recommended games and Lab picks are that casino's own games and the games of one studio, not a ranking of the whole market."
+      ],
+      "link": {
+        "label": "Open the catalogue",
+        "path": "/games"
+      }
+    },
+    {
+      "heading": "Open data",
+      "body": [
+        "Our study of eight betting systems, 10,000 sessions each on roulette and a crash game, is free to download and reuse under CC BY 4.0."
+      ],
+      "link": {
+        "label": "Read the study and get the data",
+        "path": "/research/betting-systems"
+      }
+    }
+  ]
+}

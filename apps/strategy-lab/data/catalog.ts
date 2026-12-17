@@ -107,15 +107,15 @@ const PREDICTOR_LANDINGS: Record<string, string> = Object.fromEntries(
 )
 
 /**
- * The predictor page of a game: its landing when it has one, else the hub opened on it. Only the Spinarium Originals
- * have a predictor, other games none.
+ * The predictor page of a game: its landing when it has one, else the hub, which a click opens on that game
+ * (usePredictorGame). Only the Spinarium Originals have a predictor, other games none.
  */
 export function getPredictorPath(game: Pick<CatalogGame, 'alias'>): string | undefined {
   if (!PREDICTOR_ORIGINALS.some((item) => item.alias === game.alias)) {
     return undefined
   }
 
-  return PREDICTOR_LANDINGS[game.alias] ?? `/ai-predictor?game=${game.alias}`
+  return PREDICTOR_LANDINGS[game.alias] ?? '/ai-predictor'
 }
 
 export function isFeatured(game: CatalogGame): boolean {

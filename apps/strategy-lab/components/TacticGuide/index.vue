@@ -153,7 +153,8 @@
       <div :class="$style.planHead">
         <img
           :src="getGameCover(pick.game)"
-          alt=""
+          :alt="pick.game.title"
+          aria-hidden="true"
           width="72"
           height="72"
           :class="$style.planCover"

@@ -474,7 +474,7 @@ describe('predictor games', () => {
     const path = (alias: string): string | undefined => getPredictorPath({ alias })
     expect(path('aviaspin')).toBe('/aviator/predictor')
     expect(path('tower')).toBe('/mines/predictor')
-    expect(path('roulette')).toBe('/ai-predictor?game=roulette')
+    expect(path('roulette')).toBe('/ai-predictor')
     expect(path('keno')).toBeUndefined()
   })
 })

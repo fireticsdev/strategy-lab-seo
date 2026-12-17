@@ -1,0 +1,45 @@
+{
+  "title": "1-3-2-6 Betting System: Simulator and Best Games",
+  "description": "1-3-2-6 betting system: bet 1, 3, 2 and 6 chips while you win, go back to 1 after a loss. What each step pays, the odds of a full run and the best games.",
+  "h1": "1-3-2-6 betting system: where it works best",
+  "lead": "Bet 1, 3, 2 and 6 chips while you win, and go back to 1 after any loss. The lab finds the games where it reaches your goal most often.",
+  "sections": [
+    {
+      "heading": "What each step pays",
+      "body": [
+        "Four wins in a row on an even-money bet pay 1 + 3 + 2 + 6 = 12 chips. A loss on the first bet costs 1 chip, on the second bet 2 chips in total.",
+        "After two wins the cycle can no longer end down. A loss on the third bet leaves you 2 chips up, a loss on the fourth leaves you even."
+      ]
+    },
+    {
+      "heading": "How often the run completes",
+      "body": [
+        "Four reds in a row come up in (18/37)⁴ = 5.6% of cycles on a single-zero wheel, about 1 in 18. Two in a row, enough to make the cycle safe, come up in 23.7%."
+      ]
+    },
+    {
+      "heading": "1-3-2-6 and Paroli over 200 rounds",
+      "body": [
+        "In our roulette study, 10,000 sessions with $100 and a $1 first bet, 1-3-2-6 reached $150 in 9.0% of sessions and Paroli in 4.4%. Both rarely lose the whole bankroll: 1-3-2-6 did in 0.3% of sessions. In 90.8% it was still playing after 200 rounds."
+      ],
+      "link": {
+        "label": "See all eight systems on the same rounds",
+        "path": "/research/betting-systems"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does 1-3-2-6 work best?",
+      "answer": "Run the game picker above: it ranks every game and version for 1-3-2-6 and your goal."
+    },
+    {
+      "question": "What do I bet after the fourth win?",
+      "answer": "One chip again. The fourth win ends the cycle, 12 chips up."
+    },
+    {
+      "question": "Does 1-3-2-6 beat the house edge?",
+      "answer": "No. It decides how much to bet, not how often a bet wins. The average cost stays 2.7% of everything you bet on single-zero roulette."
+    }
+  ]
+}

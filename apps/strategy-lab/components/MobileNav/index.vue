@@ -56,7 +56,8 @@
           >
             <img
               :src="game.cover"
-              alt=""
+              :alt="game.title"
+              aria-hidden="true"
               width="48"
               height="48"
             />

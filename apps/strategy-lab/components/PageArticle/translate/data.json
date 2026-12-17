@@ -1,62 +1,142 @@
 {
   "bn": {
-    "ComponentsPageArticle.faq_da75": "সাধারণ প্রশ্ন"
+    "ComponentsPageArticle.author_02bd": "লেখক",
+    "ComponentsPageArticle.faq_da75": "সাধারণ প্রশ্ন",
+    "ComponentsPageArticle.how_the_nu_5ec1": "সংখ্যাগুলো কীভাবে হিসাব করা হয়",
+    "ComponentsPageArticle.rtp_from_t_2534": "প্রদানকারীর দেওয়া RTP",
+    "ComponentsPageArticle.updated_0f81": "হালনাগাদ"
   },
   "cs": {
-    "ComponentsPageArticle.faq_da75": "Časté dotazy"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "Časté dotazy",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Jak se čísla počítají",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP podle poskytovatele",
+    "ComponentsPageArticle.updated_0f81": "Aktualizováno"
   },
   "da": {
-    "ComponentsPageArticle.faq_da75": "Ofte stillede spørgsmål"
+    "ComponentsPageArticle.author_02bd": "Forfatter",
+    "ComponentsPageArticle.faq_da75": "Ofte stillede spørgsmål",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Sådan beregnes tallene",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP fra udbyderen",
+    "ComponentsPageArticle.updated_0f81": "Opdateret"
   },
   "de": {
-    "ComponentsPageArticle.faq_da75": "FAQ"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "FAQ",
+    "ComponentsPageArticle.how_the_nu_5ec1": "So werden die Zahlen berechnet",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP laut Anbieter",
+    "ComponentsPageArticle.updated_0f81": "Aktualisiert"
   },
   "en": {
-    "ComponentsPageArticle.faq_da75": "FAQ"
+    "ComponentsPageArticle.author_02bd": "Author",
+    "ComponentsPageArticle.faq_da75": "FAQ",
+    "ComponentsPageArticle.how_the_nu_5ec1": "How the numbers are computed",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP from the provider",
+    "ComponentsPageArticle.updated_0f81": "Updated"
   },
   "es": {
-    "ComponentsPageArticle.faq_da75": "Preguntas frecuentes"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "Preguntas frecuentes",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Cómo se calculan los números",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP según el proveedor",
+    "ComponentsPageArticle.updated_0f81": "Actualizado"
   },
   "fi": {
-    "ComponentsPageArticle.faq_da75": "UKK"
+    "ComponentsPageArticle.author_02bd": "Tekijä",
+    "ComponentsPageArticle.faq_da75": "UKK",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Näin luvut lasketaan",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP pelintarjoajan mukaan",
+    "ComponentsPageArticle.updated_0f81": "Päivitetty"
   },
   "fr": {
-    "ComponentsPageArticle.faq_da75": "FAQ"
+    "ComponentsPageArticle.author_02bd": "Auteur",
+    "ComponentsPageArticle.faq_da75": "FAQ",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Comment les chiffres sont calculés",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP selon le fournisseur",
+    "ComponentsPageArticle.updated_0f81": "Mis à jour"
   },
   "hi": {
-    "ComponentsPageArticle.faq_da75": "अक्सर पूछे जाने वाले सवाल"
+    "ComponentsPageArticle.author_02bd": "लेखक",
+    "ComponentsPageArticle.faq_da75": "अक्सर पूछे जाने वाले सवाल",
+    "ComponentsPageArticle.how_the_nu_5ec1": "संख्याओं की गणना कैसे होती है",
+    "ComponentsPageArticle.rtp_from_t_2534": "प्रदाता के अनुसार RTP",
+    "ComponentsPageArticle.updated_0f81": "अपडेट किया गया"
   },
   "hu": {
-    "ComponentsPageArticle.faq_da75": "GYIK"
+    "ComponentsPageArticle.author_02bd": "Szerző",
+    "ComponentsPageArticle.faq_da75": "GYIK",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Így számoljuk a számokat",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP a szolgáltató szerint",
+    "ComponentsPageArticle.updated_0f81": "Frissítve"
   },
   "it": {
-    "ComponentsPageArticle.faq_da75": "FAQ"
+    "ComponentsPageArticle.author_02bd": "Autore",
+    "ComponentsPageArticle.faq_da75": "FAQ",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Come si calcolano i numeri",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP secondo il provider",
+    "ComponentsPageArticle.updated_0f81": "Aggiornato"
   },
   "nl": {
-    "ComponentsPageArticle.faq_da75": "Veelgestelde vragen"
+    "ComponentsPageArticle.author_02bd": "Auteur",
+    "ComponentsPageArticle.faq_da75": "Veelgestelde vragen",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Zo worden de cijfers berekend",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP volgens de aanbieder",
+    "ComponentsPageArticle.updated_0f81": "Bijgewerkt"
   },
   "no": {
-    "ComponentsPageArticle.faq_da75": "Ofte stilte spørsmål"
+    "ComponentsPageArticle.author_02bd": "Forfatter",
+    "ComponentsPageArticle.faq_da75": "Ofte stilte spørsmål",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Slik beregnes tallene",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP fra leverandøren",
+    "ComponentsPageArticle.updated_0f81": "Oppdatert"
   },
   "pl": {
-    "ComponentsPageArticle.faq_da75": "FAQ"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "FAQ",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Jak obliczamy liczby",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP według dostawcy",
+    "ComponentsPageArticle.updated_0f81": "Zaktualizowano"
   },
   "pt": {
-    "ComponentsPageArticle.faq_da75": "Perguntas frequentes"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "Perguntas frequentes",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Como são calculados os números",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP segundo o fornecedor",
+    "ComponentsPageArticle.updated_0f81": "Atualizado"
   },
   "ro": {
-    "ComponentsPageArticle.faq_da75": "Întrebări frecvente"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "Întrebări frecvente",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Cum se calculează cifrele",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP conform furnizorului",
+    "ComponentsPageArticle.updated_0f81": "Actualizat"
   },
   "ru": {
-    "ComponentsPageArticle.faq_da75": "Вопросы и ответы"
+    "ComponentsPageArticle.author_02bd": "Автор",
+    "ComponentsPageArticle.faq_da75": "Вопросы и ответы",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Как считаются числа",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP по данным провайдера",
+    "ComponentsPageArticle.updated_0f81": "Обновлено"
   },
   "sk": {
-    "ComponentsPageArticle.faq_da75": "Časté otázky"
+    "ComponentsPageArticle.author_02bd": "Autor",
+    "ComponentsPageArticle.faq_da75": "Časté otázky",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Ako sa čísla počítajú",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP podľa poskytovateľa",
+    "ComponentsPageArticle.updated_0f81": "Aktualizované"
   },
   "sl": {
-    "ComponentsPageArticle.faq_da75": "Pogosta vprašanja"
+    "ComponentsPageArticle.author_02bd": "Avtor",
+    "ComponentsPageArticle.faq_da75": "Pogosta vprašanja",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Kako se izračunajo številke",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP po podatkih ponudnika",
+    "ComponentsPageArticle.updated_0f81": "Posodobljeno"
   },
   "sv": {
-    "ComponentsPageArticle.faq_da75": "Vanliga frågor"
+    "ComponentsPageArticle.author_02bd": "Författare",
+    "ComponentsPageArticle.faq_da75": "Vanliga frågor",
+    "ComponentsPageArticle.how_the_nu_5ec1": "Så beräknas siffrorna",
+    "ComponentsPageArticle.rtp_from_t_2534": "RTP enligt leverantören",
+    "ComponentsPageArticle.updated_0f81": "Uppdaterad"
   }
 }

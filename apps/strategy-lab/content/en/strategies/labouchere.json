@@ -1,0 +1,45 @@
+{
+  "title": "Labouchère Betting System: Example and Best Games",
+  "description": "Labouchère system: bet the first plus the last number of a line, cross both out after a win, add the bet after a loss. A worked example and the best games.",
+  "h1": "Labouchère system: where it works best",
+  "lead": "Write a line of numbers and bet the first plus the last. A win crosses both out, a loss adds the bet to the end. The lab finds the games where it reaches your goal most often.",
+  "sections": [
+    {
+      "heading": "An example with the line 1-2-3-4",
+      "body": [
+        "The first bet is 1 + 4 = 5 chips. After a win the line is 2-3 and the next bet is 5 again. A second win clears the line, and the cycle ends 10 chips up.",
+        "After a loss the line grows to 1-2-3-4-5 and the next bet is 1 + 5 = 6. On even-money bets a cleared line always pays the sum you wrote at the start, 10 chips here, however many bets it took."
+      ]
+    },
+    {
+      "heading": "What a losing run costs",
+      "body": [
+        "Four losses in a row cost 5 + 6 + 7 + 8 = 26 chips, and the next bet is 9. Ten in a row cost 95 chips: a 100-chip budget survives them, but cannot cover the next bet of 15."
+      ]
+    },
+    {
+      "heading": "It often reaches the goal, and often loses it all",
+      "body": [
+        "In our roulette study, 10,000 sessions with $100 and a $1 chip, Labouchère reached $150 in 60.7% of sessions, the most of the eight systems. It lost the bankroll in the other 39.3%, and the average session ended $8.81 down."
+      ],
+      "link": {
+        "label": "See all eight systems on the same rounds",
+        "path": "/research/betting-systems"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does Labouchère work best?",
+      "answer": "Run the game picker above: it ranks every game and version for Labouchère and your goal."
+    },
+    {
+      "question": "Can the line clear with more losses than wins?",
+      "answer": "Yes. A win removes two numbers and a loss adds one, so the line gets shorter whenever you win more than one bet in three. The bets grow on the way, and that is where the budget runs out."
+    },
+    {
+      "question": "Can I write a different line?",
+      "answer": "Yes. The sum of the line is the profit of a cleared cycle, and the first plus the last number is the opening bet. The lab plays 1-2-3-4."
+    }
+  ]
+}

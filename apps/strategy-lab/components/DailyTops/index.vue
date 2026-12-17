@@ -151,7 +151,8 @@
               >
                 <img
                   :src="getGameCover(row.game)"
-                  alt=""
+                  :alt="row.game.title"
+                  aria-hidden="true"
                   width="40"
                   height="40"
                   loading="lazy"
@@ -253,7 +254,8 @@
           >
             <img
               :src="getGameCover(row.game)"
-              alt=""
+              :alt="row.game.title"
+              aria-hidden="true"
               width="40"
               height="40"
               loading="lazy"

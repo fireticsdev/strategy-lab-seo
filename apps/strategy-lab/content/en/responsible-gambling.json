@@ -1,0 +1,56 @@
+{
+  "title": "Responsible Gambling: Cost, Limits, Signs and Free Help",
+  "description": "What a casino session costs on average, which limits to set before you start, the signs that it is time to stop and where to get free help with gambling.",
+  "h1": "Responsible gambling",
+  "lead": "Casino games return less than they take in over time. Play with money you can afford to lose, and stop when you have had enough.",
+  "sections": [
+    {
+      "heading": "What a session costs on average",
+      "body": [
+        "Multiply everything you bet by the house edge. $1 on red for 200 rounds is $200 in bets, and at 2.7% that costs $5.41 on average. No betting system changes the 2.7%."
+      ],
+      "link": {
+        "label": "Eight systems against the same edge",
+        "path": "/research/betting-systems"
+      }
+    },
+    {
+      "heading": "Limits to set before you start",
+      "body": [
+        "Decide the budget, the goal and the finish time before the first round, and leave when you reach any of them. Many casinos also let you limit deposits or close the account for a while in its settings."
+      ]
+    },
+    {
+      "heading": "Signs that it is time to stop",
+      "body": [
+        "You bet to win back losses, play longer than you planned, hide it from people close to you, or use money meant for rent, food or debts."
+      ]
+    },
+    {
+      "heading": "Adults only",
+      "body": [
+        "Gambling is for people aged 18 or over, or the legal age where you live if it is higher. Do not leave a casino account open on a device that children use."
+      ]
+    },
+    {
+      "heading": "Free help online",
+      "body": [
+        "Gambling Therapy gives free practical advice and emotional support to anyone affected by gambling."
+      ],
+      "link": {
+        "label": "Open Gambling Therapy",
+        "path": "https://www.gamblingtherapy.org/"
+      }
+    },
+    {
+      "heading": "Meetings",
+      "body": [
+        "Gamblers Anonymous holds meetings for people who want to stop gambling. There are no dues or fees."
+      ],
+      "link": {
+        "label": "Open Gamblers Anonymous",
+        "path": "https://gamblersanonymous.org/"
+      }
+    }
+  ]
+}

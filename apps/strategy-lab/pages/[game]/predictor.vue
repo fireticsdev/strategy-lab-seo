@@ -5,6 +5,7 @@
       :lead="content.lead"
       :lang="content.lang"
       :cover="game.cover"
+      :coverAlt="game.title"
       :eyebrow="t('AI predictor')"
       :breadcrumbs="breadcrumbs"
     >

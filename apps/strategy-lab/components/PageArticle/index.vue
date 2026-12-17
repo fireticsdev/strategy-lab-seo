@@ -1,5 +1,50 @@
 <template>
-  <div :class="$style.band">
+  <div
+    :class="$style.band"
+    :data-first="props.first || undefined"
+  >
+    <!-- Who made the page, when it last changed and where its RTP comes from. -->
+    <p
+      class="lab-shell text-body-xs"
+      :class="$style.byline"
+      data-testid="page-byline"
+    >
+      <span>
+        {{ t('Author') }}:
+        <NuxtLink :to="localePath('/about')">{{ SITE_NAME }}</NuxtLink>
+      </span>
+      <span v-if="updated">
+        {{ t('Updated') }}:
+        <time
+          :datetime="updated.date"
+          data-allow-mismatch="text"
+        >
+          {{ updated.text }}
+        </time>
+      </span>
+      <NuxtLink
+        v-if="!props.first && props.content.id !== 'methodology'"
+        :to="localePath('/methodology')"
+      >
+        {{ t('How the numbers are computed') }}
+      </NuxtLink>
+      <span v-if="props.sources.length">
+        {{ t('RTP from the provider') }}:
+        <template
+          v-for="(source, index) in props.sources"
+          :key="source.href"
+        >
+          {{ index ? ', ' : '' }}
+          <a
+            :href="source.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ source.title }}
+          </a>
+        </template>
+      </span>
+    </p>
     <article
       class="lab-shell"
       :class="$style.root"
@@ -86,11 +131,31 @@
   // The SEO text of a page as the last chapter: numbered cards on the left, the questions as one list on the right
   // with the first answer open. Sits on a band, so the page ends on a filled block, not on loose paragraphs.
   import type { LocalizedPageContent } from '@/composables/page-content'
+  import type { LabSource } from '@/data/lab'
+
+  import { SITE_NAME } from '@/data/site'
 
   // The text keeps its own language (lang): English on a locale without its own text, under the translated UI.
-  const props = withDefaults(defineProps<{ content: LocalizedPageContent }>(), {})
+  // `first`: the text is the whole page, right under its head (LabInfoPage). `sources`: provider pages of its RTP.
+  const props = withDefaults(
+    defineProps<{ content: LocalizedPageContent; first?: boolean; sources?: LabSource[] }>(),
+    { sources: () => [] },
+  )
 
-  const { localePath, t } = useLocale()
+  const { locale, localePath, t } = useLocale()
+  // The day as the file states it, whatever the time zone of the server or the visitor.
+  const updated = computed(() => {
+    const date = props.content.updated?.slice(0, 10)
+
+    return date
+      ? {
+          date,
+          text: new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(
+            new Date(date),
+          ),
+        }
+      : undefined
+  })
   const sections = computed(() => props.content.sections ?? [])
   const hasFaq = computed(() => Boolean(props.content.faq?.length))
 </script>
@@ -105,6 +170,39 @@
     @media (max-width: 1024px) {
       margin-bottom: -48px;
       padding-block: 40px 48px;
+    }
+
+    /* Right under the page head, without the gap of .lab-page between them. */
+    &[data-first] {
+      margin-top: -64px;
+      border-top: 0;
+
+      @media (max-width: 1024px) {
+        margin-top: -48px;
+      }
+
+      @media (max-width: 600px) {
+        margin-top: -36px;
+      }
+    }
+  }
+
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-bottom: 20px;
+    color: var(--lab-faint);
+
+    a {
+      color: var(--lab-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--lab-accent);
     }
   }
 

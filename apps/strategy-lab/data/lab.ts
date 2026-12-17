@@ -16,6 +16,7 @@ import { drawProbability } from '../utils/sim/draw'
 import { getPlinkoTable, type PlinkoRisk } from '../utils/sim/games'
 import { createSlotModel, type Volatility } from '../utils/sim/slot'
 
+export type InfoPageId = (typeof INFO_PAGE_IDS)[number]
 export interface LabGame {
   /** The catalogue game behind it, for games outside the eight lab pages. */
   catalog?: CatalogGame
@@ -34,8 +35,11 @@ export interface LabGame {
   round: LabRoundKind
   /** The own Spinarium game is a similar mechanic, not the same one (Tower against Mines). */
   similar?: boolean
-  /** Provider page of the page game, where one was checked. RTP of every version: catalogue and API above. */
-  source?: { href: string; title: string }
+  /**
+   * Provider page that states the RTP of the page game, checked on 17 December 2026 (TaDa Gaming has none for Mines).
+   * RTP of every version: catalogue and API above.
+   */
+  source?: LabSource
   targets: LabTarget[]
   title: string
   /** Versions of the mechanic, the page game and the Spinarium original among them. */
@@ -48,6 +52,12 @@ export type LabGoal = 'double' | 'half' | 'long'
 
 /** How the analysis shows single rounds. */
 export type LabRoundKind = 'dice' | 'multiplier' | 'plinko' | 'roulette' | 'slot' | 'steps'
+
+/** A page that states a number shown on the site. */
+export interface LabSource {
+  href: string
+  title: string
+}
 
 export interface LabTarget {
   id: string
@@ -94,7 +104,14 @@ export const LAB_BET_LIMITS = { max: 10_000, min: 0.1 } as const
 export const LAB_GOALS: LabGoal[] = ['half', 'double', 'long']
 export const LAB_TACTICS: StrategyId[] = ['flat', 'martingale', 'fibonacci', 'dalembert', 'paroli']
 export const ALL_TACTICS: StrategyId[] = [...LAB_TACTICS, 'labouchere', 'oscars-grind', 'one-three-two-six']
-export const TACTIC_PAGES: StrategyId[] = ['martingale', 'fibonacci', 'dalembert']
+export const TACTIC_PAGES: StrategyId[] = [
+  'martingale',
+  'fibonacci',
+  'dalembert',
+  'paroli',
+  'labouchere',
+  'one-three-two-six',
+]
 
 const GOAL_PROFIT: Record<LabGoal, null | number> = { double: 100, half: 50, long: null }
 const ROULETTE_PAYOUT = { dozen: 3, red: 2, straight: 36 } as const
@@ -145,7 +162,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     primary: 'inout-chicken-road',
     round: 'steps',
     similar: true,
-    source: { href: 'https://inout.games/games/chicken-road/', title: 'InOut Games · Chicken Road' },
+    source: { href: 'https://inout.games/game/chicken-road', title: 'InOut Games · Chicken Road' },
     targets: multipliers(1.5, 2, 3, 5),
     title: 'Chicken Road',
     versions: [
@@ -172,6 +189,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     id: 'dice',
     primary: 'spribe-dice',
     round: 'dice',
+    source: { href: 'https://spribe.co/games/dice', title: 'SPRIBE · Dice' },
     targets: multipliers(2, 3, 5, 10),
     title: 'Dice',
     versions: [
@@ -185,6 +203,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     id: 'limbo',
     primary: 'bgaming-limbo',
     round: 'multiplier',
+    source: { href: 'https://bgaming.com/games/limbo-xy', title: 'BGaming · Limbo XY' },
     targets: multipliers(1.5, 2, 3, 10),
     title: 'Limbo',
     versions: [
@@ -218,6 +237,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     id: 'plinko',
     primary: 'spribe-plinko',
     round: 'plinko',
+    source: { href: 'https://spribe.co/games/plinko', title: 'SPRIBE · Plinko' },
     targets: [
       { id: 'low', plinko: 'low' },
       { id: 'medium', plinko: 'medium' },
@@ -236,6 +256,7 @@ export const LAB_GAMES: Record<LabGameId, LabGame> = {
     id: 'roulette',
     primary: 'bgaming-roulette',
     round: 'roulette',
+    source: { href: 'https://bgaming.com/games/european-roulette', title: 'BGaming · European Roulette' },
     targets: [
       { id: 'red', roulette: 'red' },
       { id: 'dozen', roulette: 'dozen' },
@@ -281,8 +302,11 @@ export const ODDS_TABLE_GAMES: LabGameId[] = ['aviator', 'crash', 'mines']
 /** Predictor landings merged into the game page: their old URLs redirect there. */
 export const MERGED_PREDICTOR_GAMES: LabGameId[] = ['chicken-road', 'roulette']
 
-/** Pages that exist but have nothing to rank for (an empty comparison list): noindex and not in the sitemap. */
-export const NOINDEX_PAGE_IDS: string[] = ['compare']
+/** Pages about the site itself, linked from the footer. */
+export const INFO_PAGE_IDS = ['about', 'terms', 'responsible-gambling'] as const
+
+/** Pages that exist but have nothing to rank for (an empty comparison list, the terms): noindex, not in the sitemap. */
+export const NOINDEX_PAGE_IDS: string[] = ['compare', 'terms']
 
 /** Every page of the site. Content files for other ids are ignored: not prerendered, not in the sitemap. */
 export const LAB_PAGE_IDS: string[] = [
@@ -299,6 +323,7 @@ export const LAB_PAGE_IDS: string[] = [
   'wagering-calculator',
   'methodology',
   'research/betting-systems',
+  ...INFO_PAGE_IDS,
 ]
 
 export interface LabPlan {

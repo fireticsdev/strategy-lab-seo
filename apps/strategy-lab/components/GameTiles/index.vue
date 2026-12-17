@@ -20,7 +20,8 @@
     >
       <img
         :src="item.cover"
-        alt=""
+        :alt="item.title"
+        aria-hidden="true"
         width="72"
         height="72"
         loading="lazy"

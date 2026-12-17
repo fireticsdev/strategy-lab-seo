@@ -42,7 +42,10 @@
         </div>
       </template>
     </LabPageHead>
-    <LabPageArticle :content="content" />
+    <LabPageArticle
+      :content="content"
+      :sources="sources"
+    />
     <LabMoreTools testid="methodology-tools" />
   </div>
 </template>
@@ -50,7 +53,7 @@
 <script setup lang="ts">
   // How the numbers are made: models, RTP sources, seed, session rules and tests. The facts beside the heading are
   // the constants the code runs with, so the page cannot drift from the simulator.
-  import { LAB_ROUNDS, LAB_SEED, LAB_SESSIONS } from '@/data/lab'
+  import { LAB_GAME_IDS, LAB_GAMES, LAB_ROUNDS, LAB_SEED, LAB_SESSIONS } from '@/data/lab'
   import { SYSTEMS_STUDY } from '@/data/research'
 
   const { localePath, t } = useLocale()
@@ -68,7 +71,10 @@
     { label: t('Interval of a share'), value: t('95% Wilson') },
   ])
 
-  useSeo({ breadcrumbs, content, id: 'methodology' })
+  // Every provider page behind the RTP of the page games.
+  const sources = LAB_GAME_IDS.flatMap((id) => LAB_GAMES[id].source ?? [])
+
+  useSeo({ breadcrumbs, content, id: 'methodology', sources })
 </script>
 
 <style module>

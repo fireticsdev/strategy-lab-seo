@@ -54,7 +54,8 @@
             :src="tile.game.cover"
             :srcset="getTileSrcset(tile.game.cover)"
             :sizes="TILE_COVER_SIZES"
-            alt=""
+            :alt="tile.game.title"
+            aria-hidden="true"
             width="104"
             height="104"
             :loading="index < PHONE_TILES ? 'eager' : 'lazy'"
@@ -184,7 +185,8 @@
             >
               <img
                 :src="game.cover"
-                alt=""
+                :alt="game.title"
+                aria-hidden="true"
                 width="44"
                 height="44"
                 loading="lazy"
@@ -236,7 +238,8 @@
             >
               <img
                 :src="getGameCover(game)"
-                alt=""
+                :alt="game.title"
+                aria-hidden="true"
                 width="44"
                 height="44"
                 loading="lazy"

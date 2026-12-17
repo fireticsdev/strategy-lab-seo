@@ -6,7 +6,8 @@
     <header :class="$style.head">
       <img
         :src="primary.cover"
-        alt=""
+        :alt="primary.title"
+        aria-hidden="true"
         width="56"
         height="56"
         :class="$style.cover"
@@ -73,7 +74,8 @@
           <img
             v-if="bestVersion.cover"
             :src="bestVersion.cover"
-            alt=""
+            :alt="bestVersion.title"
+            aria-hidden="true"
             width="44"
             height="44"
             loading="lazy"

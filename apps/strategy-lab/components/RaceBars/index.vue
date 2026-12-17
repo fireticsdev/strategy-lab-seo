@@ -23,7 +23,8 @@
       <img
         v-if="item.cover"
         :src="item.cover"
-        alt=""
+        :alt="item.label"
+        aria-hidden="true"
         width="40"
         height="40"
         loading="lazy"

@@ -144,6 +144,7 @@
             :to="localePath(predictorPath)"
             :class="$style.tile"
             data-testid="game-sheet-predictor"
+            @click="predictorGame = game.alias"
           >
             <span :class="$style.icon">
               <BrickIcon
@@ -263,6 +264,7 @@
   const { money } = useCurrency()
   const sheet = useGameSheet()
   const compare = useCompare()
+  const predictorGame = usePredictorGame()
   const spinarium = useSpinarium()
   const search = useSearch()
   const route = useRoute()

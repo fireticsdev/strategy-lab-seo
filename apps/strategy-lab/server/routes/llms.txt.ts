@@ -1,6 +1,6 @@
 // /llms.txt (llmstxt.org): what the site is and its indexable English pages, for AI assistants and search.
 // Titles and descriptions come from content/en at build time (nuxt.config, llmsPages); prerendered.
-import { LAB_GAME_IDS, TACTIC_PAGES } from '../../data/lab'
+import { INFO_PAGE_IDS, LAB_GAME_IDS, TACTIC_PAGES } from '../../data/lab'
 import { SYSTEMS_STUDY } from '../../data/research'
 import { DEFAULT_LOCALE, getLocalizedPath } from '../../data/site'
 
@@ -17,6 +17,7 @@ const SECTIONS: { takes: (id: string) => boolean; title: string }[] = [
     title: 'Betting systems',
   },
   { takes: (id) => id.startsWith('research/') || id === 'methodology', title: 'Research and methods' },
+  { takes: (id) => (INFO_PAGE_IDS as readonly string[]).includes(id), title: 'About the site' },
   { takes: () => true, title: 'Tools' },
 ]
 

@@ -44,7 +44,17 @@
       class="lab-shell text-body-xs"
       :class="$style.base"
     >
-      <p>© {{ year }} {{ SITE_NAME }}</p>
+      <div :class="$style.site">
+        <span>© {{ year }} {{ SITE_NAME }}</span>
+        <NuxtLink
+          v-for="page in infoPages"
+          :key="page.id"
+          :to="localePath(page.path)"
+          :data-testid="`footer-${page.id}`"
+        >
+          {{ page.name }}
+        </NuxtLink>
+      </div>
       <!-- The page in every language it is written in: plain links, so crawlers reach each version from any page. -->
       <p
         v-if="languages.length > 1"
@@ -75,8 +85,7 @@
 </template>
 
 <script setup lang="ts">
-  import { getPredictorPath, PREDICTOR_ORIGINALS } from '@/data/catalog'
-  import { getOwnVersion, LAB_GAME_IDS, LAB_GAMES, PREDICTOR_GAMES } from '@/data/lab'
+  import { LAB_GAME_IDS, LAB_GAMES, PREDICTOR_GAMES } from '@/data/lab'
   import { getLocalizedPath, getPageIdOfPath, LOCALE_NAMES, LOCALES, SITE_NAME } from '@/data/site'
   import { storeLocale } from '@/utils/browser-locale'
 
@@ -89,6 +98,7 @@
   const { locale, localePath, t } = useLocale()
   const route = useRoute()
   const year = new Date().getFullYear()
+  const infoPages = useInfoPages()
 
   const languages = computed(() => {
     const path = getPageIdOfPath(route.path)
@@ -101,20 +111,12 @@
     }))
   })
 
-  // The predictor plays the recommended Originals only. The landings (/aviator/predictor) go first, named by their page's
-  // game, the query they answer; the other Originals open the hub on themselves.
-  const predictors: FooterLink[] = PREDICTOR_ORIGINALS.map((game) => {
-    const landing = PREDICTOR_GAMES.findIndex((id) => getOwnVersion(LAB_GAMES[id])?.id === game.alias)
-    const page = PREDICTOR_GAMES[landing]
-
-    return {
-      name: t('%s predictor', [page ? LAB_GAMES[page].title : game.title]),
-      order: landing === -1 ? PREDICTOR_GAMES.length : landing,
-      path: getPredictorPath(game) ?? '/ai-predictor',
-    }
-  })
-    .sort((left, right) => left.order - right.order)
-    .map(({ name, path }) => ({ name, path }))
+  // The predictor landings only (/aviator/predictor), named by their page's game, the query they answer. The other
+  // Originals are chosen on the hub itself: a link per game with a parameter would be one more address of one page.
+  const predictors: FooterLink[] = PREDICTOR_GAMES.map((id) => ({
+    name: t('%s predictor', [LAB_GAMES[id].title]),
+    path: `/${id}/predictor`,
+  }))
   const columns: { links: FooterLink[]; title: string; wide?: boolean }[] = [
     {
       links: [
@@ -137,6 +139,9 @@
         { name: 'Martingale', path: '/strategies/martingale' },
         { name: 'Fibonacci', path: '/strategies/fibonacci' },
         { name: "D'Alembert", path: '/strategies/dalembert' },
+        { name: 'Paroli', path: '/strategies/paroli' },
+        { name: 'Labouchère', path: '/strategies/labouchere' },
+        { name: '1-3-2-6', path: '/strategies/one-three-two-six' },
         { name: t('Wagering calculator'), path: '/wagering-calculator' },
         { name: t('Methodology'), path: '/methodology' },
         { isNew: true, name: t('Betting systems study'), path: '/research/betting-systems' },
@@ -249,7 +254,14 @@
     }
   }
 
-  .languages a {
+  .site {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .languages a,
+  .site a {
     transition: color 0.15s ease;
 
     &[aria-current] {

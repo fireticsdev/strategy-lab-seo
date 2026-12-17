@@ -1,4 +1,4 @@
-import { NOINDEX_PAGE_IDS } from '@/data/lab'
+import { type LabSource, NOINDEX_PAGE_IDS } from '@/data/lab'
 import { DEFAULT_LOCALE, getLocalizedPath, getOgLocale } from '@/data/site'
 import { isFlagOn } from '@/utils/flag'
 
@@ -11,12 +11,19 @@ export interface SeoBreadcrumb {
 }
 
 export interface SeoOptions {
+  /** The page is an article: its text gets an Article node of its own. */
+  article?: boolean
   breadcrumbs?: SeoBreadcrumb[]
   content: LocalizedPageContent
   id: string
+  /** Pages a collection page lists, in order. */
+  items?: SeoBreadcrumb[]
   preview?: boolean
   /** Extra JSON-LD nodes, e.g. WebApplication for a simulator page. */
   schema?: Record<string, unknown>[]
+  /** Provider pages that state the RTP behind the page's numbers. */
+  sources?: LabSource[]
+  type?: 'AboutPage' | 'CollectionPage'
 }
 
 /** The site's maker as one Schema.org node: the home page carries it, the study's Dataset names it as creator. */
@@ -55,12 +62,26 @@ export function useSeo(options: SeoOptions): void {
       : []
 
   const siteId = `${siteUrl}/#website`
+  const pageId = `${url}#webpage`
   const faq = options.content.faq ?? []
+  const types = [options.type, faq.length ? 'FAQPage' : undefined].filter(Boolean)
+  // Every page names its maker and the day its text or the models behind it changed, as its byline does.
+  const maker = { '@id': `${siteUrl}/#organization`, '@type': 'Organization', name: siteName, url: `${siteUrl}/` }
+  const authorship = {
+    author: maker,
+    ...(options.content.updated ? { dateModified: options.content.updated } : {}),
+    publisher: maker,
+  }
   const graph: Record<string, unknown>[] = [
     {
       // FAQPage is a WebPage with its visible questions. Google shows FAQ rich results only for government and health
       // sites, but the markup stays valid and other engines and AI search read it.
-      '@type': faq.length ? 'FAQPage' : 'WebPage',
+      '@id': pageId,
+      '@type': types.length > 1 ? types : (types[0] ?? 'WebPage'),
+      ...authorship,
+      ...(options.sources?.length
+        ? { citation: options.sources.map(({ href, title }) => ({ '@type': 'WebPage', name: title, url: href })) }
+        : {}),
       description: options.content.description,
       // The language of the text, which is English on a locale without its own text.
       inLanguage: options.content.lang,
@@ -79,6 +100,32 @@ export function useSeo(options: SeoOptions): void {
     },
     ...(options.schema ?? []),
   ]
+
+  if (options.items?.length) {
+    graph.push({
+      '@type': 'ItemList',
+      itemListElement: options.items.map((item, index) => ({
+        '@type': 'ListItem',
+        name: item.name,
+        position: index + 1,
+        url: `${siteUrl}${item.path}`,
+      })),
+      mainEntityOfPage: { '@id': pageId },
+      numberOfItems: options.items.length,
+    })
+  }
+
+  if (options.article) {
+    graph.push({
+      '@type': 'Article',
+      ...authorship,
+      description: options.content.description,
+      headline: options.content.h1,
+      image: `${siteUrl}/probaframe-social.png`,
+      inLanguage: options.content.lang,
+      mainEntityOfPage: { '@id': pageId },
+    })
+  }
 
   // The site and its maker, on the home page in every language it is written in; other pages point to the site by @id.
   // No sameAs or contact point: the site has no profiles or public address yet.

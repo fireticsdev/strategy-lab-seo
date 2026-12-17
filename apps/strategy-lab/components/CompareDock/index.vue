@@ -15,7 +15,7 @@
           v-for="game in compare.games.value.slice(0, 3)"
           :key="game.alias"
           :src="getGameCover(game)"
-          alt=""
+          :alt="game.title"
           width="32"
           height="32"
           :class="$style.thumb"

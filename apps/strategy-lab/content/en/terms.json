@@ -1,0 +1,52 @@
+{
+  "title": "Terms of Use: ProbaFrame Simulations, Links and Data",
+  "description": "Terms of use of ProbaFrame: who can use the site, what its simulations do and do not say, where the links to games lead and how the study data can be reused.",
+  "h1": "Terms of use",
+  "lead": "By using ProbaFrame you agree to these terms. They are short: the site shows simulations, runs no games and takes no money.",
+  "sections": [
+    {
+      "heading": "Who can use the site",
+      "body": [
+        "ProbaFrame is for people aged 18 or over, or of the legal gambling age where they live if it is higher."
+      ]
+    },
+    {
+      "heading": "What the results are",
+      "body": [
+        "Results are simulations of a game model at its published RTP. They describe chances over many rounds and do not predict or guarantee the result of a real one. A real game with the same RTP can spread its payouts differently."
+      ],
+      "link": {
+        "label": "How the models work",
+        "path": "/methodology"
+      }
+    },
+    {
+      "heading": "Links to games",
+      "body": [
+        "ProbaFrame runs no games, accepts no bets and holds no money. Play buttons open another site with its own terms. Check there that the game is available and legal in your country."
+      ]
+    },
+    {
+      "heading": "Names, covers and data",
+      "body": [
+        "Game names and covers belong to their owners. The data of the betting systems study is open under CC BY 4.0: you can reuse it with a link to its page."
+      ],
+      "link": {
+        "label": "Open the study",
+        "path": "/research/betting-systems"
+      }
+    },
+    {
+      "heading": "No warranty",
+      "body": [
+        "The site is free and provided as it is. It can contain mistakes or be unavailable. Decisions about your money are yours."
+      ]
+    },
+    {
+      "heading": "Changes",
+      "body": [
+        "These terms can change. The date at the top shows the latest version."
+      ]
+    }
+  ]
+}

@@ -15,7 +15,8 @@
       >
         <img
           :src="card.cover"
-          alt=""
+          :alt="card.title"
+          aria-hidden="true"
           width="72"
           height="72"
           loading="lazy"

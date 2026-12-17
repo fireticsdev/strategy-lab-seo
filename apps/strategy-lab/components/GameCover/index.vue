@@ -2,7 +2,8 @@
   <img
     v-if="image && !failed"
     :src="image"
-    alt=""
+    :alt="title"
+    aria-hidden="true"
     :class="$style.photo"
     :loading="priority ? 'eager' : 'lazy'"
     :fetchpriority="priority === 'high' ? 'high' : undefined"

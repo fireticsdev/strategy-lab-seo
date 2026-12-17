@@ -1,0 +1,49 @@
+{
+  "title": "Paroli Betting System: Simulator and Best Games",
+  "description": "Paroli betting system: double after a win, start over after three wins or a loss. What a winning run pays, how often it comes and the best games for it.",
+  "h1": "Paroli betting system: where it works best",
+  "lead": "Double after a win, go back to the first bet after a loss or three wins in a row. The lab finds the games where Paroli reaches your goal most often.",
+  "sections": [
+    {
+      "heading": "What one Paroli cycle pays",
+      "body": [
+        "On an even-money bet a cycle can end in two ways. Three wins in a row with bets of 1, 2 and 4 chips pay 7 chips. A loss at any step costs 1 chip: the rest of that bet came from the wins before it.",
+        "Three reds in a row come up in (18/37)³ = 11.5% of cycles on a single-zero wheel, about 1 in 9. In a crash game at RTP 97%, three cash-outs at ×2 in a row work in 0.485³ = 11.4%."
+      ]
+    },
+    {
+      "heading": "Small losses, few big sessions",
+      "body": [
+        "In our roulette study, 10,000 sessions with $100 and a $1 first bet, Paroli lost the whole bankroll once. It reached $150 in 4.4% of sessions, and 95.6% were still playing after 200 rounds. Martingale reached $150 in 59.6% of sessions and lost everything in 37.8%."
+      ],
+      "link": {
+        "label": "See all eight systems on the same rounds",
+        "path": "/research/betting-systems"
+      }
+    },
+    {
+      "heading": "Paroli and Martingale after a losing run",
+      "body": [
+        "Paroli raises the bet only after a win, so ten losses in a row cost 10 chips. Martingale doubles after each loss: the same ten would cost 1,023 chips, and a 100-chip budget covers only the first six."
+      ],
+      "link": {
+        "label": "How fast a Martingale bet grows",
+        "path": "/strategies/martingale"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does Paroli work best?",
+      "answer": "Run the game picker above: it ranks every game and version for Paroli and your goal."
+    },
+    {
+      "question": "Why stop after three wins?",
+      "answer": "Three is the classic rule and the one the lab plays. A fourth win would raise the cycle from 7 to 15 chips, but four reds in a row come up in 5.6% of cycles, three in 11.5%."
+    },
+    {
+      "question": "Does Paroli beat the house edge?",
+      "answer": "No. It changes how wins and losses spread over a session. The average cost stays 2.7% of everything you bet on single-zero roulette."
+    }
+  ]
+}

@@ -66,12 +66,14 @@
       {{ t('No games match. Try another name or category.') }}
     </p>
 
+    <!-- A new list per category: cards shared by two categories would slide to their new place (layout shift). -->
     <ul
       v-else
+      :key="category"
       :class="$style.grid"
       :aria-busy="state !== 'ready'"
     >
-      <template v-if="state !== 'ready'">
+      <template v-if="state !== 'ready' && !isPreview">
         <li
           v-for="index in 12"
           :key="index"
@@ -103,10 +105,11 @@
 </template>
 
 <script setup lang="ts">
-  import { FEATURED_PROVIDER, isFeatured, ORIGINALS, POGGIPLAY } from '@/data/catalog'
+  import { FEATURED_GAMES, FEATURED_PROVIDER, isFeatured, ORIGINALS, POGGIPLAY } from '@/data/catalog'
   // The whole Spinarium catalogue: search, categories (Spinarium Originals and PoggiPlay first), sort. A card opens
   // the game sheet; the corner button adds it to the comparison. `/games?category=…&sort=…&q=…` sets the filters
-  // (the home page "View all" links) and `/games?game=<catalogue id>` opens that game's sheet.
+  // (the home page "View all" links) and `/games?game=<catalogue id>` opens that game's sheet. Until the catalogue
+  // loads the list shows the bundled recommended games, which lead it anyway: they are in the HTML of the page.
   import meta from '@/data/catalog-meta.json'
 
   type Sort = 'az' | 'new' | 'popular' | 'rtp'
@@ -114,6 +117,11 @@
   const PAGE = 48
   /** Cards in the first screen: a row on desktop, three rows on phones. */
   const FIRST_SCREEN = 6
+  /** Recommended games shown before the catalogue loads. */
+  const PREVIEW = 24
+  /** Categories the bundled games cover in full: no other game comes before them there. */
+  const PREVIEW_CATEGORIES = ['all', 'original', 'poggiplay']
+  const FEATURED_RANK = new Map(FEATURED_GAMES.map((game, index) => [game.alias, index]))
   const SORTS: Sort[] = ['popular', 'rtp', 'new', 'az']
   const { t } = useLocale()
   const route = useRoute()
@@ -155,9 +163,17 @@
     { label: 'A–Z', value: 'az' },
   ])
 
+  const isPreview = computed(
+    () =>
+      state.value !== 'ready' &&
+      sort.value === 'popular' &&
+      !query.value.trim() &&
+      PREVIEW_CATEGORIES.includes(category.value),
+  )
   const filtered = computed(() => {
     const needle = query.value.trim().toLowerCase()
-    const list = catalog.games.value.filter(
+    const source = isPreview.value ? FEATURED_GAMES : catalog.games.value
+    const list = source.filter(
       (game) =>
         inCategory(game.category, game.provider) &&
         (!demoOnly.value || game.demo) &&
@@ -173,14 +189,16 @@
           (left, right) =>
             Number(isFeatured(right)) - Number(isFeatured(left)) ||
             Number(right.original) - Number(left.original) ||
-            Number(right.popular) - Number(left.popular),
+            Number(right.popular) - Number(left.popular) ||
+            // The catalogue file lists the recommended games in another order: keep the one already on the page.
+            (FEATURED_RANK.get(left.alias) ?? 0) - (FEATURED_RANK.get(right.alias) ?? 0),
         )
       case 'rtp':
         return list.toSorted((left, right) => (right.rtp ?? 0) - (left.rtp ?? 0))
       // no default
     }
   })
-  const visible = computed(() => filtered.value.slice(0, limit.value))
+  const visible = computed(() => filtered.value.slice(0, isPreview.value ? PREVIEW : limit.value))
 
   watch([query, category, sort, demoOnly], () => {
     limit.value = PAGE
@@ -215,6 +233,8 @@
   }
 
   onMounted(async () => {
+    // Before the load, so the list of another category never shows; after it, so `?game=` finds its game.
+    applyQuery()
     await catalog.load()
     applyQuery()
   })

@@ -5,7 +5,10 @@ import { DEFAULT_LOCALE } from '@/data/site'
 
 /** Page text with the language it is written in: the page's locale, or English where it has no text of its own. */
 export interface LocalizedPageContent extends PageContent {
+  id: string
   lang: string
+  /** When the text or the models behind its numbers last changed (data/content-dates.json, ISO time). */
+  updated?: string
 }
 
 export interface PageContent {
@@ -60,11 +63,15 @@ export async function usePageContent(id: string): Promise<LocalizedPageContent> 
     throw createError({ fatal: true, statusCode: 404, statusMessage: 'Page not found' })
   }
 
-  const { data } = await useAsyncData(`content:${contentLocale}:${id}`, () => loader())
+  const { data } = await useAsyncData(`content:${contentLocale}:${id}`, async () => {
+    const [content, dates] = await Promise.all([loader(), import('@/data/content-dates.json')])
+
+    return { ...content, updated: (dates.default as Record<string, string>)[`${contentLocale}/${id}`] }
+  })
 
   if (!data.value) {
     throw createError({ fatal: true, statusCode: 404, statusMessage: 'Page not found' })
   }
 
-  return { ...data.value, lang: contentLocale }
+  return { ...data.value, id, lang: contentLocale }
 }

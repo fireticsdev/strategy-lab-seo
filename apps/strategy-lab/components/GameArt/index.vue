@@ -4,9 +4,9 @@
     aria-hidden="true"
   >
     <img
-      v-if="image && !failed"
-      :src="image"
-      alt=""
+      v-if="art?.image && !failed"
+      :src="art.image"
+      :alt="art.title"
       :class="$style.photo"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority === 'high' ? 'high' : undefined"
@@ -42,7 +42,7 @@
     slug,
   } = defineProps<{ label?: string; priority?: 'eager' | 'high'; slug: string }>()
   const failed = ref(false)
-  const image = computed(() => ORIGINAL_GAMES.find((item) => item.id === slug || item.lab === slug)?.image)
+  const art = computed(() => ORIGINAL_GAMES.find((item) => item.id === slug || item.lab === slug))
   watch(
     () => slug,
     () => {

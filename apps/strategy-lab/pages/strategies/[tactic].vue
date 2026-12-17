@@ -64,6 +64,7 @@
   ]
 
   useSeo({
+    article: true,
     breadcrumbs,
     content,
     id,

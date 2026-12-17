@@ -70,7 +70,7 @@
           >
             <img
               :src="getGameCover(game)"
-              alt=""
+              :alt="game.title"
               width="64"
               height="64"
               loading="lazy"
@@ -169,7 +169,8 @@
         >
           <img
             :src="getGameCover(winner.game)"
-            alt=""
+            :alt="winner.game.title"
+            aria-hidden="true"
             width="64"
             height="64"
           />
@@ -407,7 +408,7 @@
               >
                 <img
                   :src="getGameCover(column.game)"
-                  alt=""
+                  :alt="column.game.title"
                   width="48"
                   height="48"
                 />
@@ -453,7 +454,8 @@
                   <img
                     v-if="columns[index]"
                     :src="getGameCover(columns[index].game)"
-                    alt=""
+                    :alt="columns[index].game.title"
+                    aria-hidden="true"
                     width="32"
                     height="32"
                   />

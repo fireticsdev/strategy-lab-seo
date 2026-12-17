@@ -44,12 +44,28 @@
 <script setup lang="ts">
   import { LAB_GAMES, PREDICTOR_GAMES } from '@/data/lab'
 
-  // The predictor on every Original it can play. `?game=<alias>` (from a game card or the game sheet) opens it on
-  // that Original. The games with a predictor landing of their own are linked below it.
+  // The predictor on every Original it can play. A click on a game page or in the game sheet opens it on that Original
+  // (usePredictorGame); `?game=<alias>` does the same for links from outside. The games with a predictor landing of
+  // their own are linked below it.
   const { localePath, t } = useLocale()
   const predictorPages = PREDICTOR_GAMES.map((id) => ({ id, title: LAB_GAMES[id].title }))
   const route = useRoute()
-  const queryGame = computed(() => (typeof route.query.game === 'string' ? route.query.game : undefined))
+  const clicked = usePredictorGame()
+  const opened = ref<string>()
+  const queryGame = computed(() => (typeof route.query.game === 'string' ? route.query.game : opened.value))
+
+  // One click opens the hub on its game once: the next visit starts from the game list again.
+  watch(
+    clicked,
+    (alias) => {
+      if (alias) {
+        opened.value = alias
+        clicked.value = undefined
+      }
+    },
+    { immediate: true },
+  )
+
   const content = await usePageContent('ai-predictor')
   const breadcrumbs = [
     { name: t('Home'), path: localePath('/') },

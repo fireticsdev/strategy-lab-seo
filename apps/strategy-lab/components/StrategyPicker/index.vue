@@ -229,7 +229,8 @@
           >
             <img
               :src="ownVersion.cover"
-              alt=""
+              :alt="ownVersion.title"
+              aria-hidden="true"
               width="32"
               height="32"
             />

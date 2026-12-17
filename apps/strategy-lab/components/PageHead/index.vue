@@ -49,7 +49,7 @@
           <img
             v-if="cover"
             :src="cover"
-            alt=""
+            :alt="coverAlt"
             width="112"
             height="112"
             :class="$style.cover"
@@ -103,13 +103,15 @@
     defineProps<{
       breadcrumbs?: SeoBreadcrumb[]
       cover?: string
+      /** Name of the game on the cover. */
+      coverAlt?: string
       eyebrow?: string
       /** Language of the title and lead (usePageContent): English on a locale without its own text. */
       lang?: string
       lead: string
       title: string
     }>(),
-    { breadcrumbs: () => [], cover: undefined, eyebrow: undefined, lang: undefined },
+    { breadcrumbs: () => [], cover: undefined, coverAlt: '', eyebrow: undefined, lang: undefined },
   )
   const slots = useSlots()
 

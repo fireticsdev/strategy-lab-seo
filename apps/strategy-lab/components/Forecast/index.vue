@@ -117,7 +117,8 @@
       <header :class="$style.head">
         <img
           :src="labGame.cover"
-          alt=""
+          :alt="labGame.title"
+          aria-hidden="true"
           width="48"
           height="48"
           :class="$style.headCover"
