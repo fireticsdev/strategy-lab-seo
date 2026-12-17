@@ -111,6 +111,7 @@
   // (the home page "View all" links) and `/games?game=<catalogue id>` opens that game's sheet. Until the catalogue
   // loads the list shows the bundled recommended games, which lead it anyway: they are in the HTML of the page.
   import meta from '@/data/catalog-meta.json'
+  import { toolOptions } from '@/utils/tool-options'
 
   type Sort = 'az' | 'new' | 'popular' | 'rtp'
 
@@ -205,16 +206,13 @@
   })
 
   function applyQuery(): void {
-    const wanted = typeof route.query.category === 'string' ? route.query.category : ''
-    if (categories.value.some((item) => item.id === wanted)) {
-      category.value = wanted
-    }
-    const order = typeof route.query.sort === 'string' ? route.query.sort : ''
-    sort.value = SORTS.find((item) => item === order) ?? sort.value
-    if (typeof route.query.q === 'string') {
-      query.value = route.query.q
-    }
-    const id = Number(route.query.game)
+    const options = toolOptions(route)
+    const wanted = options.get('category') ?? ''
+    category.value = categories.value.some((item) => item.id === wanted) ? wanted : 'all'
+    const order = options.get('sort') ?? ''
+    sort.value = SORTS.find((item) => item === order) ?? 'popular'
+    query.value = options.get('q') ?? ''
+    const id = Number(options.get('game'))
     const game = id ? catalog.games.value.find((item) => item.id === id) : undefined
     if (game) {
       sheet.open(game)
@@ -239,7 +237,7 @@
     applyQuery()
   })
 
-  watch(() => route.query, applyQuery)
+  watch(() => route.fullPath, applyQuery)
 </script>
 
 <style module>

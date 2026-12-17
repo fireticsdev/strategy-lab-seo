@@ -9,6 +9,17 @@
       :eyebrow="t('AI predictor')"
       :breadcrumbs="breadcrumbs"
     >
+      <template
+        v-if="game.id === 'mines'"
+        #actions
+      >
+        <NuxtLink
+          :to="localePath('/mines')"
+          class="lab-btn lab-btn--ghost"
+        >
+          {{ t('%s odds and calculator', [game.title]) }}
+        </NuxtLink>
+      </template>
       <template #aside>
         <LabPredictorAnswer :game="gameId" />
       </template>

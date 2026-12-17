@@ -24,7 +24,7 @@
       band
       :title="t('Lab picks')"
       :lead="t('Tap a game: let the AI pick a strategy for it, test one, or compare it.')"
-      :linkPath="localePath('/games?category=poggiplay')"
+      :linkPath="localePath('/games#category=poggiplay')"
       :linkLabel="t('View all')"
       testid="picker-poggiplay"
     >
@@ -42,11 +42,11 @@
 </template>
 
 <script setup lang="ts">
+  import { POGGIPLAY } from '@/data/catalog'
   // AI strategy picker for any catalogue game. `?game=<alias>&run=1` (from the home form, the game sheet and the
   // comparison) opens it on that game and starts the search; the home form also passes `budget` (USD) and `goal`.
-
-  import { POGGIPLAY } from '@/data/catalog'
   import { LAB_BUDGET_LIMITS, LAB_GOALS, type LabGame, type LabGoal } from '@/data/lab'
+  import { toolOptions } from '@/utils/tool-options'
 
   const { localePath, t } = useLocale()
   const route = useRoute()
@@ -65,20 +65,28 @@
   const pickerKey = ref(0)
 
   async function applyQuery(): Promise<void> {
-    const id = typeof route.query.game === 'string' ? route.query.game : ''
-    if (!id) {
+    const options = toolOptions(route)
+    const id = options.get('game') ?? ''
+    if (!id && !options.has('budget') && !options.has('goal') && pickerKey.value === 0) {
       return
     }
-    const amount = Number(route.query.budget)
+    const path = route.fullPath
+    budget.value = 100
+    goal.value = 'half'
+    const amount = Number(options.get('budget'))
     if (Number.isFinite(amount) && amount >= LAB_BUDGET_LIMITS.min && amount <= LAB_BUDGET_LIMITS.max) {
       budget.value = amount
     }
-    const wanted = LAB_GOALS.find((item) => item === route.query.goal)
+    const wanted = LAB_GOALS.find((item) => item === options.get('goal'))
     if (wanted) {
       goal.value = wanted
     }
-    game.value = await catalog.resolve(id)
-    autorun.value = route.query.run === '1' && Boolean(game.value)
+    const selected = id ? await catalog.resolve(id) : undefined
+    if (path !== route.fullPath) {
+      return
+    }
+    game.value = selected
+    autorun.value = options.get('run') === '1' && Boolean(game.value)
     pickerKey.value += 1
   }
 

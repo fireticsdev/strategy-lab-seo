@@ -1,20 +1,21 @@
 {
-  "title": "AI Strategy Picker: Best Strategy for Any Casino Game",
-  "description": "AI strategy picker: choose a game, a budget and a goal; the AI tests every betting system with every bet and shows the three best strategies.",
-  "h1": "AI strategy picker",
-  "lead": "Choose a game, a budget and a goal. The AI tests every betting system with every bet of the game on thousands of sessions and shows the three strategies that reach your goal most often.",
+  "title": "Casino Betting Strategy Simulator",
+  "description": "Compare betting systems on the same starting budget. See how often each reaches your goal or runs out of money in 10,000 simulated sessions per finalist.",
+  "h1": "Compare betting systems by game and budget",
+  "lead": "Choose a game, a budget and a goal. Compare how often each system reaches the goal and how often it runs out of chips. A session can also end at the round limit with money left.",
   "sections": [
     {
-      "heading": "How it works",
+      "heading": "How the three finalists are chosen",
       "body": [
-        "Each combination plays 2,000 sessions; the top three are checked again on 10,000 new sessions, in the game and in its recommended version."
+        "The simulator runs 2,000 sessions for each combination of betting system and bet. It ranks them by how often they reach your goal, then retests the top three over 10,000 fresh sessions each.",
+        "Read the two rates together. A system can reach the goal more often and also lose the full budget more often if fewer sessions finish between those outcomes."
       ]
     }
   ],
   "faq": [
     {
-      "question": "How long does it take?",
-      "answer": "About 12 seconds. You can skip straight to the result."
+      "question": "Does the highest goal rate mean the lowest risk?",
+      "answer": "No. The ranking uses the goal rate. Check the share of sessions that ran out of chips before comparing two results."
     }
   ]
 }

@@ -11,7 +11,13 @@
     >
       <span>
         {{ t('Author') }}:
-        <NuxtLink :to="localePath('/about')">{{ SITE_NAME }}</NuxtLink>
+        <NuxtLink
+          v-if="hasAbout"
+          :to="localePath('/about')"
+        >
+          {{ SITE_NAME }}
+        </NuxtLink>
+        <template v-else>{{ SITE_NAME }}</template>
       </span>
       <span v-if="updated">
         {{ t('Updated') }}:
@@ -143,6 +149,7 @@
   )
 
   const { locale, localePath, t } = useLocale()
+  const hasAbout = hasPageContent('about')
   // The day as the file states it, whatever the time zone of the server or the visitor.
   const updated = computed(() => {
     const date = props.content.updated?.slice(0, 10)

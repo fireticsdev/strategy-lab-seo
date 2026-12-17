@@ -220,8 +220,9 @@
             <b class="text-body-strong-xs">{{ labLabels.target(labGame, getLabTarget(labGame, item.target)) }}</b>
           </span>
           <div :class="$style.share">
-            <strong class="text-display-xs">{{ formatPercent(item.goalShare, 1) }}</strong>
+            <strong class="text-display-xs">{{ formatPercent(item.goalShare, 2) }}</strong>
             <span class="text-body-xs">{{ labLabels.goalShare(form.goal, form.budget) }}</span>
+            <span class="text-body-2xs">{{ t('out of chips %s', [formatPercent(item.bustShare, 2)]) }}</span>
           </div>
           <div
             v-if="ownVersion && item.ownShare !== undefined"
@@ -493,7 +494,7 @@
     if (props.openPage) {
       await navigateTo(
         localePath(
-          `/picker?game=${selected.value.id}&budget=${Math.round(form.budget * 100) / 100}&goal=${form.goal}&run=1`,
+          `/picker#game=${selected.value.id}&budget=${Math.round(form.budget * 100) / 100}&goal=${form.goal}&run=1`,
         ),
       )
       return

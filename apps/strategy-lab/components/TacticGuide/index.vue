@@ -269,6 +269,7 @@
   import { runSimulation } from '@/utils/sim/run'
   import { getGoalShare } from '@/utils/sim/stats'
   import { DEMO_BASE } from '@/utils/tactic-demo'
+  import { toolOptions } from '@/utils/tool-options'
 
   interface GamePick {
     budget: number
@@ -344,7 +345,7 @@
   })
   const canForward = computed(() => stage.value !== 2 || Boolean(pick.value))
   const analysisLink = computed(() =>
-    localePath(`/analysis?game=${pick.value?.game.alias ?? ''}&tactic=${selected.value}&run=1`),
+    localePath(`/analysis#game=${pick.value?.game.alias ?? ''}&tactic=${selected.value}&run=1`),
   )
 
   function goStage(index: number): void {
@@ -422,17 +423,22 @@
     },
   )
 
-  /** `?tactic=<id>` (the strategy sheet, other tools) opens that strategy on step 2, with `#games` on step 3. */
-  onMounted(() => {
-    const wanted = ALL_TACTICS.find((item) => item === route.query.tactic)
-    if (wanted) {
+  function applyPreset(): void {
+    const options = toolOptions(route)
+    const wanted = ALL_TACTICS.find((item) => item === options.get('tactic'))
+    if (wanted && !props.tactic) {
       select(wanted)
-      goStage(1)
     }
-    if ((wanted || props.tactic) && route.hash === '#games') {
+    if ((wanted || props.tactic) && (route.hash === '#games' || options.get('step') === 'games')) {
       goStage(2)
+    } else if (wanted || props.tactic) {
+      goStage(1)
+    } else {
+      stage.value = 0
     }
-  })
+  }
+  onMounted(applyPreset)
+  watch(() => route.fullPath, applyPreset)
 </script>
 
 <style module>

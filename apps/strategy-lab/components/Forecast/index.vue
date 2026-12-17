@@ -39,10 +39,7 @@
               class="size-5"
             />
             <template v-if="cooldownLeft > 0">{{ t('Next forecast in %s', [clock(cooldownLeft)]) }}</template>
-            <template v-else>
-              <span :class="$style.runLong">{{ t('Forecast the next 10 rounds') }}</span>
-              <span :class="$style.runShort">{{ t('Forecast 10 rounds') }}</span>
-            </template>
+            <template v-else>{{ t('Simulate 10 rounds') }}</template>
           </button>
           <span class="text-body-xs">
             {{
@@ -1336,20 +1333,6 @@
 
     @media (max-width: 600px) {
       padding: 0 20px;
-    }
-  }
-
-  .runShort {
-    display: none;
-  }
-
-  @media (max-width: 600px) {
-    .runLong {
-      display: none;
-    }
-
-    .runShort {
-      display: inline;
     }
   }
 

@@ -1,5 +1,6 @@
 {
   "ComponentsToolAnswer.of_s_syste_4040": "Of %s systems on the same rounds, %s reaches the goal most often: %s.",
+  "ComponentsToolAnswer.out_of_chi_79b6": "out of chips %s",
   "ComponentsToolAnswer.s_on_s_wit_5f25": "%s on %s with %s, budget %s, goal %s: %s of 100 sessions reach the goal, %s run out of chips.",
   "ComponentsToolAnswer.s_sessions_6f1c": "%s sessions per strategy in the search, %s in the final check · RTP %s · seed %s",
   "ComponentsToolAnswer.s_simulate_8535": "%s simulated sessions · RTP %s · seed %s",

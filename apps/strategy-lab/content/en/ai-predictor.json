@@ -1,20 +1,21 @@
 {
-  "title": "AI Casino Predictor: Forecast for the Next 10 Rounds",
-  "description": "AI predictor for Aviator, Mines, Chicken Road, Roulette and more: the best move for each of the next 10 rounds with its chance. Then try the forecast.",
-  "h1": "AI predictor for the next 10 rounds",
-  "lead": "Pick a game and a bet. The predictor plays the next 10 rounds 10,000 times for every strategy and move on the model of the game and gives the forecast. Then try it.",
+  "title": "AI Casino Predictor Simulator for 10 Rounds",
+  "description": "Simulate 10 rounds of Aviator, Mines, Plinko and other games. Compare model probabilities and expected hits, and see why live outcomes cannot be predicted.",
+  "h1": "AI predictor for simulated casino rounds",
+  "lead": "Choose a game to simulate 10 independent rounds. The simulator uses a game model with 99% RTP. It cannot read live rounds, locate mines or predict the next multiplier.",
   "sections": [
     {
-      "heading": "What the forecast contains",
+      "heading": "How to read a simulation",
       "body": [
-        "The best move for each of the next 10 rounds and its chance, the expected number of hits and the chance to finish the 10 rounds in profit."
+        "Each card shows the chance of a hit under the selected rules. If ten bets each have a 49.5% chance, the expected number of hits is 4.95. An individual run can have anywhere from zero to ten hits.",
+        "The profit percentage counts simulated runs that finish above the starting balance. It depends on the bet sizes and payouts as well as the number of hits."
       ]
     }
   ],
   "faq": [
     {
-      "question": "Which games does it cover?",
-      "answer": "Aviator, Mines, Chicken Road, Plinko, Crash, Dice and Roulette, each on the model of the recommended game closest to it at RTP 99%: Aviaspin for Aviator, Tower for Mines and Chicken Road."
+      "question": "Which rules does the simulation use?",
+      "answer": "The simulator uses the selected game model. For example, Aviator uses Aviaspin and Mines uses Tower. Check the model name and RTP before comparing these results with the original game."
     }
   ]
 }

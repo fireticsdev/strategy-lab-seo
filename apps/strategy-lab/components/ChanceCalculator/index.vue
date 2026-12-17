@@ -65,8 +65,26 @@
       />
     </div>
 
+    <div
+      v-if="game.id === 'aviator' || game.id === 'crash'"
+      :class="$style.presets"
+    >
+      <button
+        v-for="value in [1.5, 2, 3, 5, 10]"
+        :key="value"
+        type="button"
+        class="text-body-strong-xs"
+        :aria-pressed="multiplier === value"
+        :data-testid="`chance-preset-${value}`"
+        @click="multiplier = value"
+      >
+        ×{{ formatNumber(value, 1) }}
+      </button>
+    </div>
+
     <ul
       v-if="mode !== 'plinko'"
+      :data-mines="mode === 'mines' || undefined"
       :class="$style.results"
       aria-live="polite"
     >
@@ -84,13 +102,17 @@
       :class="$style.board"
       :style="{ '--slots': plinko.multipliers.length }"
       :data-dense="rows > 12 || undefined"
-      role="img"
+      role="group"
       :aria-label="t('Plinko payouts by slot, %s rows', [rows])"
     >
-      <div
+      <button
         v-for="(slot, index) in plinko.multipliers"
         :key="index"
+        type="button"
+        :aria-pressed="index === slotIndex"
+        :aria-label="`${t('Slot from left')} ${index + 1}, ${formatPercent(plinko.probabilities[index] ?? 0, 4)}`"
         :class="$style.slot"
+        @click="slotIndex = index"
       >
         <span
           :class="$style.slotBar"
@@ -102,9 +124,43 @@
         >
           {{ formatNumber(slot, slot >= 10 ? 0 : 1) }}×
         </span>
-      </div>
+      </button>
     </div>
     <template v-if="mode === 'plinko'">
+      <label
+        :class="$style.slider"
+        class="text-body-strong-xs"
+      >
+        <span>{{ t('Slot from left') }} · {{ slotIndex + 1 }} / {{ rows + 1 }}</span>
+        <input
+          v-model.number="slotIndex"
+          type="range"
+          min="0"
+          :max="rows"
+          step="1"
+          data-testid="chance-slot"
+          :aria-valuetext="`${slotIndex + 1} / ${rows + 1}`"
+        />
+      </label>
+      <dl
+        :class="$style.selection"
+        class="text-body-xs"
+        aria-live="polite"
+        data-testid="chance-slot-result"
+      >
+        <div>
+          <dt>{{ t('Chance') }}</dt>
+          <dd>{{ formatPercent(selectedSlot.chance, 5) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('Paths') }}</dt>
+          <dd>{{ formatNumber(selectedSlot.paths) }} / {{ formatNumber(2 ** rows) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('Model payout') }}</dt>
+          <dd>{{ formatNumber(selectedSlot.payout, 4) }}×</dd>
+        </div>
+      </dl>
       <p class="text-body-xs">
         {{
           t('Bars: how often the ball lands in each slot. A ball pays more than the stake in %s of drops.', [
@@ -158,6 +214,7 @@
   import { getPercentDigits } from '@/utils/format'
   import { drawProbability } from '@/utils/sim/draw'
   import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
+  import { plinkoSlot } from '@/utils/slot-odds'
 
   const props = defineProps<{ game: LabGameId }>()
 
@@ -182,6 +239,10 @@
   const tiles = ref(5)
   const risk = ref<PlinkoRisk>('medium')
   const rows = ref<PlinkoRows>(12)
+  const slotIndex = ref(6)
+  watch(rows, (count) => {
+    slotIndex.value = count / 2
+  })
   // Only the safe tiles can be opened: more mines lower the most tiles to open.
   watch(mines, (value) => {
     tiles.value = Math.min(tiles.value, 25 - value)
@@ -192,7 +253,7 @@
 
   // The first change of any input is the "used the calculator" signal for this page and visit.
   const { trackOnce } = useAnalytics()
-  watch([multiplier, streak, mines, tiles, risk, rows], () => {
+  watch([multiplier, streak, mines, tiles, risk, rows, slotIndex], () => {
     trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
   })
   const riskOptions = computed(() => [
@@ -204,10 +265,7 @@
   const formula = computed(() => {
     switch (mode.value) {
       case 'mines':
-        return t(
-          '%s: a 5×5 board of 25 tiles, RTP %s. Chance to open k safe tiles in a row = C(25 − mines, k) ÷ C(25, k). Fair payout = RTP ÷ chance.',
-          [game.title, formatPercent(rtp, 1)],
-        )
+        return `${game.title} 5×5 · RTP ${formatPercent(rtp, 1)} · p = C(25 − ${mines.value}, ${tiles.value}) / C(25, ${tiles.value})`
       case 'plinko':
         return t(
           'Each peg sends the ball left or right with equal chance, so the chance of a slot is exact. Payouts are a model table scaled to RTP %s, not the paytable of a specific game.',
@@ -239,8 +297,9 @@
       const digits = getPercentDigits(Math.min(chance, 1 - chance))
       return [
         { label: t('Chance to open them all'), value: valid ? formatPercent(chance, digits) : '—' },
-        { label: t('Fair payout at this RTP'), value: valid ? `×${formatNumber(rtp / chance, 2)}` : '—' },
         { label: t('Hit a mine on the way'), value: valid ? formatPercent(1 - chance, digits) : '—' },
+        { label: t('Model payout'), value: valid ? `×${formatNumber(rtp / chance, 2)}` : '—' },
+        { label: t('Break-even payout'), value: valid ? `×${formatNumber(1 / chance, 2)}` : '—' },
       ]
     }
     if (mode.value === 'roulette') {
@@ -268,6 +327,7 @@
   })
 
   const plinko = computed(() => getPlinkoTable(rows.value, risk.value, rtp))
+  const selectedSlot = computed(() => plinkoSlot(plinko.value, slotIndex.value))
   /** One side of the board, edge to centre: a slot and its mirror have the same chance and payout. */
   const pockets = computed(() =>
     plinko.value.probabilities.slice(0, rows.value / 2 + 1).map((chance, index) => ({
@@ -341,6 +401,63 @@
     }
   }
 
+  .results[data-mines] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    strong {
+      font-size: clamp(16px, 2vw, 22px);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .presets {
+    display: flex;
+    gap: 6px;
+    button {
+      flex: 1;
+      min-height: 36px;
+      border: 1px solid var(--lab-line-soft);
+      border-radius: 12px;
+      color: var(--lab-muted);
+      cursor: pointer;
+      &[aria-pressed='true'],
+      &:hover {
+        border-color: var(--lab-accent);
+        color: var(--lab-accent);
+      }
+    }
+  }
+  .slider {
+    display: grid;
+    color: var(--lab-text);
+    input {
+      width: 100%;
+      height: 34px;
+      accent-color: var(--lab-accent);
+      cursor: pointer;
+    }
+  }
+  .selection {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--lab-raised);
+    color: var(--lab-muted);
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    dd {
+      color: var(--lab-text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    div:first-child dd {
+      color: var(--lab-accent);
+    }
+  }
+
   .chips {
     display: grid;
     gap: 12px;
@@ -403,6 +520,14 @@
 
   .slot {
     display: grid;
+    min-width: 0;
+    padding: 0;
+    cursor: pointer;
+    &[aria-pressed='true'] .slotBar,
+    &:hover .slotBar {
+      background: var(--lab-gain);
+      box-shadow: 0 0 0 2px var(--lab-gain);
+    }
     grid-template-rows: minmax(0, 1fr) auto;
     justify-items: center;
     gap: 6px;
@@ -415,6 +540,13 @@
 
     span[data-win] {
       color: var(--lab-gain);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .slot span:last-child {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
   }
 

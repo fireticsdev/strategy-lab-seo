@@ -6,7 +6,6 @@
   "ComponentsChanceCalculator.chance_of__62c0": "Chance of each slot, %s rows. Slots are counted from the edge; the mirror slot on the other side is the same.",
   "ComponentsChanceCalculator.chance_to__58b4": "Chance to open them all",
   "ComponentsChanceCalculator.each_peg_s_7254": "Each peg sends the ball left or right with equal chance, so the chance of a slot is exact. Payouts are a model table scaled to RTP %s, not the paytable of a specific game.",
-  "ComponentsChanceCalculator.fair_payou_0921": "Fair payout at this RTP",
   "ComponentsChanceCalculator.high_risk_f489": "High risk",
   "ComponentsChanceCalculator.hit_a_mine_1113": "Hit a mine on the way",
   "ComponentsChanceCalculator.low_risk_a5c1": "Low risk",
@@ -21,12 +20,14 @@
   "ComponentsChanceCalculator.risk_c614": "Risk",
   "ComponentsChanceCalculator.rounds_in__35b1": "Rounds in a row",
   "ComponentsChanceCalculator.rows_df34": "Rows",
-  "ComponentsChanceCalculator.s_a_55_boa_f297": "%s: a 5×5 board of 25 tiles, RTP %s. Chance to open k safe tiles in a row = C(25 − mines, k) ÷ C(25, k). Fair payout = RTP ÷ chance.",
   "ComponentsChanceCalculator.s_model_at_10f9": "%s model at RTP %s: a round reaches ×N with chance RTP ÷ N.",
   "ComponentsChanceCalculator.s_rounds_i_4343": "%s rounds in a row reach it",
   "ComponentsChanceCalculator.s_rows_4a79": "%s rows",
   "ComponentsChanceCalculator.single_zer_89c8": "Single zero, 37 pockets. Every bet returns %s of the stake on average.",
   "ComponentsChanceCalculator.slot_from__5f9c": "Slot from the edge",
   "ComponentsChanceCalculator.the_same_c_5847": "The same chance holds for every round: the base the AI predictor and strategy picker work from.",
-  "ComponentsChanceCalculator.tiles_to_o_b293": "Tiles to open"
+  "ComponentsChanceCalculator.tiles_to_o_b293": "Tiles to open",
+  "ComponentsChanceCalculator.slot_from__8a83": "Slot from left",
+  "ComponentsChanceCalculator.paths_1387": "Paths",
+  "ComponentsChanceCalculator.break_even_4400": "Break-even payout"
 }

@@ -8,25 +8,25 @@
       "heading": "Game models",
       "body": [
         "Crash, Aviator, Limbo and Chicken Road: a round reaches ×N with chance RTP ÷ N. At RTP 97%, ×2 comes in 48.5% of rounds.",
-        "Mines: the chance to open k safe tiles in a row on a 5×5 board with m mines is C(25 − m, k) ÷ C(25, k); a fair payout is RTP ÷ that chance.",
-        "Plinko: at every peg the ball goes left or right with equal chance, so a slot k of n rows is hit with chance C(n, k) ÷ 2^n, exactly, for 8, 12 and 16 rows. The payouts are a model table scaled to the RTP, not the paytable of a specific game.",
-        "Roulette: single zero, 37 pockets. Red or black wins 18 of 37, a dozen 12 of 37, one number 1 of 37. Dice: the chance you pick, the payout RTP ÷ chance.",
+        "On a 5×5 Mines board with m mines, the probability of k safe picks without replacement is p = C(25 − m, k) ÷ C(25, k). A break-even payout returns 1/p times the stake. The model returns RTP/p, including the stake. For three mines and five picks these are 2.02× and 1.96× at 97% RTP, rounded.",
+        "In Plinko each peg sends the ball left or right with equal probability. After n rows, k right turns lead to slot k + 1 from the left. Exactly C(n, k) of the 2ⁿ paths reach that slot. Changing risk changes the model payouts while the path counts stay fixed.",
+        "European roulette has 37 pockets including one zero. Red wins on 18, a dozen on 12 and a single number on one. Standard payouts give an exact return of 36/37 (about 97.3%). For Dice the model divides RTP by the chosen win probability.",
         "Slots: a general model built from the published RTP and volatility. It shows how a tactic behaves on such a slot, not the paytable of a specific title.",
         "These are models. A real game with the same RTP can spread its multipliers differently, so the pages say \"in the model\"."
       ]
     },
     {
-      "heading": "Where RTP comes from",
+      "heading": "RTP sources and assumptions as of 17 December 2026",
       "body": [
-        "For games of other studios, the RTP their provider publishes. For the recommended games, the RTP listed in their catalogue: 99% for the crash, tower, plinko, dice and roulette games the predictor plays.",
-        "RTP is the long-run return a game declares, not a measurement of live rounds."
+        "The provider links above identify the game versions used for comparison. Check the rules of the version you play. Even with the same long-run return, two games can have different paytables and different probabilities of a large payout.",
+        "We assume 97% RTP for the 5×5 Mines calculator and 99% for the Tower simulation. The predictor uses 99% models, including Aviaspin for Aviator. The Aviator calculator uses 97%. These inputs describe the models and do not measure live rounds."
       ]
     },
     {
       "heading": "Sessions, seed and confidence",
       "body": [
         "A session starts with a budget of 100 units, one unit being 1% of your budget, and a base bet of one unit. It stops at the goal (+50% or +100%), when the budget is gone, or after 200 rounds.",
-        "The analysis plays 10,000 sessions. The short answer printed in the HTML of a game page uses 4,000 sessions with the same seed, 20261209; the short answers of the picker and the analysis pages are the tools' own runs with their default form, so pressing the button gives the same numbers. The AI strategy picker screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor plays the next 10 rounds 10,000 times for every strategy and bet.",
+        "The analysis plays 10,000 sessions. The short answer printed in the HTML of a game page uses 4,000 sessions with the same seed, 20261209; the short answers of the picker and the analysis pages are the tools' own runs with their default form, so pressing the button gives the same numbers. The strategy simulator screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor simulates 10 independent rounds 10,000 times for every strategy and bet.",
         "The random numbers come from a seeded generator (xoshiro128**): the same seed gives the same rounds, so any run can be repeated. The analysis shows a 95% Wilson interval next to its shares of sessions."
       ]
     },

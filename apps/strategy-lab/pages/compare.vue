@@ -199,7 +199,7 @@
           </div>
           <div :class="$style.verdictActions">
             <NuxtLink
-              :to="localePath(`/picker?game=${winner.game.alias}&run=1`)"
+              :to="localePath(`/picker#game=${winner.game.alias}&run=1`)"
               class="lab-btn lab-btn--wide"
             >
               <BrickIcon
@@ -376,7 +376,7 @@
                   {{ t('Play') }}
                 </button>
                 <NuxtLink
-                  :to="localePath(`/picker?game=${column.game.alias}&run=1`)"
+                  :to="localePath(`/picker#game=${column.game.alias}&run=1`)"
                   class="lab-btn lab-btn--ghost lab-btn--sm"
                 >
                   <BrickIcon

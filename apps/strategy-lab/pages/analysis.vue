@@ -25,7 +25,7 @@
       band
       :title="t('Recommended games')"
       :lead="t('Tap a game: test a strategy on it, let the AI pick one, or compare it.')"
-      :linkPath="localePath('/games?category=original')"
+      :linkPath="localePath('/games#category=original')"
       :linkLabel="t('View all')"
       testid="analysis-originals"
     >
@@ -49,6 +49,7 @@
 
   import { ORIGINALS } from '@/data/catalog'
   import { ALL_TACTICS, type LabGame } from '@/data/lab'
+  import { toolOptions } from '@/utils/tool-options'
 
   const { localePath, t } = useLocale()
   const route = useRoute()
@@ -66,14 +67,20 @@
   const widgetKey = ref(0)
 
   async function applyQuery(): Promise<void> {
-    const id = typeof route.query.game === 'string' ? route.query.game : ''
-    const wanted = typeof route.query.tactic === 'string' ? route.query.tactic : ''
-    if (!id && !wanted) {
+    const options = toolOptions(route)
+    const id = options.get('game') ?? ''
+    if (!id && !options.has('tactic') && widgetKey.value === 0) {
       return
     }
-    game.value = id ? await catalog.resolve(id) : undefined
+    const path = route.fullPath
+    const wanted = options.get('tactic') ?? ''
+    const selected = id ? await catalog.resolve(id) : undefined
+    if (path !== route.fullPath) {
+      return
+    }
+    game.value = selected
     tactic.value = ALL_TACTICS.find((item) => item === wanted) ?? 'martingale'
-    autorun.value = route.query.run === '1'
+    autorun.value = options.get('run') === '1' && (Boolean(game.value) || Boolean(wanted))
     widgetKey.value += 1
   }
 

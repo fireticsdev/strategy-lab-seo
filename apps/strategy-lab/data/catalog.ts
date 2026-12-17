@@ -115,7 +115,7 @@ export function getPredictorPath(game: Pick<CatalogGame, 'alias'>): string | und
     return undefined
   }
 
-  return PREDICTOR_LANDINGS[game.alias] ?? '/ai-predictor'
+  return PREDICTOR_LANDINGS[game.alias] ?? `/ai-predictor#game=${game.alias}`
 }
 
 export function isFeatured(game: CatalogGame): boolean {

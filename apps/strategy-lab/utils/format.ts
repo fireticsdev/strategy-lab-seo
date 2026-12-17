@@ -55,7 +55,10 @@ export function getPercentDigits(value: number): number {
   if (value >= 0.01) {
     return 2
   }
-  return value >= 0.001 ? 3 : 4
+  if (value >= 0.001) {
+    return 3
+  }
+  return value > 0 && value < 0.00001 ? 7 : 4
 }
 
 export function sprintfTranslate(

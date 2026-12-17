@@ -16,7 +16,11 @@
       "body": [
         "Aviator returns 97% to player (Spribe), so a round reaches ×N with chance 0.97 ÷ N: ×1.5 in 64.7% of rounds, ×2 in 48.5%, ×10 in 9.7%. The odds table adds streaks: ×2 three rounds in a row comes up in 11.4% of tries, ×10 at least once in 10 rounds in 64%.",
         "Every cash-out returns the same 97% on average: a low one wins often and pays little, a high one pays more and wins less often."
-      ]
+      ],
+      "link": {
+        "path": "/crash",
+        "label": "Compare Aviator at 97% RTP with Crash at 99%"
+      }
     },
     {
       "heading": "Aviator strategy: what a system changes",

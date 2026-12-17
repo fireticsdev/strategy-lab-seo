@@ -1,7 +1,16 @@
-/**
- * The Original the predictor hub opens on after a click on a game's predictor link (its alias). State, not a URL
- * parameter: every such link is the plain /ai-predictor, so crawlers meet one address of the page, not one per game.
- */
+import { getPredictorGame } from '@/data/catalog'
+import { toolOptions } from '@/utils/tool-options'
+
+/** Keep a selected game on reload and in a new tab without adding a crawlable query URL. */
 export function usePredictorGame(): Ref<string | undefined> {
-  return useState<string | undefined>('predictor-game', () => undefined)
+  const route = useRoute()
+  const game = ref<string>()
+  function apply(): void {
+    const id = toolOptions(route).get('game')
+    game.value = id ? getPredictorGame(id)?.alias : undefined
+  }
+  // A fragment is never present in the prerendered HTML.
+  onMounted(apply)
+  watch(() => route.fullPath, apply)
+  return game
 }

@@ -474,7 +474,7 @@ describe('predictor games', () => {
     const path = (alias: string): string | undefined => getPredictorPath({ alias })
     expect(path('aviaspin')).toBe('/aviator/predictor')
     expect(path('tower')).toBe('/mines/predictor')
-    expect(path('roulette')).toBe('/ai-predictor')
+    expect(path('roulette')).toBe('/ai-predictor#game=roulette')
     expect(path('keno')).toBeUndefined()
   })
 })
@@ -607,7 +607,7 @@ describe('odds tables', () => {
     expect(getCashoutTable(0.99)[3]?.chance).toBeCloseTo(0.495, 10)
   })
 
-  it('mines cells are the hypergeometric chance C(25 − m, k) ÷ C(25, k) and the fair payout RTP ÷ chance', () => {
+  it('mines cells are the hypergeometric chance C(25 − m, k) ÷ C(25, k) and the model payout RTP ÷ chance', () => {
     const table = getMinesTable(0.97)
     expect(table.map((row) => row.tiles)).toEqual([...MINES_TABLE_TILES])
     const cell = (tiles: number, mines: number): MinesCell | undefined =>

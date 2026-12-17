@@ -60,6 +60,8 @@ describe('tool answers', () => {
     const shares = answer.finals.map((item) => item.goalShare)
     expect(shares).toEqual(shares.toSorted((left, right) => right - left))
     for (const item of answer.finals) {
+      expect(item.bustShare).toBeGreaterThanOrEqual(0)
+      expect(item.goalShare + item.bustShare).toBeLessThanOrEqual(1)
       expect(item.goalShare).toBeGreaterThan(0)
       expect(item.goalShare).toBeLessThan(1)
       expect(item.ownShare === undefined).toBe(!getPickerCounterpart(game))

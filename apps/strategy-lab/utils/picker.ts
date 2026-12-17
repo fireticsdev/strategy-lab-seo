@@ -19,6 +19,7 @@ import {
 import { runSearchItem, type SearchItem, type SearchResult } from './sim/search'
 
 export interface PickerCell {
+  bustShare: number
   goalShare: number
   id: string
   tactic: StrategyId
@@ -76,13 +77,14 @@ export function getPickerCounterpart(game: LabGame): LabVersion | undefined {
 
 export function getPickerFinals(game: LabGame, top: PickerCell[], checked: SearchResult[]): PickerFinal[] {
   const hasCounterpart = Boolean(getPickerCounterpart(game))
-  const share = (id: string): number | undefined => checked.find((result) => result.id === id)?.goalShare
+  const result = (id: string): SearchResult | undefined => checked.find((item) => item.id === id)
 
   return top
     .map((cell) => ({
       ...cell,
-      goalShare: share(`main:${cell.id}`) ?? cell.goalShare,
-      ownShare: hasCounterpart ? share(`own:${cell.id}`) : undefined,
+      bustShare: result(`main:${cell.id}`)?.bustShare ?? cell.bustShare,
+      goalShare: result(`main:${cell.id}`)?.goalShare ?? cell.goalShare,
+      ownShare: hasCounterpart ? result(`own:${cell.id}`)?.goalShare : undefined,
     }))
     .toSorted((left, right) => right.goalShare - left.goalShare)
 }
@@ -122,7 +124,13 @@ export function runPicker(game: LabGame, form: PickerForm): PickerFinal[] {
 
 export function toPickerCell(result: SearchResult): PickerCell {
   const [tactic, target] = result.id.split('|') as [StrategyId, string]
-  return { goalShare: result.goalShare, id: getPickerCellId(tactic, target), tactic, target }
+  return {
+    bustShare: result.bustShare,
+    goalShare: result.goalShare,
+    id: getPickerCellId(tactic, target),
+    tactic,
+    target,
+  }
 }
 
 function getPickerItem(

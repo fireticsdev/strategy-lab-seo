@@ -12,10 +12,7 @@
     >
       {{
         mode === 'mines'
-          ? t(
-              'Chance to open the safe tiles in a row on a 5×5 board, and under it the fair payout at RTP %s: RTP ÷ chance. A model of the rules, not the paytable of a casino.',
-              [rtpLabel],
-            )
+          ? `5×5 · ${t('Chance')} (p) · ${t('Model payout')} = ${rtpLabel} / p · ${t('Break-even payout')} = 1 / p`
           : t(
               'Chance to reach each cash-out in the %s model at RTP %s. One round: RTP ÷ N. Rounds are independent, so a streak multiplies the chance.',
               [primary.title, rtpLabel],
@@ -67,7 +64,20 @@
             >
               <template v-if="cell">
                 <strong>{{ cell.chance }}</strong>
-                <span class="text-body-2xs">{{ cell.payout }}</span>
+                <span
+                  class="text-body-2xs"
+                  :title="t('Model payout')"
+                >
+                  <span class="sr-only">{{ t('Model payout') }}</span>
+                  {{ cell.payout }}
+                </span>
+                <span
+                  class="text-body-2xs"
+                  :title="t('Break-even payout')"
+                >
+                  <span class="sr-only">{{ t('Break-even payout') }}</span>
+                  {{ cell.breakEven }}
+                </span>
               </template>
               <span
                 v-else
@@ -170,7 +180,11 @@
     getMinesTable(primary.rtp).map((row) => ({
       cells: row.cells.map((cell) =>
         cell
-          ? { chance: percent(cell.chance), payout: `×${formatNumber(cell.payout, cell.payout >= 100 ? 0 : 2)}` }
+          ? {
+              breakEven: `×${formatNumber(1 / cell.chance, cell.chance <= 0.01 ? 0 : 2)}`,
+              chance: percent(cell.chance),
+              payout: `×${formatNumber(cell.payout, cell.payout >= 100 ? 0 : 2)}`,
+            }
           : undefined,
       ),
       tiles: row.tiles,

@@ -136,7 +136,7 @@
       :eyebrow="t('RTP rating')"
       :title="t('Games with the highest RTP')"
       :lead="t('RTP up to %s: the more a game returns, the longer a strategy lasts.', [topRtp])"
-      :linkPath="localePath('/games?sort=rtp')"
+      :linkPath="localePath('/games#sort=rtp')"
       :linkLabel="t('View all')"
       testid="home-rtp"
     >

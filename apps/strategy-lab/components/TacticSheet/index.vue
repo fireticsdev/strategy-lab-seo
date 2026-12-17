@@ -130,7 +130,7 @@
   const gamesLink = computed(() =>
     hasPage.value
       ? `${localePath(`/strategies/${tactic.value}`)}#games`
-      : `${localePath(`/strategies?tactic=${tactic.value}`)}#games`,
+      : `${localePath('/strategies')}#tactic=${tactic.value}&step=games`,
   )
 
   /** Both sheets close first: the age gate opens over the page, not under a modal. */

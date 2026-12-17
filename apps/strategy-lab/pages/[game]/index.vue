@@ -25,7 +25,6 @@
           :to="localePath(predictor.path)"
           class="lab-btn lab-btn--ghost"
           data-testid="game-predictor"
-          @click="predictorGame = predictor.alias"
         >
           <BrickIcon
             name="brain"
@@ -167,13 +166,11 @@
   const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId)
   const hasOddsTable = ODDS_TABLE_GAMES.includes(gameId)
   // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
-  // own predictor landing when it has one, else the hub, opened on that Original by the click.
-  const predictorGame = usePredictorGame()
+  // own predictor landing when it has one, else the hub, with the Original in the fragment.
   const original = getPredictorGame(game.id)
   const predictor = original
     ? {
-        alias: original.alias,
-        path: PREDICTOR_GAMES.includes(gameId) ? `/${gameId}/predictor` : '/ai-predictor',
+        path: PREDICTOR_GAMES.includes(gameId) ? `/${gameId}/predictor` : `/ai-predictor#game=${original.alias}`,
         title: original.title,
       }
     : undefined

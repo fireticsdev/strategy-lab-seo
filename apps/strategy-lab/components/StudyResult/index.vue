@@ -149,7 +149,7 @@
   }
 
   function strategyPath(id: StrategyId): string {
-    return localePath(TACTIC_PAGES.includes(id) ? `/strategies/${id}` : `/strategies?tactic=${id}`)
+    return localePath(TACTIC_PAGES.includes(id) ? `/strategies/${id}` : `/strategies#tactic=${id}`)
   }
 </script>
 

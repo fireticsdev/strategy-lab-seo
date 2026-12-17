@@ -259,6 +259,7 @@
   } from '@/data/lab'
   import { type StrategyId } from '@/data/site'
   import { getScaleRange, getScaleTone } from '@/utils/scale'
+  import { toolOptions } from '@/utils/tool-options'
 
   interface Row {
     game: CatalogGame
@@ -371,7 +372,8 @@
 
   /** `?tactic=<id>` (links from the strategy guide) preselects the strategy when the page does not fix one. */
   function applyQuery(): void {
-    const wanted = route.query.tactic
+    const options = toolOptions(route)
+    const wanted = options.get('tactic')
     const tactic = ALL_TACTICS.find((item) => item === wanted)
     if (!props.tactic && tactic) {
       form.tactic = tactic
@@ -385,7 +387,7 @@
       await start()
     }
   })
-  watch(() => route.query.tactic, applyQuery)
+  watch(() => route.fullPath, applyQuery)
 </script>
 
 <style module>

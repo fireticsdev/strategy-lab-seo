@@ -1,20 +1,25 @@
 {
-  "title": "Mines Predictor: Forecast for the Next 10 Rounds",
-  "description": "Mines predictor on the Tower model (RTP 99%): plays the next 10 rounds 10,000 times for every cash-out and picks the one with the best chance of a profit.",
-  "h1": "Mines predictor: the next 10 rounds",
-  "lead": "The predictor plays the next 10 rounds 10,000 times for every cash-out from ×1.5 to ×5 on the Tower model (RTP 99%), a step-by-step game like Mines, and recommends the one with the best chance to finish in profit. Then try it.",
+  "title": "Mines Predictor Simulator | Tower Model vs 5×5 Mines",
+  "description": "Can a Mines predictor find safe tiles? Compare a 10-round Tower simulation at 99% RTP with the exact probability of safe picks on a 5×5 Mines board.",
+  "h1": "Mines predictor and Tower simulation",
+  "lead": "This simulation uses Tower at 99% RTP. It compares cash-out targets over 10 rounds and cannot locate mines. For a 5×5 board, use the Mines calculator to set the number of mines and safe picks.",
   "sections": [
     {
-      "heading": "How the forecast is made",
+      "heading": "Why Tower and a Mines board give different odds",
       "body": [
-        "The forecast runs on the Tower model (RTP 99%), a game similar to Mines, not the same board: each step you survive raises the cash-out. Sample rounds of the model first, then 10,000 runs of the next 10 rounds for ×1.5, ×2, ×3 and ×5 with each of the 8 strategies, then the strategy and cash-out with the highest chance to end ahead. Each card shows its chance per round."
-      ]
+        "In the Tower model a ×2 target has a 49.5% chance per round (0.99 ÷ 2). The simulator runs 10,000 sets of ten rounds for each strategy and target.",
+        "On a 5×5 board with three mines, the first pick is safe with probability 22/25. After one safe pick, the next is safe with probability 21/24. The board changes after each pick, so a fixed Tower target cannot tell you which tile to choose."
+      ],
+      "link": {
+        "path": "/mines",
+        "label": "Calculate the probability of safe picks on a 5×5 board"
+      }
     }
   ],
   "faq": [
     {
       "question": "Does the Mines predictor show where the mines are?",
-      "answer": "No: mines are placed at random and no app sees them. It picks the cash-out and strategy with the best chance over the next 10 rounds in the model."
+      "answer": "No. The simulation has no access to a live board. With random placement, every unopened tile has the same chance of being safe given the remaining mines."
     }
   ]
 }

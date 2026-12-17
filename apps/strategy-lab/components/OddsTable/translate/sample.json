@@ -3,10 +3,12 @@
   "ComponentsOddsTable.at_least_o_3553": "At least once in %s rounds",
   "ComponentsOddsTable.cash_out_84f5": "Cash-out",
   "ComponentsOddsTable.chance_to__5512": "Chance to reach each cash-out in the %s model at RTP %s. One round: RTP ÷ N. Rounds are independent, so a streak multiplies the chance.",
-  "ComponentsOddsTable.chance_to__6329": "Chance to open the safe tiles in a row on a 5×5 board, and under it the fair payout at RTP %s: RTP ÷ chance. A model of the rules, not the paytable of a casino.",
   "ComponentsOddsTable.mines_on_t_dbf7": "Mines on the board",
   "ComponentsOddsTable.one_round__fc6e": "One round in %s, RTP %s",
   "ComponentsOddsTable.one_round_4792": "One round",
   "ComponentsOddsTable.s_rounds_i_66ad": "%s rounds in a row",
-  "ComponentsOddsTable.tiles_open_b663": "Tiles opened"
+  "ComponentsOddsTable.tiles_open_b663": "Tiles opened",
+  "ComponentsOddsTable.chance_1ea2": "Chance",
+  "ComponentsOddsTable.model_payo_a4de": "Model payout",
+  "ComponentsOddsTable.break_even_4400": "Break-even payout"
 }

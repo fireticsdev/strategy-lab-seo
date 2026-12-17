@@ -9,8 +9,13 @@
       "body": [
         "Every session starts with $100 and a $1 base bet. It ends when the balance reaches $150, when it can no longer cover the $1 bet (counted as losing the $100), or after 200 rounds.",
         "European roulette: a bet on red pays ×2 and wins 18 of 37 spins, RTP 97.3%, with a $500 table limit. Crash game: a cash-out at ×2 every round; a round reaches ×2 with chance RTP ÷ 2, at RTP 99%.",
-        "When a system asks for more than the balance or the table limit, the bet is cut to that amount. The random numbers come from a seeded generator (xoshiro128**), seed 20261211: the same settings give the same table to the cent."
-      ]
+        "When a system asks for more than the balance or the table limit, the bet is cut to that amount. The random numbers come from a seeded generator (xoshiro128**), seed 20261211: the same settings give the same table to the cent.",
+        "For example, six consecutive Martingale losses of $1, $2, $4, $8, $16 and $32 cost $63. The system calls for $64 next, but only $37 remains. The simulator stakes $37. A win at ×2 leaves $74 and a loss leaves $0. Even a win cannot restore the starting $100 here."
+      ],
+      "link": {
+        "path": "/methodology",
+        "label": "Check the model assumptions, RTP sources and session rules"
+      }
     },
     {
       "heading": "The eight systems",
@@ -56,7 +61,7 @@
     },
     {
       "question": "Does the Martingale system work?",
-      "answer": "It reaches a small target often, because one win recovers every loss before it. A long losing run costs the whole budget, and on average Martingale lost money like the other seven systems."
+      "answer": "At ×2, a full double after each loss can recover the previous losses on a win. A limited balance or table limit can prevent the full double. Martingale lost money on average in this study."
     },
     {
       "question": "Why compare roulette with a crash game?",

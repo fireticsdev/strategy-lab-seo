@@ -144,7 +144,6 @@
             :to="localePath(predictorPath)"
             :class="$style.tile"
             data-testid="game-sheet-predictor"
-            @click="predictorGame = game.alias"
           >
             <span :class="$style.icon">
               <BrickIcon
@@ -264,7 +263,6 @@
   const { money } = useCurrency()
   const sheet = useGameSheet()
   const compare = useCompare()
-  const predictorGame = usePredictorGame()
   const spinarium = useSpinarium()
   const search = useSearch()
   const route = useRoute()
@@ -291,9 +289,9 @@
         }
       : undefined,
   )
-  const pickerLink = computed(() => localePath(`/picker?game=${game.value?.alias ?? ''}&run=1`))
+  const pickerLink = computed(() => localePath(`/picker#game=${game.value?.alias ?? ''}&run=1`))
   const analysisLink = computed(() =>
-    localePath(`/analysis?game=${game.value?.alias ?? ''}&tactic=${tactic.value}&run=1`),
+    localePath(`/analysis#game=${game.value?.alias ?? ''}&tactic=${tactic.value}&run=1`),
   )
 
   function playGame(): void {

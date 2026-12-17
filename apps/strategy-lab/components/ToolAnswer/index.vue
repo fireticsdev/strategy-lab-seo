@@ -39,7 +39,8 @@
           </span>
           <LabTacticInfo :tactic="item.tactic" />
           <span :class="$style.share">
-            <strong class="text-title-md">{{ formatPercent(item.goalShare, 1) }}</strong>
+            <strong class="text-title-md">{{ formatPercent(item.goalShare, 2) }}</strong>
+            <span class="text-body-2xs">{{ t('out of chips %s', [formatPercent(item.bustShare, 2)]) }}</span>
             <span
               v-if="counterpart && item.ownShare !== undefined"
               class="text-body-2xs"
