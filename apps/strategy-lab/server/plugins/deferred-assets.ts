@@ -1,6 +1,5 @@
 // The server-rendered page is complete without JavaScript: the first frame needs only the HTML, its inline styles,
-// the hero poster and the tile covers. Everything else starts once the page has loaded and its first frame is on
-// screen:
+// the hero poster and the tile covers. Start hydration after first paint, even if images are still loading:
 // - the app (entry script, its module preloads, the payload and UI texts it fetches, prefetches of lazy chunks);
 // - stylesheets of chunks whose parts render only in the browser (sheets, results, guide steps);
 // - the Gilroy files. Until they arrive the text is drawn with the metric-matched Arial / Roboto faces from
@@ -23,25 +22,27 @@ const GILROY_FACE = /@font-face\{font-family:Gilroy;[^}]*\}/g
 const ATTRIBUTE = /([\w-]+)(?:="([^"]*)")?/g
 
 /**
- * Inline loader: adds the deferred tags once the page has loaded and its first frame is on screen (the
- * first-contentful-paint entry; the main thread finishes a frame well before the screen shows it). Without paint
- * timing, or in a hidden tab that does not paint, it goes on 3 s after the load.
+ * Wait for first paint or user intent, with a bounded fallback for browsers without paint timing.
+ * Only speculative prefetches need to wait for the full page load.
  */
 function getLoader(deferred: Deferred): string {
   const data = JSON.stringify(deferred).replaceAll('<', String.raw`<`)
 
-  return `<script>(function(){var d=document,h=d.head,D=${data},done=0,painted=0,loaded=0;
+  return `<script>(function(){var d=document,h=d.head,D=${data},done=0,observer,timer;
 function add(rel,href,as){var l=d.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;l.crossOrigin='anonymous';h.appendChild(l)}
-function run(){if(done)return;done=1;
+function run(){if(done)return;done=1;clearTimeout(timer);if(observer)observer.disconnect();
+removeEventListener('pointerdown',run,true);removeEventListener('keydown',run,true);
 if(D.fonts){var s=d.createElement('style');s.textContent=D.fonts;h.appendChild(s)}
 D.css.forEach(function(x){add('stylesheet',x)});D.fetches.forEach(function(x){add('preload',x,'fetch')});
 D.modules.forEach(function(x){add('modulepreload',x)});
 var e=d.createElement('script');e.type='module';e.src=D.entry;e.crossOrigin='anonymous';h.appendChild(e);
-D.prefetches.forEach(function(x){add('prefetch',x[0],x[1])})}
-function ready(){if(painted&&loaded)setTimeout(run)}
-try{new PerformanceObserver(function(l,o){if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();painted=1;ready()}}).observe({type:'paint',buffered:true})}catch(x){painted=1}
-function onLoad(){loaded=1;ready();setTimeout(run,3000)}
-d.readyState==='complete'?onLoad():addEventListener('load',onLoad,{once:true})})()</script>`
+function prefetch(){D.prefetches.forEach(function(x){add('prefetch',x[0],x[1])})}
+d.readyState==='complete'?prefetch():addEventListener('load',prefetch,{once:true})}
+addEventListener('pointerdown',run,{capture:true,passive:true});addEventListener('keydown',run,true);
+timer=setTimeout(run,1200);
+try{observer=new PerformanceObserver(function(l){if(l.getEntriesByName('first-contentful-paint').length)run()});
+observer.observe({type:'paint',buffered:true})}catch(x){setTimeout(run)}
+})()</script>`
 }
 
 function readAttributes(tag: string): Record<string, string> {

@@ -1,5 +1,5 @@
 // Google Tag Manager (NUXT_PUBLIC_GTM_ID), or GA4 alone when there is no container (NUXT_PUBLIC_GA4_ID); otherwise
-// use an existing edge integration without injecting a second script. This runs with the app, which starts once the page has loaded and painted
+// use an existing edge integration without injecting a second script. This runs with the app, which starts after the first paint or interaction
 // (server/plugins/deferred-assets.ts), so the tags never compete with the first frame. Events sent before the script
 // arrives wait in the queue and go out when it loads.
 import { setAnalyticsMode } from '@/composables/analytics'

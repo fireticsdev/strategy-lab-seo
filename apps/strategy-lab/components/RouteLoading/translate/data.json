@@ -1,0 +1,62 @@
+{
+  "bn": {
+    "ComponentsRouteLoading.loading_pa_96b7": "পৃষ্ঠা লোড হচ্ছে"
+  },
+  "cs": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Načítání stránky"
+  },
+  "da": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Indlæser side"
+  },
+  "de": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Seite wird geladen"
+  },
+  "en": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Loading page"
+  },
+  "es": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Cargando página"
+  },
+  "fi": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Ladataan sivua"
+  },
+  "fr": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Chargement de la page"
+  },
+  "hi": {
+    "ComponentsRouteLoading.loading_pa_96b7": "पेज लोड हो रहा है"
+  },
+  "hu": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Oldal betöltése"
+  },
+  "it": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Caricamento della pagina"
+  },
+  "nl": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Pagina wordt geladen"
+  },
+  "no": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Laster inn siden"
+  },
+  "pl": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Ładowanie strony"
+  },
+  "pt": {
+    "ComponentsRouteLoading.loading_pa_96b7": "A carregar a página"
+  },
+  "ro": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Se încarcă pagina"
+  },
+  "ru": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Загрузка страницы"
+  },
+  "sk": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Načítava sa stránka"
+  },
+  "sl": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Nalaganje strani"
+  },
+  "sv": {
+    "ComponentsRouteLoading.loading_pa_96b7": "Läser in sidan"
+  }
+}
