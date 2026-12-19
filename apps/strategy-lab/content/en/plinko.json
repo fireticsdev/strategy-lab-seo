@@ -49,5 +49,12 @@
     "edge": "One edge",
     "either": "Either edge",
     "download": "Download all slot odds (CSV)"
+  },
+  "series": {
+    "label": "Independent drops",
+    "outcome": "Land in the selected slot",
+    "hit": "At least once",
+    "miss": "Never",
+    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
   }
 }

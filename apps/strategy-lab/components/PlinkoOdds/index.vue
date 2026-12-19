@@ -32,6 +32,7 @@
       class="lab-btn lab-btn--ghost lab-btn--sm"
       :href="download"
       download="plinko-slot-odds.csv"
+      @click="track({ event: 'odds_csv_click', game: 'plinko' })"
     >
       {{ props.copy.download }}
     </a>
@@ -44,6 +45,7 @@
   import { getPlinkoTable } from '@/utils/sim/games'
 
   const props = defineProps<{ copy: PlinkoOddsCopy }>()
+  const { track } = useAnalytics()
   const { formatNumber, formatPercent } = useMarket()
   // Risk only changes multipliers. Use the calculator's exact slot probabilities for all three boards.
   const boards = ([8, 12, 16] as const).map((rows) => {

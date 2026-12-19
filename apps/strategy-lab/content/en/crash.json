@@ -45,5 +45,12 @@
       "question": "Does a losing streak make a high multiplier more likely?",
       "answer": "No. In this independent-round model, ×10 has a 9.9% chance at 99% RTP after any streak. The streak changes your balance, while the next round starts with the same odds."
     }
-  ]
+  ],
+  "series": {
+    "label": "Independent rounds",
+    "outcome": "Reach the multiplier in one round",
+    "hit": "At least once",
+    "miss": "Never",
+    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+  }
 }

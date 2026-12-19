@@ -1,6 +1,7 @@
 <template>
   <div class="lab-page">
     <LabPageHead
+      :toolFirst="isCalculatorFirst"
       :title="content.h1"
       :lead="content.lead"
       :lang="content.lang"
@@ -20,6 +21,13 @@
           />
           {{ t('Run the analysis') }}
         </a>
+        <a
+          v-if="content.wheel"
+          class="lab-btn lab-btn--ghost"
+          href="#calculator"
+        >
+          {{ t('Chance calculator') }}
+        </a>
         <NuxtLink
           v-if="predictor"
           :to="localePath(predictor.path)"
@@ -37,6 +45,8 @@
       <template #aside>
         <div
           v-if="isCalculatorFirst"
+          id="calculator"
+          class="scroll-mt-24"
           :class="$style.calculator"
           data-testid="game-chance-first"
         >
@@ -50,7 +60,11 @@
             />
             {{ t('Chance calculator') }}
           </span>
-          <LabChanceCalculator :game="gameId" />
+          <LabChanceCalculator
+            :game="gameId"
+            :series="content.series"
+            :lang="content.lang"
+          />
           <a
             v-if="hasOddsTable || content.plinkoOdds"
             href="#odds"
@@ -117,12 +131,18 @@
     </LabSection>
     <LabSection
       v-if="!isCalculatorFirst"
+      id="calculator"
+      class="scroll-mt-24"
       band
       :eyebrow="t('One round')"
       :title="t('Chance calculator')"
       testid="game-chance"
     >
-      <LabChanceCalculator :game="gameId" />
+      <LabChanceCalculator
+        :game="gameId"
+        :wheel="content.wheel"
+        :lang="content.lang"
+      />
     </LabSection>
     <LabMoreTools
       exclude="analysis"

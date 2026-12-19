@@ -1,10 +1,8 @@
-// GA4 events: through the GTM dataLayer, or straight to GA4 when the site has no container (plugins/analytics.client.ts).
-// Never send amounts a visitor lost or anything that
-// describes their personal gambling: only which tool was used and with which preset.
-// Every event carries the page id and the locale of the page it was sent from, so tool use, outbound clicks and
-// registrations (utm_content = page id, utm_term = locale) line up per landing page, language and country.
 import { getLocaleOfPath, getPageIdOfPath } from '@/data/site'
+import { type AnalyticsMode, sendAnalytics } from '@/utils/analytics-transport'
 
+// Use the configured tag or edge integration. Send page, locale and tool identifiers only.
+// Never send a visitor's financial inputs or losses. Registrations require partner confirmation.
 export interface Analytics {
   track: (payload: AnalyticsEvent) => void
   /** track() at most once per visit (tab session) for this key on this page in this language: the first real use of a
@@ -17,6 +15,7 @@ export type AnalyticsEvent =
   /** The embed code of a data study chart was copied; `chart` is the game of the chart. */
   | { chart: string; event: 'research_embed_copy' }
   | { count: number; event: 'platform_compare' }
+  | { event: 'age_gate_cancel' | 'age_gate_confirm' | 'age_gate_open'; page_id: string; target: string }
   | { event: 'daily_tops_open'; game: string }
   | { event: 'experiment_complete'; game: string; strategy: string; surface?: 'quick_tactic' }
   | { event: 'experiment_start'; game: string; strategy: string; surface?: 'quick_tactic' }
@@ -24,18 +23,19 @@ export type AnalyticsEvent =
   | { event: 'forecast_try'; game: string }
   | { event: 'game_pick'; strategy: string }
   | { event: 'game_sheet_open'; game: string }
+  | { event: 'odds_csv_click'; game: 'plinko' }
   /** `game`: the Spinarium game the link opens (its alias). */
   | { event: 'spinarium_click'; game: string; page_id: string; target: string }
   | { event: 'strategy_pick'; game: string }
   | { event: 'tactic_sheet_open'; strategy: string }
+  | { event: 'tool_select'; game: string; surface: 'home' }
 
 const ONCE_PREFIX = 'strategy-lab-event'
 
-/** gtag() of GA4 without a GTM container: events then go to it directly, as a container's triggers would send them. */
-let ga4: ((...command: unknown[]) => void) | undefined
+let mode: AnalyticsMode = 'auto'
 
-export function setGa4(gtag: (...command: unknown[]) => void): void {
-  ga4 = gtag
+export function setAnalyticsMode(value: AnalyticsMode): void {
+  mode = value
 }
 
 export function useAnalytics(): Analytics {
@@ -73,11 +73,5 @@ function getPageContext(): { locale: string; page_id: string } {
 }
 
 function push(payload: AnalyticsEvent): void {
-  const target = window as unknown as { dataLayer?: unknown[] }
-  target.dataLayer ??= []
-  const data = { ...getPageContext(), ...payload }
-  // Taken before the push: gtag.js writes its own keys (gtm.uniqueEventId) into the object it reads.
-  const { event, ...parameters } = data
-  target.dataLayer.push(data)
-  ga4?.('event', event, parameters)
+  sendAnalytics(window as Parameters<typeof sendAnalytics>[0], mode, { ...getPageContext(), ...payload })
 }

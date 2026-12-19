@@ -14,11 +14,15 @@ export interface LocalizedPageContent extends PageContent {
 export interface PageContent {
   description: string
   faq?: PageFaqItem[]
+  forecast?: { lead: string; title: string }
   h1: string
   lead: string
   plinkoOdds?: PlinkoOddsCopy
   sections?: PageSection[]
+  series?: SeriesCopy
+  shortcuts?: { game: string; label: string }[]
   title: string
+  wheel?: WheelCopy
 }
 
 export interface PageFaqItem {
@@ -40,6 +44,24 @@ export interface PlinkoOddsCopy {
   either: string
   heading: string
   rows: string
+}
+
+export interface SeriesCopy {
+  hit: string
+  label: string
+  miss: string
+  note: string
+  outcome: string
+}
+
+export interface WheelCopy {
+  ahead: string
+  behind: string
+  bet: string
+  even: string
+  note: string
+  options: string[]
+  rounds: string
 }
 
 const loaders = import.meta.glob<PageContent>('../content/*/**/*.json', { import: 'default' })

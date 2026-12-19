@@ -43,6 +43,7 @@
       </nav>
       <div
         :class="$style.row"
+        :data-tool-first="toolFirst || undefined"
         :data-aside="hasAside || undefined"
       >
         <div :class="$style.main">
@@ -74,7 +75,7 @@
               {{ lead }}
             </p>
             <div
-              v-if="$slots.actions"
+              v-if="$slots.actions && !toolFirst"
               :class="$style.actions"
             >
               <slot name="actions" />
@@ -86,6 +87,12 @@
           :class="$style.aside"
         >
           <slot name="aside" />
+        </div>
+        <div
+          v-if="toolFirst && $slots.actions"
+          :class="$style.actions"
+        >
+          <slot name="actions" />
         </div>
       </div>
     </div>
@@ -110,6 +117,7 @@
       lang?: string
       lead: string
       title: string
+      toolFirst?: boolean
     }>(),
     { breadcrumbs: () => [], cover: undefined, coverAlt: '', eyebrow: undefined, lang: undefined },
   )
@@ -183,6 +191,26 @@
 
       &[data-aside] {
         grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .row[data-tool-first] {
+    align-items: start;
+
+    @media (min-width: 1025px) {
+      grid-template-rows: auto 1fr;
+
+      .aside {
+        grid-area: 1 / 2 / 3;
+      }
+    }
+
+    @media (max-width: 600px) {
+      gap: 12px;
+
+      .cover {
+        display: none;
       }
     }
   }

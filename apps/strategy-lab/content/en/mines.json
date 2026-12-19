@@ -42,5 +42,12 @@
       "question": "How many mines should I pick?",
       "answer": "Every board returns the same 97% on average. More mines pay more for each tile and end the round sooner: five safe tiles come up in 80% of rounds with 1 mine and in 29.2% with 5 mines."
     }
-  ]
+  ],
+  "series": {
+    "label": "Independent boards",
+    "outcome": "Open all selected tiles on a fresh board",
+    "hit": "At least once",
+    "miss": "Never",
+    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+  }
 }

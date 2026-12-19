@@ -16,6 +16,12 @@
       }
     },
     {
+      "heading": "How often do you finish ahead after 10 spins?",
+      "body": [
+        "With ten one-unit bets on red, five hits return exactly ten units. You need at least six to finish ahead. A dozen needs four hits and a straight-up number needs one. The calculator sums the binomial probabilities for each possible hit count, using the full payout including the stake."
+      ]
+    },
+    {
       "heading": "Why a frequent win can hide a large loss",
       "body": [
         "Starting at one unit, six consecutive losses with Martingale cost 1 + 2 + 4 + 8 + 16 + 32 = 63 units. The next bet would require 64 units. A starting balance of 100 would leave just 37.",
@@ -36,5 +42,18 @@
       "question": "How does American roulette differ?",
       "answer": "A standard American wheel adds a second green pocket, 00. Red then wins on 18 of 38 pockets and the house edge on red rises to 2/38, about 5.26%. The simulator above uses the single-zero model."
     }
-  ]
+  ],
+  "wheel": {
+    "bet": "Bet on each spin",
+    "options": [
+      "Red",
+      "Dozen",
+      "One number"
+    ],
+    "rounds": "Number of spins",
+    "ahead": "Finish ahead",
+    "even": "Break even",
+    "behind": "Finish behind",
+    "note": "Single-zero wheel. The same one-unit bet on every independent spin, with enough funds to finish the full series."
+  }
 }

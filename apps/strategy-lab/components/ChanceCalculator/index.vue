@@ -3,7 +3,12 @@
     :class="$style.root"
     data-testid="chance-calculator"
   >
-    <p class="text-body-xs">{{ formula }}</p>
+    <p
+      v-if="!series"
+      class="text-body-xs"
+    >
+      {{ formula }}
+    </p>
 
     <div
       v-if="mode === 'multiplier'"
@@ -161,6 +166,81 @@
           <dd>{{ formatNumber(selectedSlot.payout, 4) }}×</dd>
         </div>
       </dl>
+    </template>
+    <div
+      v-if="series"
+      :lang="lang"
+      :class="$style.series"
+      data-testid="trial-odds"
+    >
+      <LabChoiceChips
+        v-model="trials"
+        :label="series.label"
+        :options="counts"
+        testid="trial-count"
+      />
+      <strong class="text-body-strong-sm">{{ series.outcome }}</strong>
+      <dl
+        :class="$style.selection"
+        class="text-body-sm"
+        aria-live="polite"
+      >
+        <div>
+          <dt>{{ series.hit }}</dt>
+          <dd>{{ probability(seriesResult.hit) }}</dd>
+        </div>
+        <div>
+          <dt>{{ series.miss }}</dt>
+          <dd>{{ probability(seriesResult.miss) }}</dd>
+        </div>
+      </dl>
+      <p class="text-body-xs">{{ series.note }}</p>
+    </div>
+    <div
+      v-if="wheel"
+      :lang="lang"
+      :class="$style.series"
+      data-testid="roulette-balance"
+    >
+      <LabChoiceChips
+        v-model="payout"
+        :label="wheel.bet"
+        :options="wheel.options.map((label, i) => ({ label, value: [2, 3, 36][i] ?? 2 }))"
+        testid="wheel-bet"
+      />
+      <LabChoiceChips
+        v-model="trials"
+        :label="wheel.rounds"
+        :options="counts"
+        testid="wheel-count"
+      />
+      <dl
+        :class="$style.selection"
+        class="text-body-sm"
+        aria-live="polite"
+      >
+        <div>
+          <dt>{{ wheel.ahead }}</dt>
+          <dd>{{ probability(balance.ahead) }}</dd>
+        </div>
+        <div>
+          <dt>{{ wheel.even }}</dt>
+          <dd>{{ probability(balance.even) }}</dd>
+        </div>
+        <div>
+          <dt>{{ wheel.behind }}</dt>
+          <dd>{{ probability(balance.behind) }}</dd>
+        </div>
+      </dl>
+      <p class="text-body-xs">{{ wheel.note }}</p>
+    </div>
+    <p
+      v-if="series"
+      class="text-body-xs"
+    >
+      {{ formula }}
+    </p>
+    <template v-if="mode === 'plinko'">
       <p class="text-body-xs">
         {{
           t('Bars: how often the ball lands in each slot. A ball pays more than the stake in %s of drops.', [
@@ -201,7 +281,12 @@
       </table>
     </template>
 
-    <p class="text-body-xs">{{ predictorNote }}</p>
+    <p
+      v-if="!series && !wheel"
+      class="text-body-xs"
+    >
+      {{ predictorNote }}
+    </p>
   </section>
 </template>
 
@@ -210,13 +295,16 @@
   // k safe tiles (utils/sim/draw.ts). Plinko: the chance of every slot is exact, C(rows, k) ÷ 2^rows for a ball that
   // goes left or right with equal chance at each peg; the payouts are the model table (getPlinkoTable) scaled to the
   // page game's RTP, not the paytable of a specific game, and the text says so.
+  import type { SeriesCopy, WheelCopy } from '@/composables/page-content'
+
   import { getPrimary, LAB_GAMES, type LabGameId } from '@/data/lab'
   import { getPercentDigits } from '@/utils/format'
+  import { rouletteBalance, trialOdds } from '@/utils/series-odds'
   import { drawProbability } from '@/utils/sim/draw'
   import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
   import { plinkoSlot } from '@/utils/slot-odds'
 
-  const props = defineProps<{ game: LabGameId }>()
+  const props = defineProps<{ game: LabGameId; lang?: string; series?: SeriesCopy; wheel?: WheelCopy }>()
 
   const { t } = useLocale()
   const { formatNumber, formatPercent } = useMarket()
@@ -232,6 +320,22 @@
     }
     return props.game === 'roulette' ? 'roulette' : 'multiplier'
   })
+
+  const trials = ref(10)
+  const payout = ref(2)
+  const counts = [1, 10, 50, 100].map((value) => ({ label: String(value), value }))
+  const balance = computed(() => rouletteBalance(payout.value, trials.value))
+
+  function probability(value: number): string {
+    if (value > 0 && value < 0.000001) {
+      return `< ${formatPercent(0.000001, 4)}`
+    }
+    // Neither tail is impossible in a finite series of non-degenerate trials.
+    if (value > 0.999999) {
+      return `> ${formatPercent(0.999999, 4)}`
+    }
+    return formatPercent(value, Math.max(2, getPercentDigits(Math.min(value, 1 - value))))
+  }
 
   const multiplier = ref(2)
   const streak = ref(3)
@@ -253,7 +357,7 @@
 
   // The first change of any input is the "used the calculator" signal for this page and visit.
   const { trackOnce } = useAnalytics()
-  watch([multiplier, streak, mines, tiles, risk, rows, slotIndex], () => {
+  watch([multiplier, streak, mines, tiles, risk, rows, slotIndex, trials, payout], () => {
     trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
   })
   const riskOptions = computed(() => [
@@ -320,7 +424,7 @@
       { label: t('One round reaches it'), value: valid ? formatPercent(chance, 1) : '—' },
       {
         label: t('%s rounds in a row reach it', [streak.value]),
-        value: valid ? formatPercent(chance ** streak.value, 2) : '—',
+        value: valid ? probability(chance ** streak.value) : '—',
       },
       { label: t('Returned per 100 staked'), value: formatNumber(rtp * 100, 1) },
     ]
@@ -328,6 +432,16 @@
 
   const plinko = computed(() => getPlinkoTable(rows.value, risk.value, rtp))
   const selectedSlot = computed(() => plinkoSlot(plinko.value, slotIndex.value))
+  const seriesResult = computed(() => {
+    if (mode.value === 'plinko') {
+      return trialOdds(selectedSlot.value.chance, trials.value)
+    }
+    const chance =
+      mode.value === 'mines'
+        ? drawProbability(25, mines.value, tiles.value, 0)
+        : getCashoutChance(multiplier.value, rtp)
+    return trialOdds(chance, trials.value)
+  })
   /** One side of the board, edge to centre: a slot and its mirror have the same chance and payout. */
   const pockets = computed(() =>
     plinko.value.probabilities.slice(0, rows.value / 2 + 1).map((chance, index) => ({
@@ -358,6 +472,14 @@
     p {
       color: var(--lab-muted);
     }
+  }
+
+  .series {
+    display: grid;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lab-line-soft);
+    color: var(--lab-text);
   }
 
   .inputs {
@@ -468,13 +590,13 @@
     grid-template-columns: repeat(var(--slots, 13), minmax(0, 1fr));
     align-items: end;
     gap: 4px;
-    height: 160px;
+    height: 130px;
   }
 
   /* 17 slots on a phone: the payouts turn sideways so "1000×" still fits its column. */
   .board[data-dense] {
     gap: 2px;
-    height: 180px;
+    height: 146px;
 
     .slot span:last-child {
       writing-mode: vertical-rl;

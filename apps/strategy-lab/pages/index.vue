@@ -28,6 +28,26 @@
           >
             {{ content.lead }}
           </p>
+          <div
+            :class="$style.shortcuts"
+            :lang="content.lang"
+            data-testid="home-calculators"
+          >
+            <NuxtLink
+              v-for="item in content.shortcuts"
+              :key="item.game"
+              :to="localePath('/' + item.game + (item.game === 'picker' ? '' : '#calculator'))"
+              class="text-body-strong-sm"
+              @click="track({ event: 'tool_select', game: item.game, surface: 'home' })"
+            >
+              {{ item.label }}
+              <BrickIcon
+                name="chevron-right"
+                class="size-4 shrink-0"
+                aria-hidden="true"
+              />
+            </NuxtLink>
+          </div>
           <dl :class="$style.stats">
             <div>
               <dt class="text-body-xs">{{ t('games in the catalogue') }}</dt>
@@ -86,13 +106,11 @@
     </LabSection>
 
     <LabSection
+      v-if="content.forecast"
       :eyebrow="t('AI predictor')"
-      :title="t('Predictor: the next 10 rounds')"
-      :lead="
-        t(
-          'History, thousands of runs and the best cash-out for each of the next 10 rounds. Then try the forecast.',
-        )
-      "
+      :title="content.forecast.title"
+      :lead="content.forecast.lead"
+      :lang="content.lang"
       :linkPath="localePath('/ai-predictor')"
       :linkLabel="t('All predictors')"
       testid="home-forecast"
@@ -178,6 +196,7 @@
   /** Places of the top list. */
   const TOP = 10
 
+  const { track } = useAnalytics()
   const { localePath, t } = useLocale()
   const { formatNumber, formatPercent } = useMarket()
   const topGames = getPopular(TOP)
@@ -296,6 +315,39 @@
 
     @media (max-width: 600px) {
       gap: 14px;
+    }
+  }
+
+  .shortcuts {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 540px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border: 1px solid var(--lab-accent-line);
+      border-radius: 14px;
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      overflow-wrap: anywhere;
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--lab-accent);
+        color: var(--lab-accent);
+      }
+
+      svg {
+        color: var(--lab-accent);
+      }
     }
   }
 

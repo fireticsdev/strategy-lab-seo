@@ -56,5 +56,12 @@
       "question": "Does Martingale work in Aviator?",
       "answer": "It reaches small goals often. The analysis shows how often and compares it with seven other systems."
     }
-  ]
+  ],
+  "series": {
+    "label": "Independent rounds",
+    "outcome": "Reach the multiplier in one round",
+    "hit": "At least once",
+    "miss": "Never",
+    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+  }
 }

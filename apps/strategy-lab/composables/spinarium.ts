@@ -63,19 +63,26 @@ export function useSpinarium(): Spinarium {
       return
     }
     pending.value = link
+    track({ event: 'age_gate_open', page_id: link.pageId, target: link.target })
   }
 
   return {
     cancel() {
+      const link = pending.value
+      if (link) {
+        track({ event: 'age_gate_cancel', page_id: link.pageId, target: link.target })
+      }
       pending.value = null
     },
     confirm() {
       const link = pending.value
-      setAgeConfirmed()
       pending.value = null
-      if (link) {
-        go(link)
+      if (!link || !canLinkGames.value) {
+        return
       }
+      setAgeConfirmed()
+      track({ event: 'age_gate_confirm', page_id: link.pageId, target: link.target })
+      go(link)
     },
     getHref,
     open,
