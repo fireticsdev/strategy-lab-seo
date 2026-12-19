@@ -60,7 +60,14 @@
             />
             {{ t('Chance calculator') }}
           </span>
+          <LabGameRisk
+            v-if="content.riskTool"
+            :copy="content.riskTool"
+            :game="gameId"
+            :lang="content.lang"
+          />
           <LabChanceCalculator
+            v-else
             :game="gameId"
             :series="content.series"
             :lang="content.lang"
@@ -183,7 +190,7 @@
   const sources = game.source ? [game.source] : []
   const content = await usePageContent(game.id)
   // Odds pages open with the calculator; the short strategy answer then leads the analysis section.
-  const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId)
+  const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId) || Boolean(content.riskTool)
   const hasOddsTable = ODDS_TABLE_GAMES.includes(gameId)
   // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
   // own predictor landing when it has one, else the hub, with the Original in the fragment.

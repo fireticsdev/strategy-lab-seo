@@ -1,24 +1,43 @@
 {
-  "title": "Chicken Road Strategy: AI Picks the Best Cash-Out",
-  "description": "Chicken Road strategy picked by AI: every tactic with cash-outs from ×1.5 to ×5 tested on thousands of sessions, compared with Chicken Road 2.0 and Tower.",
-  "h1": "Chicken Road strategy: let the AI pick it",
-  "lead": "The AI tests every betting system with cash-outs from ×1.5 to ×5 and shows the three strategies that reach your goal most often.",
+  "title": "Chicken Road Odds Calculator – Risk Between Cash-Out Points",
+  "description": "Compare two Chicken Road multipliers. Calculate the chance of reaching each from the start and the risk of losing between them in a 98% RTP model.",
+  "h1": "Chicken Road odds between cash-out points",
+  "lead": "In a 98% RTP model, 49% of rounds reach 2× and 19.6% reach 5×. Of the rounds that reach 2×, only 40% make it to 5×. Compare two checkpoints below.",
+  "riskTool": {
+    "input": "Earlier checkpoint",
+    "next": "Later checkpoint",
+    "first": "Reach the earlier point from the start",
+    "second": "Reach the later point from the start",
+    "third": "Continue successfully from earlier to later",
+    "fourth": "Fail between the points after reaching the first",
+    "note": "This simplified model assumes every round that reaches the later point also passes the earlier one. Actual checkpoints vary by game and difficulty."
+  },
   "sections": [
     {
-      "heading": "The odds of each cash-out",
+      "heading": "Following 1,000 hypothetical rounds from 2× to 5×",
       "body": [
-        "Chicken Road returns 98% (InOut Games): ×2 is reached in 49% of rounds, ×5 in 19.6%. Chicken Road 2.0 returns 95.5%, the recommended Tower 99%."
-      ]
+        "In the model, about 490 of 1,000 rounds reach 2×. About 196 of those 490 also reach 5×. That leaves 294 rounds that pass the first checkpoint and fail before the second.",
+        "The chance of failing between those points is 294 out of 490, or 60%, for a player already at 2×. Measured across all starting rounds, the same 294 outcomes represent 29.4%. The two percentages answer different questions."
+      ],
+      "link": { "label": "Compare the chance of reaching a Crash multiplier across separate rounds", "path": "/crash" }
+    },
+    {
+      "heading": "What the checkpoint model assumes",
+      "body": [
+        "For a target multiplier m, the model uses 0.98 divided by m as the probability of reaching it. For two nested targets a and b, divide the chance of reaching b by the chance of reaching a. The common RTP cancels, leaving a divided by b.",
+        "This calculation assumes the same theoretical return at both checkpoints. A published overall RTP alone cannot tell you the probability of crossing a specific lane. For that you need the actual step rules and payout table for the selected difficulty."
+      ],
+      "link": { "label": "Review the assumptions behind the game models", "path": "/methodology" }
     }
   ],
   "faq": [
     {
-      "question": "What is the best Chicken Road strategy?",
-      "answer": "Run the AI picker above: it tests every cash-out with every betting system for your goal."
+      "question": "Why does a higher cash-out pay more but succeed less often?",
+      "answer": "With a fixed return in this model, doubling the gross payout halves the chance of reaching it. Both 2 × 0.49 and 5 × 0.196 give an average return of 0.98 per unit staked."
     },
     {
-      "question": "Is Chicken Road a real game?",
-      "answer": "Yes, by InOut Games, with a stated 98% return to player."
+      "question": "Can the calculator identify a safe next step?",
+      "answer": "No. It compares probabilities across hypothetical rounds. It has no access to the outcome of a live round or the position of a hazard."
     }
   ]
 }

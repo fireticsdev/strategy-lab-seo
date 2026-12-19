@@ -1,20 +1,48 @@
 {
-  "title": "Dice Strategy: AI Picks the Best Chance and Tactic",
-  "description": "Dice strategy picked by AI: every tactic with payouts from ×2 to ×10 on thousands of sessions, in Dice by Spribe, Hacksaw and the recommended Dice.",
-  "h1": "Dice strategy: let the AI pick it",
-  "lead": "The AI tests every betting system with every payout and compares three Dice versions on the same rolls.",
+  "title": "Dice Odds Calculator – Win Chance, Payout and House Edge",
+  "description": "Convert a Dice win chance to a payout. Compare the fair multiplier with a 97% return model, the cost per 100 units and the risk of ten misses in a row.",
+  "h1": "Dice win chance and payout calculator",
+  "lead": "At a 50% win chance, a fair roll pays 2× including the stake. A 97% return model pays 1.94×. Change the win chance to see how the gap affects each roll.",
+  "riskTool": {
+    "input": "Win chance per roll (%)",
+    "first": "Model payout",
+    "second": "Break-even payout",
+    "third": "Ten misses in a row",
+    "fourth": "Expected loss per 100 units staked",
+    "note": "The model uses independent rolls. Payouts include the original stake. Values are rounded for display."
+  },
   "sections": [
     {
-      "heading": "Chance and payout",
+      "heading": "Why 50 wins in 100 rolls can still lose money",
       "body": [
-        "The payout is the return divided by the chance: at 97% a 48.5% chance pays ×2, a 9.7% chance pays ×10."
+        "Suppose you stake one unit on each of 100 rolls. Exactly 50 wins at 1.94× return 97 units in total. You finish three units down. Even 51 wins return only 98.94 units. You need at least 52 wins to finish ahead in this example.",
+        "To check another payout, divide the number of rolls by the gross multiplier. The first whole number of wins above that result puts you ahead with flat stakes."
+      ],
+      "link": { "label": "Compare a fixed stake with eight betting systems", "path": "/research/betting-systems" }
+    },
+    {
+      "heading": "How to convert a multiplier back to a win chance",
+      "body": [
+        "Divide the return to player by the gross multiplier. At 97% RTP, 2× corresponds to 48.5%, 5× to 19.4% and 10× to 9.7%. These are model values. A game can restrict the available thresholds or round payouts.",
+        "For the reverse calculation, enter 19.4 above. The model payout is 5× while the break-even payout is about 5.1546×. The calculator divides 0.97 and 1 respectively by 0.194."
+      ],
+      "link": { "label": "See how the simulator uses win probabilities", "path": "/methodology" }
+    },
+    {
+      "heading": "Ten misses from the next ten rolls",
+      "body": [
+        "At a 10% win chance, missing ten consecutive rolls has probability 0.9¹⁰, about 34.87%. At a 50% win chance it falls to 0.5¹⁰, about 0.098%. This describes a specified block of ten rolls. A longer session has more possible starting points for a losing streak."
       ]
     }
   ],
   "faq": [
     {
-      "question": "What is the best dice strategy?",
-      "answer": "Run the AI picker above with your budget and goal."
+      "question": "Does changing the win chance reduce the house edge?",
+      "answer": "The model keeps the house edge fixed at 3%. Changing the chance changes the size and frequency of payouts. A different paytable can have a different edge."
+    },
+    {
+      "question": "Does a loss make the next win more likely?",
+      "answer": "Each model roll is independent. With a 10% setting the next roll still has a 10% chance of a win after ten misses."
     }
   ]
 }

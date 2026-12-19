@@ -18,6 +18,7 @@ export interface PageContent {
   h1: string
   lead: string
   plinkoOdds?: PlinkoOddsCopy
+  riskTool?: RiskToolCopy
   sections?: PageSection[]
   series?: SeriesCopy
   shortcuts?: { game: string; label: string }[]
@@ -44,6 +45,16 @@ export interface PlinkoOddsCopy {
   either: string
   heading: string
   rows: string
+}
+
+export interface RiskToolCopy {
+  first: string
+  fourth: string
+  input: string
+  next?: string
+  note: string
+  second: string
+  third: string
 }
 
 export interface SeriesCopy {
