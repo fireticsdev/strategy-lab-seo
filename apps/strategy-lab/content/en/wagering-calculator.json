@@ -1,20 +1,41 @@
 {
-  "title": "Bonus Wagering Calculator: What x35 Really Costs",
-  "description": "Wagering calculator: how much you must bet to clear a bonus, what it costs on average at the RTP of your game and how many players finish it without going bust.",
+  "title": "Wagering Calculator for Bonus and Deposit Requirements",
+  "description": "Calculate the turnover, spins and expected cost of a bonus. Compare bonus-only and deposit-plus-bonus terms, then simulate how often the balance lasts.",
   "h1": "Bonus wagering calculator",
-  "lead": "Enter the bonus, the wagering and the RTP of the game. See how much you must bet and what clearing it costs on average.",
+  "lead": "A 35× requirement on a 100-unit bonus means 3,500 units of turnover. Include a 100-unit deposit in the requirement and the total doubles to 7,000. Select the base in your terms to compare both cases.",
+  "wagerUpdate": "The totals above reflect your changes. Run the simulation again to update the completion rate.",
   "sections": [
     {
-      "heading": "What wagering means",
+      "heading": "Which amount does the multiplier apply to?",
       "body": [
-        "Wagering x35 on a $100 bonus means betting $3,500 before you can withdraw. At 96% RTP that costs $140 on average; at 99%, $35."
+        "Bonus only means turnover = bonus × requirement. If the terms include the deposit, turnover = (bonus + deposit) × requirement. The deposit contributes to the starting balance in both cases.",
+        "With a 100-unit bonus, a 100-unit deposit and a 35× requirement, a one-unit spin counts 3,500 times in the first case and 7,000 times in the second. This assumes each spin counts in full."
+      ]
+    },
+    {
+      "heading": "The cost of completing the entire turnover",
+      "body": [
+        "Multiply turnover by 1 − RTP to estimate the loss over the full amount. At 96% RTP, 3,500 units of play cost 140 units on average. Subtract that from a 100-unit bonus and its calculated value is −40 units. With 7,000 units of turnover the estimated cost is 280 units and the value is −180.",
+        "The formula assumes enough funds to finish. A real balance can run out earlier. The simulation stops when the balance cannot cover another spin or the required turnover has been reached."
+      ],
+      "link": { "path": "/methodology", "label": "See how the slot model and seeded simulations work" }
+    },
+    {
+      "heading": "Why the completion rate differs from the formula",
+      "body": [
+        "The simulation runs 1,000 model balances at the chosen volatility. Average cash left spreads the final balances of the completed runs across all 1,000 runs, counting incomplete runs as zero. It is sensitive to rare large outcomes.",
+        "Try changing only volatility. Required turnover stays fixed, while the simulated share of balances that last may change. Run the simulation after each edit. The model assumes full contribution and does not account for deadlines, withdrawal caps, game exclusions or maximum stakes."
       ]
     }
   ],
   "faq": [
     {
-      "question": "What does wagering x40 mean?",
-      "answer": "You must bet 40 times the bonus before withdrawing it."
+      "question": "What does a 40× wagering requirement mean?",
+      "answer": "For a bonus of 100 units, bonus-only terms require 4,000 units of qualifying play. If a deposit of 50 also counts toward the base, the same multiplier requires 6,000 units."
+    },
+    {
+      "question": "What if only part of each bet counts?",
+      "answer": "Divide the qualifying turnover by the contribution rate. At 20% contribution, 3,500 units of qualifying turnover require 17,500 units of actual stakes. The simulator assumes 100% contribution."
     }
   ]
 }

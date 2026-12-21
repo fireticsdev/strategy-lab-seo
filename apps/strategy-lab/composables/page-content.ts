@@ -21,6 +21,7 @@ export interface LocalizedPageContent extends PageContent {
 export interface PageContent {
   comparison?: ComparisonCopy
   description: string
+  example?: ComparisonCopy & { input: string }
   faq?: PageFaqItem[]
   forecast?: { lead: string; title: string }
   h1: string
@@ -31,6 +32,7 @@ export interface PageContent {
   series?: SeriesCopy
   shortcuts?: { game: string; label: string }[]
   title: string
+  wagerUpdate?: string
   wheel?: WheelCopy
 }
 

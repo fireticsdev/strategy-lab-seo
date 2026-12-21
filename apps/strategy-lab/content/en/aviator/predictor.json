@@ -1,9 +1,27 @@
 {
-  "title": "Aviator Predictor Explained | 10-Round Simulator",
-  "description": "Can an Aviator predictor tell you the next multiplier? Test 10 simulated rounds, compare cash-out odds at 97% and 99% RTP and see why streaks can mislead.",
-  "h1": "Aviator predictor and 10-round simulator",
-  "lead": "No predictor can see today’s next random multiplier from past rounds. This tool simulates independent rounds using the Aviaspin model at 99% RTP. The Spribe Aviator model uses 97% RTP.",
+  "title": "Aviator Predictor Test: How Likely Are 8 Hits in 10?",
+  "description": "Check an Aviator predictor claim against random flights. Compare a fixed set of ten with the best of twenty sets, then explore a separate ten-round simulation.",
+  "h1": "Aviator predictor test for ten flights",
+  "lead": "Past flights cannot reveal the next multiplier. See how often a signal that always says “2× or higher” looks accurate by chance in the 97% Aviator model. The separate Aviaspin simulator below uses 99%.",
   "sections": [
+    {
+      "heading": "Eight hits out of ten can be a selected result",
+      "body": [
+        "In the 97% model a flight reaches 2× with probability 0.97 ÷ 2 = 48.5%. If the same prediction is made for ten flights chosen in advance, eight or more hits occur about 4.49% of the time. That includes exactly eight, nine and ten hits.",
+        "Call that probability q. Across 20 independent sets the probability of at least one such result is 1 − (1 − q)²⁰, about 60.1%. A screenshot can show the best set and omit the other nineteen. The probability of 2× on the next flight remains 48.5%."
+      ],
+      "link": {
+        "path": "/aviator",
+        "label": "Check the odds of two different targets on the same flight"
+      }
+    },
+    {
+      "heading": "How to check a claimed signal",
+      "body": [
+        "Define a hit before the first round. Record the target, the time of the prediction and the outcome for every flight, including misses. Keep the number of rounds fixed and report the whole sequence.",
+        "This check models the same 2× claim every time. It does not evaluate changing targets, skipped rounds or overlapping sets. No login, download or live game data is required."
+      ]
+    },
     {
       "heading": "What the simulation measures",
       "body": [
@@ -31,5 +49,15 @@
       "question": "Which cash-out does it pick with flat bets?",
       "answer": "×1.5: seven hits of ten finish ahead. At RTP 99% that happens in 54.1% of 10-round runs; at the 97% of Spribe Aviator, in 50.5%."
     }
-  ]
+  ],
+  "example": {
+    "heading": "Could a screenshot like this occur by chance?",
+    "input": "Minimum 2× hits in ten flights",
+    "labels": [
+      "One set of ten flights",
+      "At least one such set out of 20",
+      "Next flight reaches 2×"
+    ],
+    "note": "Each set contains ten independent flights. The second row allows the author to choose the best of 20 separate sets after seeing the results."
+  }
 }

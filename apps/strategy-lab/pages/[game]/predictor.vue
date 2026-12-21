@@ -1,6 +1,7 @@
 <template>
   <div class="lab-page">
     <LabPageHead
+      :toolFirst="Boolean(content.example)"
       :title="content.h1"
       :lead="content.lead"
       :lang="content.lang"
@@ -21,10 +22,23 @@
         </NuxtLink>
       </template>
       <template #aside>
-        <LabPredictorAnswer :game="gameId" />
+        <LabRiskExample
+          v-if="content.example"
+          :copy="content.example"
+          kind="signal"
+          :lang="content.lang"
+        />
+        <LabPredictorAnswer
+          v-else
+          :game="gameId"
+        />
       </template>
     </LabPageHead>
     <LabSection testid="predictor-forecast">
+      <LabPredictorAnswer
+        v-if="content.example"
+        :game="gameId"
+      />
       <LabForecast :game="game.id" />
     </LabSection>
     <LabSection

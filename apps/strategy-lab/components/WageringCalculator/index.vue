@@ -87,9 +87,17 @@
     </div>
 
     <LabStatTiles
+      v-if="current"
       :items="simulationItems"
       testid="wagering-calculator-simulation"
     />
+    <p
+      v-else-if="updateNote"
+      class="text-body-sm text-plain-750"
+      role="status"
+    >
+      {{ updateNote }}
+    </p>
   </section>
 </template>
 
@@ -98,6 +106,7 @@
   import { formatNumber, formatPercent } from '@/utils/format'
   import { simulateWagering, type Volatility, type WageringResult } from '@/utils/sim/slot'
 
+  defineProps<{ updateNote?: string }>()
   const SESSIONS = 1000
   const SEED = 20261209
 
@@ -151,7 +160,15 @@
   ])
 
   const isRunning = ref(false)
-  const result = useState<WageringResult>('wagering-result', () => runWith(form.value))
+  // Cache only the initial SSR run. Each visit owns its inputs and any later simulations.
+  const initial = useState<WageringResult>('wagering-result', () => runWith(form.value))
+  const result = shallowRef(initial.value)
+  const simulated = shallowRef({ ...form.value })
+  const current = computed(() =>
+    (Object.keys(simulated.value) as (keyof typeof form.value)[]).every(
+      (key) => form.value[key] === simulated.value[key],
+    ),
+  )
 
   function runWith(values: typeof form.value): WageringResult {
     const turnoverValue =
@@ -172,7 +189,9 @@
     trackOnce({ calculator: 'wagering', event: 'calculator_use' }, 'wagering')
     // Let the button show its loading state before the main thread is busy.
     setTimeout(() => {
-      result.value = runWith(form.value)
+      const settings = { ...form.value }
+      result.value = runWith(settings)
+      simulated.value = settings
       isRunning.value = false
     }, 30)
   }

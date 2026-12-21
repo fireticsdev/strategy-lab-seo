@@ -6,7 +6,19 @@
       :lang="content.lang"
       :eyebrow="labels.rule(tactic)"
       :breadcrumbs="breadcrumbs"
-    />
+      :toolFirst="Boolean(content.example)"
+    >
+      <template
+        v-if="content.example"
+        #aside
+      >
+        <LabRiskExample
+          :copy="content.example"
+          kind="martingale"
+          :lang="content.lang"
+        />
+      </template>
+    </LabPageHead>
     <LabSection
       id="games"
       class="scroll-mt-24"

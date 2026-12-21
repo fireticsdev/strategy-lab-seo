@@ -7,7 +7,10 @@
       :eyebrow="t('Calculator')"
       :breadcrumbs="breadcrumbs"
     >
-      <template #aside>
+      <template
+        v-if="!content.wagerUpdate"
+        #aside
+      >
         <dl
           class="lab-card"
           :class="$style.formulas"
@@ -28,7 +31,7 @@
       </template>
     </LabPageHead>
     <LabSection testid="wagering-tool">
-      <LabWageringCalculator />
+      <LabWageringCalculator :updateNote="content.wagerUpdate" />
     </LabSection>
     <LabMoreTools
       exclude="wagering"
