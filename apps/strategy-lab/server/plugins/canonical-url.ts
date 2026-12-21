@@ -5,14 +5,14 @@
 // - /path/ and /path/index.html redirect to /path (prerendered pages are files and would answer on every form), and a
 //   page path with capitals to its lowercase form (the router matches any case). Files keep their case: build assets
 //   under /_nuxt/ carry case-sensitive hashes.
-// - Nuxt payloads (/_payload.json) are never indexed.
+// - JSON data (including versioned Nuxt payloads, translations and downloads) can be fetched but not indexed.
 // - The IndexNow key file (/<key>.txt) answers with the key.
 // The handler goes first in the h3 stack: Nitro serves public files and prerendered pages before any
 // server/middleware, so a middleware there would run too late for them.
-import { eventHandler, getRequestURL, sendRedirect, setResponseHeader } from 'h3'
+import { createError, eventHandler, getRequestURL, sendRedirect, setResponseHeader } from 'h3'
 
 import { isFlagOn } from '../../utils/flag'
-import { getLowercasePath } from '../utils/url'
+import { getLowercasePath, isJsonResource } from '../utils/url'
 
 /** Hosts that must answer as they are: local runs, the prerender fetches and the Railway healthcheck. */
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'healthcheck.railway.app', 'localhost'])
@@ -30,7 +30,7 @@ export default defineNitroPlugin((nitroApp) => {
 
       if (!isIndexing) {
         setResponseHeader(event, 'x-robots-tag', 'noindex, nofollow')
-      } else if (url.pathname.endsWith('/_payload.json')) {
+      } else if (isJsonResource(url.pathname)) {
         setResponseHeader(event, 'x-robots-tag', 'noindex')
       }
 
@@ -42,6 +42,11 @@ export default defineNitroPlugin((nitroApp) => {
 
       if (isIndexing && siteHost && host && host !== siteHost && !LOCAL_HOSTS.has(url.hostname)) {
         return sendRedirect(event, `${config.public.siteUrl}${url.pathname}${url.search}`, 301)
+      }
+
+      // The asset directory has no index. Do not turn a missing directory into a redirect to another 404.
+      if (url.pathname === '/_nuxt/') {
+        throw createError({ statusCode: 404, statusMessage: 'Not Found' })
       }
 
       if (url.pathname.endsWith('/index.html') || (url.pathname.length > 1 && url.pathname.endsWith('/'))) {

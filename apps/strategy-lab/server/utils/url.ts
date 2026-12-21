@@ -12,3 +12,8 @@ export function getLowercasePath(pathname: string): string | undefined {
 
   return lowercase === pathname ? undefined : lowercase
 }
+
+/** Match the pathname only. Versioned JSON must stay fetchable for rendering, outside search results. */
+export function isJsonResource(pathname: string): boolean {
+  return /\.json$/i.test(pathname)
+}
