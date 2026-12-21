@@ -32,7 +32,7 @@ export interface PageContent {
   series?: SeriesCopy
   shortcuts?: { game: string; label: string }[]
   title: string
-  wagerUpdate?: string
+  wager?: { contribution: string; limit: string; update: string }
   wheel?: WheelCopy
 }
 

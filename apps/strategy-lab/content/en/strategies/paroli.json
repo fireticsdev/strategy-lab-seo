@@ -1,8 +1,8 @@
 {
-  "title": "Paroli Betting System: Simulator and Best Games",
-  "description": "Paroli betting system: double after a win, start over after three wins or a loss. What a winning run pays, how often it comes and the best games for it.",
-  "h1": "Paroli betting system: where it works best",
-  "lead": "Double after a win, go back to the first bet after a loss or three wins in a row. The lab finds the games where Paroli reaches your goal most often.",
+  "title": "Paroli Betting System and the Odds of Three Wins",
+  "description": "Follow the 1–2–4 sequence, calculate the chance of three consecutive reds and compare 10,000 Paroli sessions with Martingale.",
+  "h1": "Paroli and the cost of a broken streak",
+  "lead": "On even-money bets a completed 1–2–4 cycle earns seven units. One loss at any step ends the cycle one unit down. On a single-zero wheel the full run occurs in about one cycle in nine.",
   "sections": [
     {
       "heading": "What one Paroli cycle pays",
@@ -34,8 +34,8 @@
   ],
   "faq": [
     {
-      "question": "Where does Paroli work best?",
-      "answer": "Run the game picker above: it ranks every game and version for Paroli and your goal."
+      "question": "Can several small losses cancel a completed cycle?",
+      "answer": "Seven failed cycles cost seven base units, exactly the gain from one complete cycle. On red, the chance of completing all three steps is below the one in eight needed to break even."
     },
     {
       "question": "Why stop after three wins?",

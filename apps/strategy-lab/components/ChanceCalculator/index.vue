@@ -71,7 +71,7 @@
     </div>
 
     <div
-      v-if="game.id === 'aviator' || game.id === 'crash'"
+      v-if="game.id === 'aviator' || game.id === 'crash' || game.id === 'limbo'"
       :class="$style.presets"
     >
       <button

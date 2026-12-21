@@ -7,8 +7,8 @@
     {
       "heading": "What you can do here",
       "body": [
-        "Eight games have a calculator with the chance of every bet. The strategy picker tests eight betting systems on your budget and shows the three that reach your goal most often.",
-        "The predictor plans your next 10 rounds from the model chances. It does not see the rounds of a real game."
+        "Use the calculators to check a single probability or compare a series of independent rounds. The strategy picker compares eight staking rules. A strategy can appear more than once among the finalists if different targets qualify.",
+        "The ten-round tool compares simulated outcomes. It has no live feed from a game. The short strategy demonstrations use deliberately selected winning examples to explain each rule."
       ],
       "link": {
         "label": "Try the strategy picker",
@@ -18,7 +18,7 @@
     {
       "heading": "Where the numbers come from",
       "body": [
-        "Every number comes from an exact formula or from a simulator with a fixed seed, so anyone can repeat it. AI searches through the options but writes no numbers. Automated tests check the models before each release."
+        "ProbaFrame uses probability formulas for fixed events and simulations for sequences of decisions. The published study uses a fixed seed. The ten-round simulator draws a new seed when you start it, so its estimates can vary."
       ],
       "link": {
         "label": "How the numbers are computed",
@@ -28,7 +28,8 @@
     {
       "heading": "How games are chosen",
       "body": [
-        "The catalogue lists more than 9,000 games with the RTP they declare. Play buttons open games at one online casino. Recommended games and Lab picks are that casino's own games and the games of one studio, not a ranking of the whole market."
+        "The catalogue snapshot from 9 December 2026 contains 9,420 titles from 93 providers listed by Spinarium. The figures describe that catalogue. We have not verified each paytable through independent play.",
+        "Play buttons lead to Spinarium. The featured games come from that operator and one studio. A featured placement says nothing about a game’s expected return. The calculators and study are available without opening the operator site."
       ],
       "link": {
         "label": "Open the catalogue",

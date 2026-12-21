@@ -40,7 +40,7 @@ export type PlanTier = 'bad' | 'fair' | 'good'
 const PASSES = 2
 /** A change must add at least this much to the chance on the search sessions. */
 const MIN_GAIN = 0.001
-const CHECK_SESSIONS = 20_000
+export const PLAN_CHECK_SESSIONS = 20_000
 const CHECK_SEED_SHIFT = 7919
 const EPSILON = 1e-9
 const TIER_ORDER: PlanTier[] = ['good', 'fair', 'bad']
@@ -81,8 +81,8 @@ export function buildPlan(input: PlanInput): PlanResult {
   const checkSeed = input.seed + CHECK_SEED_SHIFT
   return {
     picks,
-    share: getPlanShare(picks, input, models, CHECK_SESSIONS, checkSeed),
-    shareWithoutBad: getPlanShare(picks, input, models, CHECK_SESSIONS, checkSeed, true),
+    share: getPlanShare(picks, input, models, PLAN_CHECK_SESSIONS, checkSeed),
+    shareWithoutBad: getPlanShare(picks, input, models, PLAN_CHECK_SESSIONS, checkSeed, true),
   }
 }
 

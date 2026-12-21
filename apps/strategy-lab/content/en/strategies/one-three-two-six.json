@@ -1,8 +1,8 @@
 {
-  "title": "1-3-2-6 Betting System: Simulator and Best Games",
-  "description": "1-3-2-6 betting system: bet 1, 3, 2 and 6 chips while you win, go back to 1 after a loss. What each step pays, the odds of a full run and the best games.",
-  "h1": "1-3-2-6 betting system: where it works best",
-  "lead": "Bet 1, 3, 2 and 6 chips while you win, and go back to 1 after any loss. The lab finds the games where it reaches your goal most often.",
+  "title": "1-3-2-6 Betting System and All Five Cycle Outcomes",
+  "description": "Calculate the return at each step in 1-3-2-6, check the odds of four wins and compare the system with Paroli over 200 roulette spins.",
+  "h1": "Where a 1-3-2-6 cycle can end",
+  "lead": "With even-money payouts, a loss on the second step costs two units. A loss on the third leaves two units of profit. Trace all five ways a cycle can end and compare them with a 200-spin session.",
   "sections": [
     {
       "heading": "What each step pays",
@@ -14,7 +14,7 @@
     {
       "heading": "How often the run completes",
       "body": [
-        "Four reds in a row come up in (18/37)⁴ = 5.6% of cycles on a single-zero wheel, about 1 in 18. Two in a row, enough to make the cycle safe, come up in 23.7%."
+        "Four reds in a row come up in (18/37)⁴ = 5.6% of cycles on a single-zero wheel, about 1 in 18. Two in a row, enough to avoid a loss for that cycle under the stated rules, come up in 23.7%."
       ]
     },
     {
@@ -30,8 +30,8 @@
   ],
   "faq": [
     {
-      "question": "Where does 1-3-2-6 work best?",
-      "answer": "Run the game picker above: it ranks every game and version for 1-3-2-6 and your goal."
+      "question": "Why does losing the fourth stake leave a tie?",
+      "answer": "The first three wins add 1 + 3 + 2 = 6 units. Losing the six-unit fourth stake gives all six back. The next cycle starts at one."
     },
     {
       "question": "What do I bet after the fourth win?",

@@ -1,8 +1,8 @@
 {
   "title": "Methodology: How the Casino Strategy Numbers Are Computed",
-  "description": "Game models, RTP sources, seeds, session rules and tests behind every number of the lab. Exact formulas where they exist, a seeded simulator for the rest.",
+  "description": "Check the probability formulas, model assumptions and session limits behind ProbaFrame. See which simulations use fixed seeds and why results can vary.",
   "h1": "How the numbers are computed",
-  "lead": "Every number on the site comes from code: an exact formula where one exists, otherwise a seeded simulator that anyone can repeat. No language model writes a number.",
+  "lead": "A formula gives an exact probability under stated assumptions. A simulation estimates how often an outcome occurred in a sample. Check the game version, payout rule and stopping point before comparing two figures.",
   "sections": [
     {
       "heading": "Game models",
@@ -11,7 +11,7 @@
         "On a 5×5 Mines board with m mines, the probability of k safe picks without replacement is p = C(25 − m, k) ÷ C(25, k). A break-even payout returns 1/p times the stake. The model returns RTP/p, including the stake. For three mines and five picks these are 2.02× and 1.96× at 97% RTP, rounded.",
         "In Plinko each peg sends the ball left or right with equal probability. After n rows, k right turns lead to slot k + 1 from the left. Exactly C(n, k) of the 2ⁿ paths reach that slot. Changing risk changes the model payouts while the path counts stay fixed.",
         "European roulette has 37 pockets including one zero. Red wins on 18, a dozen on 12 and a single number on one. Standard payouts give an exact return of 36/37 (about 97.3%). For Dice the model divides RTP by the chosen win probability.",
-        "Slots: a general model built from the published RTP and volatility. It shows how a tactic behaves on such a slot, not the paytable of a specific title.",
+        "The slot model assigns weights to payouts for each volatility level. It scales those weights by the requested RTP divided by the weighted return of the starting table. The remaining probability pays zero. The actual payout table of a named slot can be different.",
         "These are models. A real game with the same RTP can spread its multipliers differently, so the pages say \"in the model\"."
       ]
     },
@@ -23,18 +23,37 @@
       ]
     },
     {
-      "heading": "Sessions, seed and confidence",
+      "heading": "Which results can you reproduce?",
       "body": [
-        "A session starts with a budget of 100 units, one unit being 1% of your budget, and a base bet of one unit. It stops at the goal (+50% or +100%), when the budget is gone, or after 200 rounds.",
-        "The analysis plays 10,000 sessions. The short answer printed in the HTML of a game page uses 4,000 sessions with the same seed, 20261209; the short answers of the picker and the analysis pages are the tools' own runs with their default form, so pressing the button gives the same numbers. The strategy simulator screens every strategy with 2,000 sessions and plays the three best again with 10,000 fresh sessions. The predictor simulates 10 independent rounds 10,000 times for every strategy and bet.",
-        "The random numbers come from a seeded generator (xoshiro128**): the same seed gives the same rounds, so any run can be repeated. The analysis shows a 95% Wilson interval next to its shares of sessions."
-      ]
+        "The published study fixes the seed at 20261211. Start with 100 units and a one-unit base stake. Stop at 150 units, below one unit or after 200 rounds. Each system runs 10,000 sessions per game. Check the CSV for the goal rate, the loss rate and the share reaching the round limit.",
+        "The analysis starts at seed 20261209. Selecting new rounds generates a different seed. The strategy picker screens each combination over 2,000 sessions at seed 20261209 and checks three finalists over 10,000 sessions at seed 20261210. With a profit target, it counts sessions reaching that target. Without one, it counts sessions ending ahead.",
+        "Matching a run also requires the same model, staking rule, random number generator (xoshiro128**), order of draws and stopping rules. A 95% Wilson interval describes sampling uncertainty in a proportion. It cannot account for an incorrect game model."
+      ],
+      "link": {
+        "path": "/research/betting-systems",
+        "label": "Inspect the study settings and session results"
+      }
     },
     {
-      "heading": "The predictor",
+      "heading": "What the ten-round simulation tests",
       "body": [
-        "The predictor does not see future rounds and does not read past ones: in the model every round is independent. It gives a plan of 10 bets, the model chance of each, and the share of runs that finish the 10 rounds in profit."
-      ]
+        "Each start generates a new seed. The tool compares strategies and targets on 10,000 ten-round sessions per combination. It then compares mixed plans using 3,000 sessions and checks the selected plan on 20,000 fresh sessions.",
+        "The plan contains five lower-risk rounds, three medium-risk rounds and two long shots. The timer illustrates a sequence. It has no connection to a live game and cannot identify the next outcome."
+      ],
+      "link": {
+        "path": "/aviator/predictor",
+        "label": "Test how selecting just one successful sequence changes the impression of accuracy"
+      }
+    },
+    {
+      "heading": "How the wagering estimate works",
+      "body": [
+        "Divide the required qualifying amount by the share of each stake that counts. Multiply that turnover by one minus the model RTP for the expected cost. The simulator uses whole spins with 1,000 starting balances and seed 20261209. It stops each balance when the required number of spins is complete or the next stake is unaffordable."
+      ],
+      "link": {
+        "path": "/wagering-calculator",
+        "label": "Check how a partial contribution changes turnover"
+      }
     },
     {
       "heading": "Strategy demos",
@@ -43,21 +62,20 @@
       ]
     },
     {
-      "heading": "Tests and changes",
+      "heading": "Checks and limitations",
       "body": [
-        "Automated tests check every game model against its formula, the seeded generator, the strategies and the predictor plan before each release.",
-        "December 2026: first public version. Plinko calculator with 8, 12 and 16 rows; the predictor names its model and RTP before the run."
+        "Tests cover game probabilities, strategy steps, repeatability and the handling of fractional stakes. They check our calculations. They cannot establish that a particular operator uses the same model."
       ]
     }
   ],
   "faq": [
     {
-      "question": "Does an AI write the numbers?",
-      "answer": "No. The AI tools search through strategies and bets with the simulator; every number is computed by code with the formulas on this page."
+      "question": "How does the strategy picker choose a result?",
+      "answer": "It compares a finite list of staking rules and targets using simulated sessions. A higher observed success rate can come with a higher chance of losing the balance."
     },
     {
-      "question": "Can I repeat a result?",
-      "answer": "Yes. The seed is printed under each result; the same seed, game, bet and strategy give the same numbers."
+      "question": "Can the same settings produce different percentages?",
+      "answer": "Yes. A new sample can give a different estimate. The published study keeps its seed fixed so its results remain comparable."
     }
   ]
 }

@@ -8,7 +8,7 @@
       "heading": "How the strategy simulator ranks results",
       "body": [
         "For the game you choose, the simulator pairs each betting system with the available cash-out points, boards or risk levels. It runs 2,000 sessions for each combination using the probabilities in the game model.",
-        "The three strategies that reach your goal most often are checked again on 10,000 new sessions, in the game you chose and in its other versions."
+        "The three highest-ranked combinations are checked on 10,000 fresh sessions each. The simulator also shows a comparison version when available."
       ]
     },
     {
@@ -20,8 +20,18 @@
     {
       "heading": "Top of the day",
       "body": [
-        "Every day the lab runs the common tactics through all games on the date's seed and publishes the top tactics and top games of the day."
+        "The daily table uses the UTC date to generate a new simulated sample. A change in that table reflects the sample and says nothing about whether a live game will pay more today."
       ]
+    },
+    {
+      "heading": "How often does a system lose the entire balance?",
+      "body": [
+        "In our single-zero roulette study, D’Alembert reached 150 units in 5,463 of 10,000 sessions starting with 100. The balance fell to zero in 4,427. The mean result was a loss of 16.41 units. Download the results to compare the two rates for all eight systems."
+      ],
+      "link": {
+        "path": "/research/betting-systems",
+        "label": "See the roulette and crash data for 160,000 simulated sessions"
+      }
     }
   ],
   "faq": [
@@ -31,7 +41,7 @@
     },
     {
       "question": "Where do the numbers come from?",
-      "answer": "From simulations on each game's published odds with a seeded generator: the same seed always gives the same result."
+      "answer": "We use probability formulas, game models and simulation samples. The published study uses a fixed seed. Interactive tools can draw a new sample."
     },
     {
       "question": "Is it free?",

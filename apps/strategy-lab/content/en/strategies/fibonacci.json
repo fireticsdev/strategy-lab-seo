@@ -1,20 +1,42 @@
 {
-  "title": "Fibonacci Betting System: Simulator and Best Games",
-  "description": "Fibonacci betting system: bets follow 1, 1, 2, 3, 5, 8, one step up after a loss and two back after a win. The games where it reaches your goal most often.",
-  "h1": "Fibonacci betting system: where it works best",
-  "lead": "Bets follow 1, 1, 2, 3, 5, 8… One step up after a loss, two back after a win. The lab finds the games where it reaches your goal most often.",
+  "title": "Fibonacci Betting System Explained With a 100-Unit Limit",
+  "description": "Trace the Fibonacci betting sequence through a win, check the ninth loss and compare 10,000 simulated roulette sessions with Martingale.",
+  "h1": "Fibonacci betting sequence and simulator",
+  "lead": "The stakes start at 1, 1, 2, 3, 5, 8. Move forward one place after a loss and back two after a win, stopping at the first entry. With 100 units the sequence breaks after nine consecutive losses.",
   "sections": [
     {
-      "heading": "How the sequence grows",
+      "heading": "Why a win at five units can leave you behind",
       "body": [
-        "Slower than Martingale: after ten losses in a row the next bet is 89 chips and the run has cost 143."
+        "Four losses cost 1 + 1 + 2 + 3 = 7 units. An even-money win at five recovers five, leaving a two-unit deficit. Moving back two places gives a stake of two. A win there gets you back to the starting balance.",
+        "The two entries of one are separate positions. After the first loss you move to the second one. The first increase comes after the second loss."
       ]
+    },
+    {
+      "heading": "The ninth loss and the missing 43 units",
+      "body": [
+        "The first nine stakes sum to 88. The tenth stake is 55, so a balance of 100 leaves only 12 of the 55 required. Covering ten losses would take 143 units. Continuing for one more full stake of 89 would require 232 units from the start."
+      ],
+      "link": {
+        "path": "/strategies/dalembert",
+        "label": "Compare the first unaffordable stake under D’Alembert"
+      }
+    },
+    {
+      "heading": "Why so many sessions end without reaching the goal",
+      "body": [
+        "With 100 starting units, a target of 150 and a limit of 200 single-zero roulette spins on red, Fibonacci reached the target in 595 of 10,000 sessions. Another 3,196 lost the balance and 6,209 ended at the spin limit with money left.",
+        "The median final balance was 126 units, yet the mean result was a loss of 11.67 units. The 3,196 zero balances pull the average down. The median alone hides that risk."
+      ],
+      "link": {
+        "path": "/research/betting-systems",
+        "label": "Compare the median, mean and loss rate for all eight systems"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Is Fibonacci better than Martingale?",
-      "answer": "Compare them on the same sessions in the analysis below."
+      "question": "How does Fibonacci compare with Martingale?",
+      "answer": "In the same roulette study Martingale reached the target in 5,963 sessions and lost the balance in 3,781. Both systems had a negative average result."
     }
   ]
 }

@@ -10,6 +10,27 @@
         "The simulator runs 2,000 sessions for each combination of betting system and bet. It ranks them by how often they reach your goal, then retests the top three over 10,000 fresh sessions each.",
         "Read the two rates together. A system can reach the goal more often and also lose the full budget more often if fewer sessions finish between those outcomes."
       ]
+    },
+    {
+      "heading": "What a 65.35% goal rate leaves out",
+      "body": [
+        "In the default Tower example the budget is 100 units and the goal is 150. For Labouchère at 2×, 6,535 of 10,000 validation sessions reached the goal. The other 3,465 exhausted the balance. Martingale reached the goal in 6,359 and exhausted the balance in 3,396. That leaves 245 sessions ending at the round limit.",
+        "The goal rate counts a win of 50 units and a larger win equally. The cost of losing the full 100 is twice the minimum gain at the goal. Check the mean result before interpreting the ranking as a measure of return."
+      ],
+      "link": {
+        "path": "/analysis",
+        "label": "Inspect the final balances for one strategy"
+      }
+    },
+    {
+      "heading": "Why a strategy can appear twice",
+      "body": [
+        "The simulator ranks combinations of a betting rule and a target. One rule can qualify at two targets. The second sample uses a different seed so a close result can change order. With no fixed profit target, the comparison counts sessions ending above their starting balance."
+      ],
+      "link": {
+        "path": "/methodology",
+        "label": "Check the screening and validation seeds"
+      }
     }
   ],
   "faq": [

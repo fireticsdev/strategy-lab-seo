@@ -1,20 +1,43 @@
 {
-  "title": "D'Alembert Betting System: Simulator and Best Games",
-  "description": "D'Alembert betting system: add one unit after a loss, take one off after a win. The games where it reaches your goal most often, on thousands of sessions.",
-  "h1": "D'Alembert betting system: where it works best",
-  "lead": "Add one chip after a loss, take one away after a win. The lab finds the games where it reaches your goal most often.",
+  "title": "D’Alembert Betting System Simulator and Roulette Results",
+  "description": "Follow a D’Alembert sequence, check what 13 losses cost and see how often the balance ran out in 10,000 single-zero roulette sessions.",
+  "h1": "D’Alembert betting system and bankroll limits",
+  "lead": "After a loss, add one unit to the next stake. After a win, subtract one, down to a minimum of one. Two wins and two losses can still leave you down. The order matters.",
   "sections": [
     {
-      "heading": "How it behaves",
+      "heading": "What happens with two wins and two losses?",
       "body": [
-        "Bets grow by one chip per loss, so a losing run costs far less than with Martingale."
+        "Start with one unit on an even-money bet. Lose, lose, win, win gives −1 − 2 + 3 + 2 = +2 units. Reverse the order and the stakes change. Win, win, lose, lose gives +1 + 1 − 1 − 2 = −1 unit.",
+        "The minimum stake explains the difference. An early win at one unit cannot reduce the following stake. A win after two losses comes at three units."
       ]
+    },
+    {
+      "heading": "When does a 100-unit balance fall short?",
+      "body": [
+        "After n consecutive losses from the start, the total spent is n × (n + 1) ÷ 2. After 13 losses you have spent 91 units. The next stake should be 14 and only nine remain. The simulator caps the stake at nine.",
+        "A win at even money would then leave 18 units. The slower increase delays the first unaffordable stake, but a single win may recover very little of the loss."
+      ],
+      "link": {
+        "path": "/strategies/martingale",
+        "label": "Check where doubling exceeds the same budget"
+      }
+    },
+    {
+      "heading": "The price of reaching 150 units",
+      "body": [
+        "In our 10,000 simulated sessions on red, 5,463 reached 150 units, 4,427 ran out and 110 hit the 200-spin limit short of the goal. The mean result was a loss of 16.41 units per session.",
+        "The average total staked was 627.59 units, over six times the starting balance. At a cost of 1/37 per unit on a single-zero wheel, that turnover implies an expected loss of about 16.96 units."
+      ],
+      "link": {
+        "path": "/research/betting-systems",
+        "label": "Check the session settings and download the roulette results"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Where does D'Alembert work best?",
-      "answer": "Run the game picker above with your budget and goal."
+      "question": "Does a loss make red more likely?",
+      "answer": "On an independent single-zero wheel the probability stays 18/37. The system only changes the size of the next stake."
     }
   ]
 }

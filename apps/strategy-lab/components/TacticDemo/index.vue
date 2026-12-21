@@ -4,6 +4,9 @@
     :class="$style.player"
     :data-testid="`${props.testid}-player`"
   >
+    <p class="px-4 py-3 text-body-xs text-plain-750">
+      {{ t('Scripted example. The sequence was chosen to end ahead.') }}
+    </p>
     <div :class="$style.screen">
       <div :class="$style.screenTop">
         <span

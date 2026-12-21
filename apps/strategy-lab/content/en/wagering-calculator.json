@@ -1,9 +1,8 @@
 {
   "title": "Wagering Calculator for Bonus and Deposit Requirements",
-  "description": "Calculate the turnover, spins and expected cost of a bonus. Compare bonus-only and deposit-plus-bonus terms, then simulate how often the balance lasts.",
+  "description": "Check bonus-only and deposit-plus-bonus terms. Enter the game contribution, RTP and stake to estimate turnover, spins, cost and how often the balance lasts.",
   "h1": "Bonus wagering calculator",
-  "lead": "A 35× requirement on a 100-unit bonus means 3,500 units of turnover. Include a 100-unit deposit in the requirement and the total doubles to 7,000. Select the base in your terms to compare both cases.",
-  "wagerUpdate": "The totals above reflect your changes. Run the simulation again to update the completion rate.",
+  "lead": "For a 100-unit bonus at 35×, you need 3,500 units in bets if each bet counts in full. At 20% game contribution the same requirement takes 17,500 units.",
   "sections": [
     {
       "heading": "Which amount does the multiplier apply to?",
@@ -13,18 +12,28 @@
       ]
     },
     {
+      "heading": "How much of each stake counts?",
+      "body": [
+        "Divide the qualifying amount by the fraction that counts. At 20%, five units staked earn one unit of credit. For a 3,500-unit requirement at 96% RTP, that raises the estimated cost from 140 to 700 units.",
+        "At a fixed stake of three units you would need 5,834 spins to cover 17,500. The last full spin brings the total to 17,502. The cost formula uses the required amount, while the simulation plays whole spins."
+      ]
+    },
+    {
       "heading": "The cost of completing the entire turnover",
       "body": [
         "Multiply turnover by 1 − RTP to estimate the loss over the full amount. At 96% RTP, 3,500 units of play cost 140 units on average. Subtract that from a 100-unit bonus and its calculated value is −40 units. With 7,000 units of turnover the estimated cost is 280 units and the value is −180.",
         "The formula assumes enough funds to finish. A real balance can run out earlier. The simulation stops when the balance cannot cover another spin or the required turnover has been reached."
       ],
-      "link": { "path": "/methodology", "label": "See how the slot model and seeded simulations work" }
+      "link": {
+        "path": "/methodology",
+        "label": "See how the slot model and seeded simulations work"
+      }
     },
     {
       "heading": "Why the completion rate differs from the formula",
       "body": [
         "The simulation runs 1,000 model balances at the chosen volatility. Average cash left spreads the final balances of the completed runs across all 1,000 runs, counting incomplete runs as zero. It is sensitive to rare large outcomes.",
-        "Try changing only volatility. Required turnover stays fixed, while the simulated share of balances that last may change. Run the simulation after each edit. The model assumes full contribution and does not account for deadlines, withdrawal caps, game exclusions or maximum stakes."
+        "Try changing only volatility. Required turnover stays fixed, while the simulated share of balances that last may change. Run the simulation after each edit. The model does not account for deadlines, withdrawal caps, game exclusions or maximum stakes."
       ]
     }
   ],
@@ -34,8 +43,13 @@
       "answer": "For a bonus of 100 units, bonus-only terms require 4,000 units of qualifying play. If a deposit of 50 also counts toward the base, the same multiplier requires 6,000 units."
     },
     {
-      "question": "What if only part of each bet counts?",
-      "answer": "Divide the qualifying turnover by the contribution rate. At 20% contribution, 3,500 units of qualifying turnover require 17,500 units of actual stakes. The simulator assumes 100% contribution."
+      "question": "What if the terms give a game 0% contribution?",
+      "answer": "No amount of play on that game would reduce the requirement. The calculator accepts contribution rates from 1% to 100%."
     }
-  ]
+  ],
+  "wager": {
+    "contribution": "Game contribution",
+    "limit": "The estimate above still applies. Simulations are limited to 50,000 spins per session.",
+    "update": "The totals above reflect your changes. Run the simulation again to update the completion rate."
+  }
 }

@@ -10,6 +10,17 @@
         "Each card shows the chance of a hit under the selected rules. If ten bets each have a 49.5% chance, the expected number of hits is 4.95. An individual run can have anywhere from zero to ten hits.",
         "The profit percentage counts simulated runs that finish above the starting balance. It depends on the bet sizes and payouts as well as the number of hits."
       ]
+    },
+    {
+      "heading": "What the ten cards measure",
+      "body": [
+        "The five lower-risk examples, three medium-risk examples and two long shots form a mixed plan. The displayed profit share is measured across 20,000 new simulated sessions after the plan is chosen. The cards illustrate the model and have no connection to live play.",
+        "For a fixed 2× target at 99% RTP, five hits in ten equal stakes would only return the ten units spent. The hit count by itself cannot validate a claim of profit."
+      ],
+      "link": {
+        "path": "/aviator/predictor",
+        "label": "Check how often a selected set of ten can look unusually accurate"
+      }
     }
   ],
   "faq": [

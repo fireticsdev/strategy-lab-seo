@@ -95,21 +95,24 @@ export function simulateWagering(input: {
 }): WageringResult {
   const rng = createRng(input.seed)
   const model = createSlotModel(input.rtp, input.volatility)
+  const required = wageringSpins(input.turnover, input.bet)
+  // Count in units of the stake so currency scaling cannot change when a session ends.
+  const initialUnits = snapUnits(input.startBalance / input.bet)
   let completed = 0
   let cashoutSum = 0
 
   for (let session = 0; session < input.sessions; session++) {
-    let balance = input.startBalance
-    let wagered = 0
+    let balance = initialUnits
+    let spins = 0
 
-    while (wagered < input.turnover && balance >= input.bet) {
-      balance += input.bet * model.play(rng) - input.bet
-      wagered += input.bet
+    while (spins < required && balance >= 1) {
+      balance += model.play(rng) - 1
+      spins += 1
     }
 
-    if (wagered >= input.turnover) {
+    if (spins >= required) {
       completed += 1
-      cashoutSum += balance
+      cashoutSum += balance * input.bet
     }
   }
 
@@ -119,4 +122,33 @@ export function simulateWagering(input: {
     meanCashout: Math.round((cashoutSum / Math.max(1, input.sessions)) * 100) / 100,
     turnover: input.turnover,
   }
+}
+
+/** Currency conversion can put an exact quotient a few ulps above an integer. */
+export function wageringSpins(turnover: number, bet: number): number {
+  const ratio = turnover / bet
+  if (!(bet > 0 && Number.isFinite(bet) && ratio >= 0 && ratio <= Number.MAX_SAFE_INTEGER)) {
+    throw new RangeError('Invalid wagering amount or bet')
+  }
+  return Math.ceil(snapUnits(ratio))
+}
+
+/** Actual turnover needed to earn the qualifying amount in the terms. */
+export function wageringTurnover(values: {
+  base: 'bonus' | 'both'
+  bonus: number
+  contribution: number
+  deposit: number
+  multiplier: number
+}): number {
+  if (!(values.contribution > 0 && values.contribution <= 100)) {
+    throw new RangeError('Invalid game contribution')
+  }
+  const base = values.base === 'both' ? values.bonus + values.deposit : values.bonus
+  return (base * values.multiplier) / (values.contribution / 100)
+}
+
+function snapUnits(ratio: number): number {
+  const nearest = Math.round(ratio)
+  return Math.abs(ratio - nearest) <= 4 * Number.EPSILON * ratio ? nearest : ratio
 }

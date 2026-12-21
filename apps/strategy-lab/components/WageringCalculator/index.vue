@@ -10,6 +10,7 @@
         :label="t('Bonus')"
         :prefix="symbol"
         :min="toLocal(1)"
+        :max="toLocal(100000000)"
         :step="niceStep(10)"
         testid="wagering-calculator-bonus"
       />
@@ -18,6 +19,7 @@
         :label="t('Deposit')"
         :prefix="symbol"
         :min="0"
+        :max="toLocal(100000000)"
         :step="niceStep(10)"
         testid="wagering-calculator-deposit"
       />
@@ -46,8 +48,17 @@
         :step="0.1"
         testid="wagering-calculator-rtp"
       />
+      <LabNumberField
+        v-model="form.contribution"
+        :label="copy.contribution"
+        suffix="%"
+        :min="1"
+        :max="100"
+        testid="wagering-calculator-contribution"
+      />
       <LabChoiceChips
         v-model="form.base"
+        class="col-span-2"
         :label="t('Wagering counts on')"
         :options="baseOptions"
         testid="wagering-calculator-base"
@@ -70,7 +81,7 @@
       <button
         type="button"
         class="lab-btn lab-btn--wide"
-        :disabled="isRunning"
+        :disabled="isRunning || tooLong"
         data-testid="wagering-calculator-run"
         @click="simulate"
       >
@@ -92,32 +103,41 @@
       testid="wagering-calculator-simulation"
     />
     <p
-      v-else-if="updateNote"
+      v-else
       class="text-body-sm text-plain-750"
       role="status"
     >
-      {{ updateNote }}
+      {{ tooLong ? copy.limit : copy.update }}
     </p>
   </section>
 </template>
 
 <script setup lang="ts">
+  import type { PageContent } from '@/composables/page-content'
+
   import fx from '@/assets/css/fx.module.css'
   import { formatNumber, formatPercent } from '@/utils/format'
-  import { simulateWagering, type Volatility, type WageringResult } from '@/utils/sim/slot'
+  import {
+    simulateWagering,
+    type Volatility,
+    type WageringResult,
+    wageringSpins,
+    wageringTurnover,
+  } from '@/utils/sim/slot'
 
-  defineProps<{ updateNote?: string }>()
+  defineProps<{ copy: NonNullable<PageContent['wager']> }>()
   const SESSIONS = 1000
   const SEED = 20261209
 
   const { locale, t } = useLocale()
-  const { money, niceStep, signedMoney, symbol, toLocal, useMoneyFields } = useCurrency()
+  const { code, money, niceStep, signedMoney, symbol, toLocal, useMoneyFields } = useCurrency()
   const { trackOnce } = useAnalytics()
 
   const form = ref({
     base: 'bonus' as 'bonus' | 'both',
     bet: 1,
     bonus: 100,
+    contribution: 100,
     deposit: 100,
     multiplier: 35,
     rtp: 96,
@@ -136,17 +156,15 @@
     { label: t('High'), value: 'high' },
   ])
 
-  const turnover = computed(
-    () =>
-      (form.value.base === 'both' ? form.value.bonus + form.value.deposit : form.value.bonus) *
-      form.value.multiplier,
-  )
+  const turnover = computed(() => wageringTurnover(form.value))
+  const spins = computed(() => wageringSpins(turnover.value, form.value.bet))
+  const tooLong = computed(() => spins.value > 50000)
   const expectedLoss = computed(() => turnover.value * (1 - form.value.rtp / 100))
   const bonusValue = computed(() => form.value.bonus - expectedLoss.value)
 
   const formulaItems = computed(() => [
     { label: t('Total to wager'), value: money(turnover.value) },
-    { label: t('Spins needed'), value: formatNumber(Math.ceil(turnover.value / form.value.bet), locale.value) },
+    { label: t('Spins needed'), value: formatNumber(spins.value, locale.value) },
     {
       label: t('Expected loss while wagering'),
       tone: 'danger' as const,
@@ -161,35 +179,57 @@
 
   const isRunning = ref(false)
   // Cache only the initial SSR run. Each visit owns its inputs and any later simulations.
-  const initial = useState<WageringResult>('wagering-result', () => runWith(form.value))
-  const result = shallowRef(initial.value)
-  const simulated = shallowRef({ ...form.value })
+  const initial = useState('wagering-initial', () => ({
+    result: runWith(form.value),
+    settings: { ...form.value },
+  }))
+  const result = shallowRef(initial.value.result)
+  const simulated = shallowRef(initial.value.settings)
   const current = computed(() =>
     (Object.keys(simulated.value) as (keyof typeof form.value)[]).every(
       (key) => form.value[key] === simulated.value[key],
     ),
   )
 
+  // Currency detection can round individual amounts after hydration.
+  // Refresh only a previously current result, preserving unapplied edits.
+  watch(
+    code,
+    () => {
+      if (!current.value || isRunning.value) {
+        return
+      }
+      nextTick(() => {
+        if (!current.value && !tooLong.value) {
+          result.value = runWith(form.value)
+          simulated.value = { ...form.value }
+        }
+      })
+    },
+    { flush: 'sync' },
+  )
+
   function runWith(values: typeof form.value): WageringResult {
-    const turnoverValue =
-      (values.base === 'both' ? values.bonus + values.deposit : values.bonus) * values.multiplier
     return simulateWagering({
       bet: values.bet,
       rtp: values.rtp / 100,
       seed: SEED,
       sessions: SESSIONS,
       startBalance: values.bonus + values.deposit,
-      turnover: turnoverValue,
+      turnover: wageringTurnover(values),
       volatility: values.volatility,
     })
   }
 
   function simulate(): void {
+    if (tooLong.value || isRunning.value) {
+      return
+    }
+    const settings = { ...form.value }
     isRunning.value = true
     trackOnce({ calculator: 'wagering', event: 'calculator_use' }, 'wagering')
     // Let the button show its loading state before the main thread is busy.
     setTimeout(() => {
-      const settings = { ...form.value }
       result.value = runWith(settings)
       simulated.value = settings
       isRunning.value = false

@@ -1,14 +1,14 @@
 {
-  "title": "Labouchère Betting System: Example and Best Games",
-  "description": "Labouchère system: bet the first plus the last number of a line, cross both out after a win, add the bet after a loss. A worked example and the best games.",
-  "h1": "Labouchère system: where it works best",
-  "lead": "Write a line of numbers and bet the first plus the last. A win crosses both out, a loss adds the bet to the end. The lab finds the games where it reaches your goal most often.",
+  "title": "Labouchère Betting System and the 1-2-3-4 Line",
+  "description": "Trace a cancellation line through wins and losses. Check the next stake, the balance limit and the proportion of simulated sessions that reached 150 units.",
+  "h1": "Labouchère cancellation system with a 100-unit limit",
+  "lead": "With a 1–2–3–4 line, two wins can earn ten units. Ten consecutive losses use 95 units, leaving too little for the next full stake. Follow both sequences and check the risk in the roulette study.",
   "sections": [
     {
       "heading": "An example with the line 1-2-3-4",
       "body": [
         "The first bet is 1 + 4 = 5 chips. After a win the line is 2-3 and the next bet is 5 again. A second win clears the line, and the cycle ends 10 chips up.",
-        "After a loss the line grows to 1-2-3-4-5 and the next bet is 1 + 5 = 6. On even-money bets a cleared line always pays the sum you wrote at the start, 10 chips here, however many bets it took."
+        "After an opening loss the line grows to 1-2-3-4-5 and the next stake is six. A cleared line earns the original sum on even-money bets if every stake is paid in full. A balance or table cap can break that calculation."
       ]
     },
     {
@@ -30,12 +30,12 @@
   ],
   "faq": [
     {
-      "question": "Where does Labouchère work best?",
-      "answer": "Run the game picker above: it ranks every game and version for Labouchère and your goal."
+      "question": "What if only one number is left?",
+      "answer": "Stake that number once. On a win it disappears and the next cycle starts with the original line. On a loss the same number is appended, so the next requested stake doubles."
     },
     {
       "question": "Can the line clear with more losses than wins?",
-      "answer": "Yes. A win removes two numbers and a loss adds one, so the line gets shorter whenever you win more than one bet in three. The bets grow on the way, and that is where the budget runs out."
+      "answer": "Yes. Lose five times from the initial line to reach nine entries. Five wins would then clear it, including the final single entry. With six losses first, ten entries remain and five wins clear them. That last example assumes enough balance for every stake."
     },
     {
       "question": "Can I write a different line?",

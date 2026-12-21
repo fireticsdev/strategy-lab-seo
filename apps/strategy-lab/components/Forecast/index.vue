@@ -45,10 +45,7 @@
             {{
               cooldownLeft > 0
                 ? t('One forecast per game every %s: pick another game or wait.', [cooldownText])
-                : t('%s · the AI picks the strategy from %s and builds a plan of 10 different bets', [
-                    labGame.title,
-                    ALL_TACTICS.length,
-                  ])
+                : t('%s · compare %s strategies over 10 simulated rounds', [labGame.title, ALL_TACTICS.length])
             }}
           </span>
         </div>
@@ -79,7 +76,7 @@
         >
           <li data-level="good">
             <strong>{{ PLAN_TIERS.good }}</strong>
-            {{ t('safe bets that win often') }}
+            {{ t('lower payout targets') }}
           </li>
           <li data-level="fair">
             <strong>{{ PLAN_TIERS.fair }}</strong>
@@ -133,7 +130,7 @@
             class="text-title-lg mb:text-title-sm"
             :class="$style.title"
           >
-            {{ t('%s · next 10 rounds', [labGame.title]) }}
+            {{ t('%s · 10 model rounds', [labGame.title]) }}
           </h3>
           <span
             class="text-body-2xs"
@@ -236,7 +233,7 @@
         aria-live="polite"
       >
         <p class="text-body-sm">
-          {{ t('Playing the next 10 rounds %s times for every strategy and cash-out.', [formatNumber(RUNS)]) }}
+          {{ t('Testing each strategy and target on %s sets of 10 model rounds.', [formatNumber(RUNS)]) }}
         </p>
         <ul :class="$style.targets">
           <li
@@ -265,7 +262,7 @@
         <span class="text-body-xs">
           {{
             building
-              ? t('The AI is building the plan: a different bet for every round, safe ones and long shots.')
+              ? t('Comparing combinations of lower and higher payouts. Any round can lose.')
               : t('Chance to finish the 10 rounds in profit')
           }}
         </span>
@@ -279,7 +276,7 @@
           <div :class="$style.share">
             <strong class="text-display-sm">{{ formatPercent(planResult.share, 0) }}</strong>
             <span class="text-body-xs">
-              {{ phase === 'result' ? t('Forecast was') : t('Chance to finish the next 10 rounds in profit') }}
+              {{ phase === 'result' ? t('Forecast was') : t('Share of simulated sets ending in profit') }}
             </span>
           </div>
           <div :class="$style.plan">
@@ -293,14 +290,14 @@
                   name="brain"
                   class="size-4"
                 />
-                {{ t('AI strategy: %s', [labels.strategy(best.tactic)]) }}
+                {{ t('Model strategy · %s', [labels.strategy(best.tactic)]) }}
               </span>
               <span class="text-body-xs">{{ labels.strategyShort(best.tactic) }}</span>
               <LabTacticInfo :tactic="best.tactic" />
             </div>
             <span class="text-body-xs">
               {{
-                t('Bet %s · %s safe, %s medium and %s long-shot rounds', [
+                t('Stake %s · %s low, %s medium and %s high payout targets', [
                   money(form.bet),
                   PLAN_TIERS.good,
                   PLAN_TIERS.fair,
@@ -336,7 +333,11 @@
             class="size-4"
             :class="$style.noticeIcon"
           />
-          {{ t('No guarantee: only chances from the game RTP and %s simulations.', [formatNumber(RUNS)]) }}
+          {{
+            t('No guarantee: only chances from the game RTP and %s simulations.', [
+              formatNumber(PLAN_CHECK_SESSIONS),
+            ])
+          }}
         </p>
 
         <div
@@ -359,7 +360,7 @@
               :class="$style.entryKicker"
             >
               <i aria-hidden="true"></i>
-              {{ live.state === 'entry' ? live.verdict : t('Round in play') }}
+              {{ live.state === 'entry' ? live.verdict : t('Example in progress') }}
             </span>
             <strong class="text-body-strong-sm">{{ entryTitle }}</strong>
             <span
@@ -467,7 +468,7 @@
               v-if="canPlay && card.state !== 'done'"
               type="button"
               :class="$style.play"
-              :aria-label="t('Play round %s', [index + 1])"
+              :aria-label="t('Open game · round %s', [index + 1])"
               :data-testid="`forecast-play-${index + 1}`"
               @click="playRound"
             >
@@ -505,11 +506,7 @@
           class="text-body-sm"
           :class="$style.result"
         >
-          {{
-            t(
-              'All 10 rounds have passed. The results are in the game: the forecast only gave the odds and the bets.',
-            )
-          }}
+          {{ t('The ten examples are complete. The model has no access to live results.') }}
         </p>
 
         <div :class="$style.bottom">
@@ -517,7 +514,7 @@
             v-if="ownVersion?.path"
             :path="ownVersion.path"
             :target="`forecast_${labGame.id}`"
-            :caption="t('Play the next 10 rounds in %s', [ownVersion.title])"
+            :caption="t('Open %s', [ownVersion.title])"
           />
           <div
             v-if="phase === 'result'"
@@ -603,7 +600,7 @@
   } from '@/data/predictor'
   import { type StrategyId } from '@/data/site'
   import { createGameModel } from '@/utils/sim/games'
-  import { buildPlan, type PlanResult } from '@/utils/sim/plan'
+  import { buildPlan, PLAN_CHECK_SESSIONS, type PlanResult } from '@/utils/sim/plan'
   import { getRandomSeed } from '@/utils/sim/rng'
   import { type DrawnRound, drawRounds } from '@/utils/sim/rounds'
   import { createBettor } from '@/utils/sim/strategies'
@@ -698,7 +695,7 @@
       case 'history':
         return t('Model rounds')
       case 'live':
-        return t('Live forecast')
+        return t('Simulation timeline')
       case 'result':
         return t('Forecast finished')
       case 'test':
@@ -714,7 +711,7 @@
     return [
       { key: 'history', title: t('Model') },
       { key: 'test', title: t('Strategies') },
-      { key: 'live', title: t('Live rounds') },
+      { key: 'live', title: t('Simulation') },
       { key: 'result', title: t('Done') },
     ].map((step, index) => ({ ...step, state: stepState(index, current) }))
   })
@@ -819,11 +816,11 @@
       return ''
     }
     if (live.value.state === 'play') {
-      return t('Round %s is in play', [live.value.round])
+      return t('Model round %s', [live.value.round])
     }
     return live.value.level === 'bad'
-      ? t('Round %s: dangerous, not recommended to bet', [live.value.round])
-      : t('Round %s: %s, bet now', [live.value.round, rounds.value[live.value.round - 1]?.action ?? ''])
+      ? t('Model round %s · long shot', [live.value.round])
+      : t('Model round %s · %s', [live.value.round, rounds.value[live.value.round - 1]?.action ?? ''])
   })
 
   const cards = computed(() =>
@@ -940,10 +937,10 @@
     stake: number | undefined,
   ): string {
     if (!entry) {
-      return t('The result is in %s: the forecast does not know it.', [labGame.value.title])
+      return t('The model has no live connection to %s.', [labGame.value.title])
     }
     if (round.tier === 'bad') {
-      return t('Long shot: %s chance. Skip it or bet less.', [formatPercent(round.chance, 1)])
+      return t('Model hit probability of %s for this long shot.', [formatPercent(round.chance, 1)])
     }
     const current = rounds.value[revealed.value]
     return t('Bet %s · win %s · chance %s', [

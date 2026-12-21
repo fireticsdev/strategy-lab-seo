@@ -14,7 +14,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const APP = join(ROOT, 'apps/strategy-lab')
 const CONTENT = join(APP, 'content')
 const OUTPUT = join(APP, 'data/content-dates.json')
-const MODEL_PATHS = ['apps/strategy-lab/utils/sim', 'apps/strategy-lab/data/lab.ts']
+// A change confined to the plan or slot model must not refresh unrelated URLs.
+const SIM = 'apps/strategy-lab/utils/sim'
+const MODEL_PATHS = [SIM, 'apps/strategy-lab/data/lab.ts', ':!' + SIM + '/plan.ts', ':!' + SIM + '/slot.ts']
+const SCOPED_MODELS = [
+  { file: SIM + '/plan.ts', pages: ['index', 'ai-predictor', 'aviator/predictor', 'mines/predictor'] },
+  { file: SIM + '/slot.ts', pages: ['wagering-calculator', 'analysis', 'picker'] },
+]
 
 function git(args) {
   return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
@@ -63,12 +69,15 @@ if (!hasGit()) {
 
 const now = getNow()
 const modelTime = getTime(MODEL_PATHS, now)
+const scopedTimes = SCOPED_MODELS.map(({ file, pages }) => ({ pages, time: getTime([file], now) }))
 const dates = {}
 
 for (const file of walk(CONTENT).sort()) {
   const key = relative(CONTENT, file).replace(/\\/g, '/').replace(/\.json$/, '')
   const contentTime = getTime([relative(ROOT, file)], now)
-  dates[key] = Date.parse(contentTime) > Date.parse(modelTime) ? contentTime : modelTime
+  const page = key.slice(key.indexOf('/') + 1)
+  const modelTimes = scopedTimes.filter(({ pages }) => pages.includes(page)).map(({ time }) => time)
+  dates[key] = [contentTime, modelTime, ...modelTimes].reduce((a, b) => Date.parse(a) > Date.parse(b) ? a : b)
 }
 
 const next = `${JSON.stringify(dates, null, 2)}\n`

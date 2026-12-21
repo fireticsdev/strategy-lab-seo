@@ -1,20 +1,48 @@
 {
-  "title": "Limbo Strategy and Odds: AI Picks the Target and Tactic",
-  "description": "Limbo strategy picked by AI: every tactic with targets from ×1.5 to ×10 on thousands of sessions, across four Limbo versions with RTP from 96% to 99%.",
-  "h1": "Limbo strategy and odds: let the AI pick it",
-  "lead": "The AI tests every betting system with every target and compares Limbo versions from 96% to 99% return.",
+  "title": "Limbo Odds Calculator for 2×, 3× and 10× Targets",
+  "description": "Check Limbo target probabilities at 97% RTP. Compare the chance of missing ten times with the expected return for each multiplier.",
+  "h1": "Limbo odds by target multiplier",
+  "lead": "In the 97% RTP model the chance of reaching 2× is 48.5%. At 10× it falls to 9.7%. A bigger payout changes how often you miss and how much you receive on a hit.",
   "sections": [
     {
-      "heading": "The odds",
+      "heading": "How to check the probability",
       "body": [
-        "With return R a target of ×M hits with chance R ÷ M: at 97%, ×2 hits in 48.5% of rounds."
+        "Divide the model return by the target. At 1.5× the probability is 0.97 ÷ 1.5, about 64.67%. At 3× it is about 32.33%. These probabilities use a simplified multiplier model. The published RTP alone cannot establish the distribution of a particular game."
       ]
+    },
+    {
+      "heading": "Ten attempts at 10×",
+      "body": [
+        "The chance of missing a 10× target in one round is 90.3%. The chance of missing all ten independent rounds is 0.903¹⁰, about 36.05%. The next round still has a 9.7% chance of reaching 10×.",
+        "Ten one-unit stakes cost ten units. A single 10× hit returns ten units including the stake, so exactly one hit leaves you even. You need at least two hits to finish ahead."
+      ],
+      "link": {
+        "path": "/crash",
+        "label": "Compare target probabilities over a series of independent rounds"
+      }
+    },
+    {
+      "heading": "Why the average return stays the same",
+      "body": [
+        "At 2× the expected amount returned per unit is 0.485 × 2 = 0.97. At 10× it is 0.097 × 10 = 0.97. Both imply an expected loss of three units for every 100 staked over repeated play."
+      ],
+      "link": {
+        "path": "/methodology",
+        "label": "Review model assumptions and return figures"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is the best Limbo target?",
-      "answer": "Run the AI picker: it tests ×1.5, ×2, ×3 and ×10 with every betting system for your goal."
+      "question": "What changes at a different RTP?",
+      "answer": "At 96% RTP a 2× target has a 48% model probability. At 99% the probability is 49.5%. Check the version before comparing figures."
     }
-  ]
+  ],
+  "series": {
+    "label": "Independent Limbo rounds",
+    "outcome": "Reaching the selected multiplier",
+    "hit": "At least one hit",
+    "miss": "No hits",
+    "note": "One hit can still leave a loss. Compare the gross multiplier with the total number of equal stakes."
+  }
 }
