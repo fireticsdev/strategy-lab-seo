@@ -3,6 +3,13 @@
 // the English text under a translated UI and is noindex (composables/seo.ts); it is not in the sitemap.
 import { DEFAULT_LOCALE } from '@/data/site'
 
+export interface ComparisonCopy {
+  heading: string
+  input?: string
+  labels: string[]
+  note: string
+}
+
 /** Page text with the language it is written in: the page's locale, or English where it has no text of its own. */
 export interface LocalizedPageContent extends PageContent {
   id: string
@@ -12,6 +19,7 @@ export interface LocalizedPageContent extends PageContent {
 }
 
 export interface PageContent {
+  comparison?: ComparisonCopy
   description: string
   faq?: PageFaqItem[]
   forecast?: { lead: string; title: string }

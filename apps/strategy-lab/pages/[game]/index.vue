@@ -22,7 +22,7 @@
           {{ t('Run the analysis') }}
         </a>
         <a
-          v-if="content.wheel"
+          v-if="content.wheel && !isCalculatorFirst"
           class="lab-btn lab-btn--ghost"
           href="#calculator"
         >
@@ -69,6 +69,8 @@
           <LabChanceCalculator
             v-else
             :game="gameId"
+            :comparison="content.comparison"
+            :wheel="content.wheel"
             :series="content.series"
             :lang="content.lang"
           />
@@ -104,6 +106,11 @@
     >
       <LabPlinkoOdds :copy="content.plinkoOdds" />
     </LabSection>
+    <LabPageArticle
+      v-if="content.comparison"
+      :content="content"
+      :sources="sources"
+    />
     <LabSection
       id="analysis"
       class="scroll-mt-24"
@@ -122,6 +129,7 @@
       />
       <LabAnalysisWidget
         :game="game"
+        :allTactics="Boolean(content.comparison)"
         lockGame
         testid="game-analysis-widget"
       />
@@ -152,10 +160,12 @@
       />
     </LabSection>
     <LabMoreTools
+      v-if="!content.comparison"
       exclude="analysis"
       testid="game-links"
     />
     <LabPageArticle
+      v-if="!content.comparison"
       :content="content"
       :sources="sources"
     />
@@ -190,7 +200,8 @@
   const sources = game.source ? [game.source] : []
   const content = await usePageContent(game.id)
   // Odds pages open with the calculator; the short strategy answer then leads the analysis section.
-  const isCalculatorFirst = CALCULATOR_FIRST_GAMES.includes(gameId) || Boolean(content.riskTool)
+  const isCalculatorFirst =
+    CALCULATOR_FIRST_GAMES.includes(gameId) || Boolean(content.riskTool || content.comparison)
   const hasOddsTable = ODDS_TABLE_GAMES.includes(gameId)
   // The predictor plays the recommended Original of this mechanic (Aviaspin for Aviator, Tower for Mines…): the game's
   // own predictor landing when it has one, else the hub, with the Original in the fragment.

@@ -16,6 +16,14 @@
       }
     },
     {
+      "heading": "How long until either edge on 16 rows?",
+      "body": [
+        "Select 16 rows and slot 1. Slot 17 is its mirror. Together they account for two paths out of 65,536, so the probability per drop is 1/32,768. In 100 independent drops the chance of reaching either edge at least once is about 0.305%.",
+        "For a probability p per drop, the chance of missing on all n drops is (1 − p)ⁿ. The first n for which that falls to 50% or less is 22,713 drops. Even at 32,768 drops, about 36.8% of series miss both edges entirely.",
+        "Try slot 9 on the same board. It sits in the centre and mirrors itself. That is why both panels show the same hit probability for this selection."
+      ]
+    },
+    {
       "heading": "What changes at high risk?",
       "body": [
         "In this model, risk changes the payout assigned to each slot. The paths stay equally likely. A larger edge multiplier can come with a smaller payout near the centre, where more balls land.",
@@ -55,6 +63,16 @@
     "outcome": "Land in the selected slot",
     "hit": "At least once",
     "miss": "Never",
-    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+    "note": "This counts the selected slot alone. Compare it with the mirrored pair below."
+  },
+  "comparison": {
+    "heading": "Selected slot and its mirror",
+    "labels": [
+      "Slot numbers from the left",
+      "Chance per drop",
+      "At least one hit in this series",
+      "Drops for a 50% chance"
+    ],
+    "note": "The centre counts once. The last row gives the smallest number of independent drops with at least a 50% chance of hitting the selection. A hit can pay less than the stake."
   }
 }

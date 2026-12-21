@@ -106,7 +106,7 @@
       v-else
       :class="$style.board"
       :style="{ '--slots': plinko.multipliers.length }"
-      :data-dense="rows > 12 || undefined"
+      :data-dense="rows >= 12 || undefined"
       role="group"
       :aria-label="t('Plinko payouts by slot, %s rows', [rows])"
     >
@@ -127,7 +127,7 @@
           class="text-body-2xs"
           :data-win="slot > 1 || undefined"
         >
-          {{ formatNumber(slot, slot >= 10 ? 0 : 1) }}×
+          {{ formatNumber(slot, slot >= 10 ? 0 : 2) }}×
         </span>
       </button>
     </div>
@@ -234,6 +234,35 @@
       </dl>
       <p class="text-body-xs">{{ wheel.note }}</p>
     </div>
+    <section
+      v-if="comparison"
+      :class="$style.series"
+      :lang="lang"
+      :data-testid="game.id + '-comparison'"
+    >
+      <h2 class="text-title-sm">{{ comparison.heading }}</h2>
+      <LabChoiceChips
+        v-if="game.id === 'aviator'"
+        v-model="secondExit"
+        :label="comparison.input"
+        :options="exitOptions"
+        testid="aviator-second-exit"
+      />
+      <dl
+        :class="$style.selection"
+        class="text-body-sm"
+        aria-live="polite"
+      >
+        <div
+          v-for="(value, index) in comparisonValues"
+          :key="index"
+        >
+          <dt>{{ comparison.labels[index] }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      </dl>
+      <p class="text-body-xs">{{ comparison.note }}</p>
+    </section>
     <p
       v-if="series"
       class="text-body-xs"
@@ -295,16 +324,23 @@
   // k safe tiles (utils/sim/draw.ts). Plinko: the chance of every slot is exact, C(rows, k) ÷ 2^rows for a ball that
   // goes left or right with equal chance at each peg; the payouts are the model table (getPlinkoTable) scaled to the
   // page game's RTP, not the paytable of a specific game, and the text says so.
-  import type { SeriesCopy, WheelCopy } from '@/composables/page-content'
+  import type { ComparisonCopy, SeriesCopy, WheelCopy } from '@/composables/page-content'
 
   import { getPrimary, LAB_GAMES, type LabGameId } from '@/data/lab'
   import { getPercentDigits } from '@/utils/format'
+  import { fixedStakeBalance, flightOutcomes, nextTile, pairedSlots } from '@/utils/odds-comparison'
   import { rouletteBalance, trialOdds } from '@/utils/series-odds'
   import { drawProbability } from '@/utils/sim/draw'
   import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
   import { plinkoSlot } from '@/utils/slot-odds'
 
-  const props = defineProps<{ game: LabGameId; lang?: string; series?: SeriesCopy; wheel?: WheelCopy }>()
+  const props = defineProps<{
+    comparison?: ComparisonCopy
+    game: LabGameId
+    lang?: string
+    series?: SeriesCopy
+    wheel?: WheelCopy
+  }>()
 
   const { t } = useLocale()
   const { formatNumber, formatPercent } = useMarket()
@@ -338,6 +374,10 @@
   }
 
   const multiplier = ref(2)
+  const secondExit = ref(5)
+  const exitOptions = computed(() =>
+    [1.5, 2, 5, 10].map((value) => ({ label: `${formatNumber(value, 1)}×`, value })),
+  )
   const streak = ref(3)
   const mines = ref(3)
   const tiles = ref(5)
@@ -357,7 +397,7 @@
 
   // The first change of any input is the "used the calculator" signal for this page and visit.
   const { trackOnce } = useAnalytics()
-  watch([multiplier, streak, mines, tiles, risk, rows, slotIndex, trials, payout], () => {
+  watch([multiplier, secondExit, streak, mines, tiles, risk, rows, slotIndex, trials, payout], () => {
     trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
   })
   const riskOptions = computed(() => [
@@ -458,6 +498,43 @@
       0,
     ),
   )
+
+  const comparisonValues = computed(() => {
+    switch (props.game) {
+      case 'aviator': {
+        const result = flightOutcomes(multiplier.value, secondExit.value, rtp)
+        return [result.neither, result.lowerOnly, result.both].map(probability)
+      }
+      case 'crash':
+      case 'roulette': {
+        const isWheel = props.game === 'roulette'
+        const gross = isWheel ? payout.value : multiplier.value
+        const p = isWheel ? 36 / gross / 38 : getCashoutChance(gross, rtp)
+        const result = fixedStakeBalance(gross, trials.value, p)
+        return [result.ahead, result.even, result.behind].map(probability)
+      }
+      case 'mines': {
+        const { left, safe, survival } = nextTile(mines.value, tiles.value)
+        return [
+          `${formatNumber(safe)} / ${formatNumber(left)}`,
+          formatPercent(survival, 2),
+          formatPercent(1 - survival, 2),
+        ]
+      }
+      case 'plinko': {
+        const pair = pairedSlots(plinko.value.probabilities, slotIndex.value, trials.value)
+        const slots = [...new Set([pair.mirror, slotIndex.value])].sort((a, b) => a - b)
+        return [
+          slots.map((i) => i + 1).join(' + '),
+          probability(pair.chance),
+          probability(pair.hit),
+          formatNumber(pair.median),
+        ]
+      }
+      default:
+        return []
+    }
+  })
 
   const predictorNote = computed(() =>
     t('The same chance holds for every round: the base the AI predictor and strategy picker work from.'),
@@ -571,6 +648,7 @@
       gap: 8px;
     }
     dd {
+      flex-shrink: 0;
       color: var(--lab-text);
       font-weight: 600;
       font-variant-numeric: tabular-nums;

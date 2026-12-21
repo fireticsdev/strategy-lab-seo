@@ -1,34 +1,36 @@
 {
-  "title": "Crash Game Strategy and Odds: Calculator and Cash-Out Table",
-  "description": "Crash game odds: the chance to reach any cash-out in one round, in a row or within 10 rounds at RTP 99% vs 97%. Calculator, odds table and 8 strategies tested.",
-  "h1": "Crash game odds calculator and strategy",
-  "lead": "At 99% RTP, a Crash round has a 49.5% chance of reaching ×2 and a 9.9% chance of reaching ×10. Choose a cash-out to compare one round, a streak and at least one hit in ten rounds.",
+  "title": "Crash Game Odds Calculator for a Series of Rounds",
+  "description": "Calculate Crash odds for 1 to 100 rounds at 99% model RTP. Compare a single hit with the probability of finishing ahead, breaking even or losing money.",
+  "h1": "Crash odds calculator for a series of rounds",
+  "lead": "A 10× hit in ten rounds sounds profitable. With one unit per round it only covers the ten units spent. Choose a multiplier and round count to see how often the full series ends ahead.",
   "sections": [
     {
-      "heading": "How to calculate crash game probability",
+      "heading": "Ten rounds at 10×, worked from the hit count",
       "body": [
-        "Divide the model’s return to player by the target multiplier. At 99% RTP, the chance of ×2 is 0.99 ÷ 2 = 49.5%. Three consecutive hits require three independent successes, so the chance is 0.495³, or about 12.1%.",
-        "At least one hit is a different question. For ×10, the chance of missing all ten rounds is 0.901¹⁰. Subtract that from 1 to get about 64.7% for one or more hits. With ten equal stakes, exactly one hit at ×10 only breaks even."
+        "At 99% model RTP the chance of reaching 10× is 0.99 ÷ 10 = 9.9%. The chance of ten misses is 0.901¹⁰ = 35.26%. These runs lose all ten units.",
+        "Exactly one hit has ten possible positions. Its probability is 10 × 0.099 × 0.901⁹ = 38.74%. This returns ten units and breaks even. The remaining 26.00% of runs have at least two hits and finish ahead.",
+        "The chance of at least one hit is 64.74%. Counting all of those runs as profitable would overstate the result by 38.74 percentage points."
       ]
     },
     {
-      "heading": "99% against 97%",
+      "heading": "How many hits cover the stakes?",
       "body": [
-        "The odds table puts the Crash model next to Aviator and Space XY at 97%. Every cash-out is about 2% more likely at 99% (0.99 ÷ 0.97), and on average a game keeps 1 of every 100 staked instead of 3. Over a session that gap shows in how often the goal is reached."
+        "Divide the number of rounds by the multiplier. In ten rounds at 2× the threshold is five hits. Five break even and six make a profit. At 3× the threshold is 3⅓. Three hits lose one unit and four gain two, so a tie is impossible.",
+        "For n independent rounds and hit probability p, the probability of k hits is C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ. The calculator adds the probabilities on each side of the threshold. It assumes a fixed stake throughout."
       ],
       "link": {
-        "label": "See the Aviator cash-out table at 97% RTP",
-        "path": "/aviator"
+        "path": "/research/betting-systems",
+        "label": "Compare fixed stakes and changing stakes in the Crash study"
       }
     },
     {
-      "heading": "Crash game strategy: what a system can change",
+      "heading": "How much does the RTP assumption matter?",
       "body": [
-        "A betting system changes how much you bet after a win or a loss. It does not change the chance of a round or the share the game keeps. What it changes is how a session ends: Martingale reaches small goals often and can lose the budget in one losing run. The analysis shows both shares for each of 8 systems."
+        "At 2×, the 99% model gives a hit probability of 49.5%. At 97% it falls to 48.5%. The difference in expected loss over 100 one-unit rounds is two units. Both models can produce long runs of misses."
       ],
       "link": {
-        "label": "Compare eight betting systems on the same Crash rounds",
-        "path": "/research/betting-systems"
+        "path": "/aviator",
+        "label": "Compare two exit targets on a single Aviator flight"
       }
     }
   ],
@@ -38,8 +40,8 @@
       "answer": "49.5% at RTP 99% and 48.5% at 97%: the return divided by 2."
     },
     {
-      "question": "Is there a crash game strategy that always wins?",
-      "answer": "No. No system changes the odds of a round or the return: at RTP 99% every system gives back 99 of 100 staked on average. Systems change how often a session reaches a goal and how often it goes broke; the analysis shows both."
+      "question": "Why can a series have frequent hits and a negative average result?",
+      "answer": "A fixed stake of one unit returns 0.99 units on average in this model. The expected loss over ten rounds is 0.10 units. The frequency of profitable runs alone tells you nothing about the size of the losses."
     },
     {
       "question": "Does a losing streak make a high multiplier more likely?",
@@ -48,9 +50,18 @@
   ],
   "series": {
     "label": "Independent rounds",
-    "outcome": "Reach the multiplier in one round",
+    "outcome": "Reach the cash-out during the series",
     "hit": "At least once",
     "miss": "Never",
-    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+    "note": "This counts any hit, even when the payout falls short of total stakes."
+  },
+  "comparison": {
+    "heading": "Balance after the last round",
+    "labels": [
+      "Finish ahead",
+      "Break even",
+      "Finish behind"
+    ],
+    "note": "One unit per round, with enough funds to complete the series. Gross payouts include the stake. Net result = hits × multiplier − rounds."
   }
 }

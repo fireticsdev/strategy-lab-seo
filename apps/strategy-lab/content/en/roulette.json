@@ -1,8 +1,8 @@
 {
-  "title": "Roulette Strategy Simulator and European Roulette Odds",
-  "description": "Compare 8 roulette strategies on a single-zero wheel. See red, dozen and straight-up odds, then test how often each system hits a goal or loses the bankroll.",
-  "h1": "Roulette strategy simulator and odds",
-  "lead": "A European wheel has 18 red pockets, 18 black pockets and one green zero. Compare eight systems over simulated sessions and see how often each reaches your goal or runs out of money.",
+  "title": "Roulette Odds Calculator and Strategy Simulator",
+  "description": "Compare single-zero and double-zero roulette over 1, 10, 50 or 100 spins. See how often red, a dozen or one number finishes ahead, then test eight systems.",
+  "h1": "Roulette odds calculator and strategy simulator",
+  "lead": "How much does a second zero change the result? Compare the same fixed bet on European and American wheels, then try the strategy simulator on the single-zero model.",
   "sections": [
     {
       "heading": "Why red wins less than half the time",
@@ -19,6 +19,13 @@
       "heading": "How often do you finish ahead after 10 spins?",
       "body": [
         "With ten one-unit bets on red, five hits return exactly ten units. You need at least six to finish ahead. A dozen needs four hits and a straight-up number needs one. The calculator sums the binomial probabilities for each possible hit count, using the full payout including the stake."
+      ]
+    },
+    {
+      "heading": "What a second zero costs over ten spins",
+      "body": [
+        "For ten bets on red, six or more hits finish ahead on either wheel. The chance falls from 34.42% with one zero to 31.41% with two. The expected loss rises from 10/37 to 20/38 units, even though the red payout stays at 2×.",
+        "To reproduce the comparison, add the probabilities of six through ten hits using p = 18/37, then repeat with p = 18/38. The calculator assumes independent spins and a full loss on green pockets. Special rules that return half a stake are outside this model."
       ]
     },
     {
@@ -44,7 +51,7 @@
     }
   ],
   "wheel": {
-    "bet": "Bet on each spin",
+    "bet": "Single zero · 37 pockets",
     "options": [
       "Red",
       "Dozen",
@@ -55,5 +62,14 @@
     "even": "Break even",
     "behind": "Finish behind",
     "note": "Single-zero wheel. The same one-unit bet on every independent spin, with enough funds to finish the full series."
+  },
+  "comparison": {
+    "heading": "Double zero · 38 pockets",
+    "labels": [
+      "Finish ahead",
+      "Break even",
+      "Finish behind"
+    ],
+    "note": "Same number of spins and payouts as above. Both 0 and 00 lose on these bets. A return of 36/38 means a house edge of 5.26%. The strategy simulator below uses the European wheel as its reference."
   }
 }

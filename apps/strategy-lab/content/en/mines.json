@@ -1,7 +1,7 @@
 {
-  "title": "Mines Probability Calculator, Odds Chart and Strategy",
-  "description": "Mines probability calculator and odds chart for a 5×5 board: the chance to open safe tiles with 1 to 24 mines and the fair payout at RTP 97%, plus AI strategy.",
-  "h1": "Mines odds calculator, chart and strategy",
+  "title": "Mines Probability Calculator and 5×5 Odds Chart",
+  "description": "Calculate the chance of opening safe tiles on a 5×5 Mines board. See the risk on the next pick, the model multiplier and the break-even payout for 1 to 24 mines.",
+  "h1": "Mines probability calculator and odds chart",
   "lead": "With 3 mines on a 5×5 board, the first tile is safe 88% of the time. The chance of opening five safe tiles in a row is 49.6%. Pick a mine count and a target to calculate the odds and model payout.",
   "sections": [
     {
@@ -12,7 +12,18 @@
       ]
     },
     {
-      "heading": "The odds chart of every board",
+      "heading": "The risk after five safe tiles",
+      "body": [
+        "With three mines and five safe tiles already open, 20 tiles remain. Seventeen are safe. The next pick has an 85% chance of being safe and a 15% chance of hitting a mine.",
+        "To check the chance of six safe picks from scratch, multiply the five-pick probability by 17/20. That gives 42.13%. Set the calculator to six tiles to check the result."
+      ],
+      "link": {
+        "path": "/mines/predictor",
+        "label": "See what a Mines simulator can tell you about tile positions"
+      }
+    },
+    {
+      "heading": "How to read the 5×5 odds chart",
       "body": [
         "Read across the chart to compare 1, 3, 5, 10 or 20 mines. A dash means fewer safe tiles exist than the target requires. Use the calculator for other mine counts.",
         "3 mines and 10 tiles is the same chance as 10 mines and 3 tiles, 19.8%: the formula does not change when mines and opened tiles swap places."
@@ -39,8 +50,8 @@
       "answer": "Fewer tiles win more often and pay less. The odds calculator shows the exact chance for any board."
     },
     {
-      "question": "How many mines should I pick?",
-      "answer": "Every board returns the same 97% on average. More mines pay more for each tile and end the round sooner: five safe tiles come up in 80% of rounds with 1 mine and in 29.2% with 5 mines."
+      "question": "What happens with 24 mines?",
+      "answer": "Only one of the 25 tiles is safe. A single pick has a 4% chance of finding it. If it succeeds, all 24 unopened tiles contain mines and no further safe pick exists."
     }
   ],
   "series": {
@@ -48,6 +59,15 @@
     "outcome": "Open all selected tiles on a fresh board",
     "hit": "At least once",
     "miss": "Never",
-    "note": "For a single trial with chance p, the chance of at least one hit in n trials is 1 − (1 − p)ⁿ. One hit can still leave a net loss."
+    "note": "Each attempt starts with a fresh 25-tile board. Within a board, each safe pick changes the next probability."
+  },
+  "comparison": {
+    "heading": "One more pick on the same board",
+    "labels": [
+      "Safe tiles left / unopened",
+      "Next tile is safe",
+      "Next tile is a mine"
+    ],
+    "note": "Assume every selected tile was safe. The mines remain on the board. If no safe tiles remain, the board is complete."
   }
 }
