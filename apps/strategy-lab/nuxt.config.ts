@@ -54,6 +54,7 @@ const prerenderSet = new Set(prerenderRoutes)
  */
 const DATA_FILES = [
   ...['.json', '.csv', '-roulette.svg', '-crash.svg'].map((suffix) => `/research/betting-systems${suffix}`),
+  '/research/plinko-slot-odds.csv',
   '/tool-answers.json',
 ]
 

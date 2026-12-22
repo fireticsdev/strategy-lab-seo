@@ -45,7 +45,7 @@
     },
     {
       "question": "Is it free?",
-      "answer": "Yes, and there is no sign-up. Everything runs in your browser."
+      "answer": "Yes. You can use the calculators and download the research data without an account. The interactive simulations run in your browser."
     }
   ],
   "shortcuts": [
@@ -77,5 +77,13 @@
   "forecast": {
     "title": "Simulate ten rounds",
     "lead": "Explore ten simulated outcomes. Past rounds cannot tell you what the next independent round will pay."
+  },
+  "homeLabels": {
+    "badge": "Probability lab · no sign-up",
+    "sessions": "sessions per picker finalist",
+    "title": "Featured games in the December sample",
+    "coverage": "The list prioritises featured titles and uses a snapshot of player counts from 9 December 2026. Open a game to check its model and assumptions.",
+    "catalogue": "Featured games by listed RTP",
+    "rtp": "RTP describes the long-run average return per unit staked. The distribution of payouts also matters when a balance is limited."
   }
 }

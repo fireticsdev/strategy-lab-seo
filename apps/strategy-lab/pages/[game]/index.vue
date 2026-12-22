@@ -182,6 +182,7 @@
     ODDS_TABLE_GAMES,
     PREDICTOR_GAMES,
   } from '@/data/lab'
+  import { PLINKO_CSV } from '@/utils/plinko-audit'
 
   definePageMeta({
     key: (route) => route.path,
@@ -217,11 +218,35 @@
     { name: game.title, path: localePath(`/${game.id}`) },
   ]
 
+  const { siteName, siteUrl } = useRuntimeConfig().public
   useSeo({
     breadcrumbs,
     content,
     id: game.id,
     schema: [
+      ...(content.plinkoOdds && content.lang === 'en'
+        ? [
+            {
+              '@type': 'Dataset',
+              creator: { '@type': 'Organization', name: siteName, url: siteUrl },
+              description: content.plinkoOdds.description,
+              distribution: {
+                '@type': 'DataDownload',
+                contentUrl: siteUrl + PLINKO_CSV,
+                encodingFormat: 'text/csv',
+              },
+              name: content.plinkoOdds.heading,
+              url: `${siteUrl}/plinko#odds`,
+              variableMeasured: [
+                'Board rows',
+                'Slot number from the left',
+                'Paths to slot',
+                'Total paths',
+                'Slot probability',
+              ],
+            },
+          ]
+        : []),
       {
         '@type': 'WebApplication',
         applicationCategory: 'EducationalApplication',

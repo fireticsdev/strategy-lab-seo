@@ -66,6 +66,16 @@
       "body": [
         "Tests cover game probabilities, strategy steps, repeatability and the handling of fractional stakes. They check our calculations. They cannot establish that a particular operator uses the same model."
       ]
+    },
+    {
+      "heading": "Checking the slot probabilities independently",
+      "body": [
+        "For eight rows the centre has 70 paths out of 256. Each outer slot has one. To verify the full table, add every path count for a single board and divide by the total number of paths. The probabilities must sum to one."
+      ],
+      "link": {
+        "path": "/plinko#odds",
+        "label": "Download the path counts for 8, 12 and 16 rows"
+      }
     }
   ],
   "faq": [

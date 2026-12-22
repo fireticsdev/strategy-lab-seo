@@ -27,6 +27,16 @@
         "path": "/picker",
         "label": "Compare the result with the separate sample used by the picker"
       }
+    },
+    {
+      "heading": "What stays fixed when the wheel changes?",
+      "body": [
+        "The roulette study uses one zero. Adding a second zero leaves 18 red pockets but increases the number of possible outcomes from 37 to 38. Compare a fixed stake on both wheels to isolate that difference before comparing strategies."
+      ],
+      "link": {
+        "path": "/roulette#calculator",
+        "label": "Compare a single and a double zero on the same bet"
+      }
     }
   ],
   "faq": [

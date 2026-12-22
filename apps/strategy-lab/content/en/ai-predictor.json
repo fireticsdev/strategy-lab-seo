@@ -9,7 +9,11 @@
       "body": [
         "Each card shows the chance of a hit under the selected rules. If ten bets each have a 49.5% chance, the expected number of hits is 4.95. An individual run can have anywhere from zero to ten hits.",
         "The profit percentage counts simulated runs that finish above the starting balance. It depends on the bet sizes and payouts as well as the number of hits."
-      ]
+      ],
+      "link": {
+        "path": "/plinko#paytable",
+        "label": "Check how often a Plinko payout exceeds the stake for your own multipliers"
+      }
     },
     {
       "heading": "What the ten cards measure",

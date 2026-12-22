@@ -16,6 +16,14 @@
       }
     },
     {
+      "heading": "Why a small change in the centre matters",
+      "body": [
+        "The eight-row example above has 256 equally likely paths. From left to right the path counts are 1, 8, 28, 56, 70, 56, 28, 8 and 1. Multiply each count by its payout and add the products. The total is 252, giving a return of 252 ÷ 256 = 98.4375%.",
+        "Change only the centre from 0.4× to 0.3×. The return falls to 245 ÷ 256 = 95.703125%. A cut of 0.1× on just the far left affects one path instead of 70. That same cut in the centre has 70 times the effect on average return.",
+        "To check in a spreadsheet, filter the CSV to eight rows. Place your nine multipliers in column F next to the probabilities in column E. With the original row order, =SUMPRODUCT(E2:E10,F2:F10) gives the expected gross return. Format the result as a percentage."
+      ]
+    },
+    {
       "heading": "How long until either edge on 16 rows?",
       "body": [
         "Select 16 rows and slot 1. Slot 17 is its mirror. Together they account for two paths out of 65,536, so the probability per drop is 1/32,768. In 100 independent drops the chance of reaching either edge at least once is about 0.305%.",
@@ -56,7 +64,20 @@
     "centre": "Centre slot",
     "edge": "One edge",
     "either": "Either edge",
-    "download": "Download all slot odds (CSV)"
+    "download": "Download all slot odds (CSV)",
+    "audit": {
+      "heading": "Check a Plinko paytable",
+      "description": "Paste all 9, 13 or 17 gross multipliers from left to right, including both edges. The example is a separate eight-row board. Each turn is independent and equally likely to go left or right.",
+      "input": "Payouts including the original stake",
+      "loss": "Below stake",
+      "profit": "Above stake",
+      "tie": "Stake returned",
+      "rtp": "Calculated RTP",
+      "reset": "Restore example",
+      "error": "Enter 9, 13 or 17 numbers from 0 to 1,000,000. Separate them with spaces and use a decimal point.",
+      "note": "The number of entries sets the row count. The calculation weights every payout by its slot probability. The risk selector above does not change this table.",
+      "warning": "The calculated return exceeds 100%. Check the order of the slots and whether the payouts include the stake."
+    }
   },
   "series": {
     "label": "Independent drops",

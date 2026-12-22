@@ -25,6 +25,7 @@ export interface PageContent {
   faq?: PageFaqItem[]
   forecast?: { lead: string; title: string }
   h1: string
+  homeLabels?: { badge: string; catalogue: string; coverage: string; rtp: string; sessions: string; title: string }
   lead: string
   plinkoOdds?: PlinkoOddsCopy
   riskTool?: RiskToolCopy
@@ -48,6 +49,19 @@ export interface PageSection {
 }
 
 export interface PlinkoOddsCopy {
+  audit: {
+    description: string
+    error: string
+    heading: string
+    input: string
+    loss: string
+    note: string
+    profit: string
+    reset: string
+    rtp: string
+    tie: string
+    warning: string
+  }
   centre: string
   description: string
   download: string

@@ -30,38 +30,110 @@
     </table>
     <a
       class="lab-btn lab-btn--ghost lab-btn--sm"
-      :href="download"
+      :href="PLINKO_CSV"
       download="plinko-slot-odds.csv"
       @click="track({ event: 'odds_csv_click', game: 'plinko' })"
     >
       {{ props.copy.download }}
     </a>
   </div>
+  <section
+    id="paytable"
+    class="lab-card scroll-mt-24"
+    :class="$style.audit"
+    data-testid="plinko-audit"
+  >
+    <h3 class="text-title-xl">{{ copy.audit.heading }}</h3>
+    <p class="text-body-sm text-plain-750">{{ copy.audit.description }}</p>
+    <label class="flex min-w-0 flex-col gap-2 text-body-strong-sm">
+      {{ copy.audit.input }}
+      <textarea
+        v-model="strip"
+        class="w-full rounded-2xl border border-white/15 bg-white/5 p-3 text-body-md tabular-nums"
+        rows="2"
+        maxlength="512"
+        autocomplete="off"
+        spellcheck="false"
+        :aria-invalid="!result"
+        aria-describedby="plinko-audit-note"
+        @input="trackOnce({ calculator: 'plinko_paytable', event: 'calculator_use' }, 'plinko_paytable')"
+      ></textarea>
+    </label>
+    <div
+      aria-live="polite"
+      class="flex min-w-0 flex-col gap-2"
+    >
+      <LabStatTiles
+        v-if="result"
+        :items="stats"
+        testid="plinko-audit-results"
+      />
+      <p
+        id="plinko-audit-note"
+        class="text-body-sm"
+        :class="result ? 'text-plain-750' : 'text-danger-650'"
+      >
+        {{ result ? copy.audit.note : copy.audit.error }}
+      </p>
+      <p
+        v-if="result && result.rtp > 1"
+        class="text-body-strong-sm"
+      >
+        {{ copy.audit.warning }}
+      </p>
+    </div>
+    <button
+      class="lab-btn lab-btn--ghost lab-btn--sm justify-self-start"
+      type="button"
+      @click="strip = PLINKO_EXAMPLE"
+    >
+      {{ copy.audit.reset }}
+    </button>
+  </section>
 </template>
 
 <script setup lang="ts">
   import type { PlinkoOddsCopy } from '@/composables/page-content'
 
-  import { getPlinkoTable } from '@/utils/sim/games'
+  import { auditPlinko, PLINKO_BOARDS as boards, PLINKO_CSV, PLINKO_EXAMPLE } from '@/utils/plinko-audit'
 
   const props = defineProps<{ copy: PlinkoOddsCopy }>()
-  const { track } = useAnalytics()
+  const { track, trackOnce } = useAnalytics()
   const { formatNumber, formatPercent } = useMarket()
-  // Risk only changes multipliers. Use the calculator's exact slot probabilities for all three boards.
-  const boards = ([8, 12, 16] as const).map((rows) => {
-    const { probabilities } = getPlinkoTable(rows, 'medium')
-    return { centre: probabilities[rows / 2] ?? 0, paths: 2 ** rows, probabilities, rows }
+  const strip = ref(PLINKO_EXAMPLE)
+  const result = computed(() => auditPlinko(strip.value))
+  const stats = computed(() => {
+    const data = result.value
+    if (!data) {
+      return []
+    }
+    const labels = props.copy.audit
+    return [
+      { label: labels.rtp, value: formatPercent(data.rtp, 4) },
+      { label: labels.profit, value: formatPercent(data.profit, 4) },
+      { label: labels.tie, value: formatPercent(data.tie, 4) },
+      { label: labels.loss, value: formatPercent(data.loss, 4) },
+    ]
   })
-  const csv = [
-    'rows,slot_from_left_1_based,paths_to_slot,total_paths,probability',
-    ...boards.flatMap(({ paths, probabilities, rows }) =>
-      probabilities.map((p, i) => [rows, i + 1, p * paths, paths, p].join(',')),
-    ),
-  ].join('\r\n')
-  const download = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`
 </script>
 
 <style module>
+  .audit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+
+    textarea {
+      resize: vertical;
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid var(--lab-accent);
+    }
+  }
+
   .card {
     display: grid;
     justify-items: start;

@@ -14,6 +14,16 @@
         "path": "/methodology",
         "label": "See how the model uses RTP and volatility"
       }
+    },
+    {
+      "heading": "How to check a published multiplier table",
+      "body": [
+        "A list of multipliers alone cannot establish a return. For a symmetric Plinko board, the centre is hit more often than the edges. Enter the complete payout strip to weight each slot by its probability."
+      ],
+      "link": {
+        "path": "/plinko#paytable",
+        "label": "Calculate the return of a Plinko paytable"
+      }
     }
   ],
   "faq": [

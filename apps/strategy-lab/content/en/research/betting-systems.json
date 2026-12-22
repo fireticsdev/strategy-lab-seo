@@ -44,7 +44,11 @@
       "body": [
         "These are models of the game rules, with one goal, one round limit and one base bet. A longer session, another goal or another table limit moves the shares of sessions; it does not move the edge.",
         "To test your own budget, goal, bet and game, run the strategy analysis: it plays 10,000 sessions of any system on any game of the catalogue."
-      ]
+      ],
+      "link": {
+        "path": "/roulette#calculator",
+        "label": "Check the effect of a second zero using the fixed-stake roulette calculator"
+      }
     },
     {
       "heading": "Reuse and citation",

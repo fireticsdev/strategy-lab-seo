@@ -10,11 +10,7 @@
             class="lab-chip"
             :class="$style.pill"
           >
-            <i
-              class="lab-live"
-              aria-hidden="true"
-            ></i>
-            {{ t('AI strategy lab · no sign-up') }}
+            {{ content.homeLabels?.badge }}
           </span>
           <h1
             class="text-display-lg tb:text-display-md mb:text-display-sm"
@@ -58,7 +54,7 @@
               <dd class="text-title-xl">{{ ALL_TACTICS.length }}</dd>
             </div>
             <div>
-              <dt class="text-body-xs">{{ t('sessions in every check') }}</dt>
+              <dt class="text-body-xs">{{ content.homeLabels?.sessions }}</dt>
               <dd class="text-title-xl">{{ formatNumber(LAB_CHECK_SESSIONS) }}</dd>
             </div>
           </dl>
@@ -87,10 +83,8 @@
     <LabSection
       band
       :eyebrow="t('Popular')"
-      :title="t('Top games right now')"
-      :lead="
-        t('The games people play most at the moment. Tap one: AI strategy, a test of your tactic, comparison.')
-      "
+      :title="content.homeLabels?.title"
+      :lead="content.homeLabels?.coverage"
       :linkPath="localePath('/games')"
       :linkLabel="t('All %s games', [formatNumber(meta.total)])"
       testid="home-top"
@@ -152,8 +146,8 @@
     <LabSection
       band
       :eyebrow="t('RTP rating')"
-      :title="t('Games with the highest RTP')"
-      :lead="t('RTP up to %s: the more a game returns, the longer a strategy lasts.', [topRtp])"
+      :title="content.homeLabels?.catalogue"
+      :lead="content.homeLabels?.rtp"
       :linkPath="localePath('/games#sort=rtp')"
       :linkLabel="t('View all')"
       testid="home-rtp"
@@ -198,11 +192,10 @@
 
   const { track } = useAnalytics()
   const { localePath, t } = useLocale()
-  const { formatNumber, formatPercent } = useMarket()
+  const { formatNumber } = useMarket()
   const topGames = getPopular(TOP)
   // The games the lab recommends by RTP, highest first.
   const byRtp = FEATURED_GAMES.toSorted((left, right) => getGameRtp(right) - getGameRtp(left))
-  const topRtp = formatPercent(byRtp[0] ? getGameRtp(byRtp[0]) : 0, 1)
   const config = useRuntimeConfig()
   const content = await usePageContent('index')
 

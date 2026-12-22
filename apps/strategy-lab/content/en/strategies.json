@@ -25,6 +25,16 @@
         "path": "/research/betting-systems",
         "label": "Compare all eight systems under the same study conditions"
       }
+    },
+    {
+      "heading": "What if you keep the stake constant?",
+      "body": [
+        "On a single-zero wheel, ten equal stakes on red need six hits to finish ahead. Five hits return the original amount. The result of that fixed-length test differs from a session that stops as soon as a balance target is reached."
+      ],
+      "link": {
+        "path": "/roulette#calculator",
+        "label": "Calculate the chance of a gain, tie or loss over ten spins"
+      }
     }
   ],
   "faq": [

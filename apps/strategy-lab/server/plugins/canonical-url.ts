@@ -30,7 +30,7 @@ export default defineNitroPlugin((nitroApp) => {
 
       if (!isIndexing) {
         setResponseHeader(event, 'x-robots-tag', 'noindex, nofollow')
-      } else if (isJsonResource(url.pathname)) {
+      } else if (isJsonResource(url.pathname) || url.pathname === '/research/plinko-slot-odds.csv') {
         setResponseHeader(event, 'x-robots-tag', 'noindex')
       }
 
