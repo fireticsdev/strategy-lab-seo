@@ -82,10 +82,11 @@
     "alt": "By spin 200 the Martingale model puts 59.51% of sessions at the goal, 38.02% at zero and 2.47% between them. The average result is a loss of $8.71.",
     "finding": "At 101 spins, reaching $150 is still less likely than running out of money (32.47% vs 32.64%). At 102 spins, the order flips (34.47% vs 32.81%). The expected loss grows from $7.82 to $7.86. That crossover depends on the starting balance, target and rules.",
     "method": "On each spin, split every active balance and next stake into 18 winning and 19 losing paths. Freeze sessions at either boundary. By spin 200 the mean amount wagered is $322.14 with Martingale and $200.00 with flat stakes, rounded to cents. Dividing the unrounded totals per session by 37 gives mean losses of $8.71 and $5.41. The 10,000 simulated roulette sessions per system below give $8.54 and $5.33.",
-    "check": "Run python3 roulette-check.py.txt to reproduce the 400 data rows offline. Each row gives one system at one spin limit. The three outcome shares sum to one before rounding. The model uses independent spins and contains no player records.",
+    "check": "Change the spin limit in the notebook to see how the two strategies compare. Run python3 roulette-check.py.txt to reproduce the 400 data rows offline. Each row gives one system at one spin limit. The three outcome shares sum to one before rounding. The model uses independent spins and contains no player records.",
     "source": "ProbaFrame, European roulette stopping probabilities, 23 December 2026. Chart and data under CC BY 4.0.",
     "csv": "400 rows by spin limit (CSV)",
     "code": "Check the calculation (Python)",
+    "notebook": "Try the exercises (Jupyter notebook)",
     "figure": "Open full chart (SVG)"
   },
   "sourceCopy": {

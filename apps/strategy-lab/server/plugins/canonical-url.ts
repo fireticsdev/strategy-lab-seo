@@ -21,6 +21,7 @@ const RESEARCH_FILES = new Set([
   '/research/plinko-slot-odds.csv',
   '/research/roulette-check.csv',
   '/research/roulette-check.py.txt',
+  '/research/stopping-times.ipynb',
 ])
 
 export default defineNitroPlugin((nitroApp) => {

@@ -29,6 +29,7 @@ export interface PageContent {
     heading: string
     lead: string
     method: string
+    notebook: string
     source: string
   }
   comparison?: ComparisonCopy

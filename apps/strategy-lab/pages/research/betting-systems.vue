@@ -209,6 +209,7 @@
   const benchmarkFiles = [
     { download: true, label: 'csv', path: '/research/roulette-check.csv' },
     { download: true, label: 'code', path: '/research/roulette-check.py.txt' },
+    { download: true, label: 'notebook', path: '/research/stopping-times.ipynb' },
     { download: false, label: 'figure', path: '/research/roulette-check.svg' },
   ] as const
   const { data } = await useFetch<StudyResult>(`${DATA_PATH}.json`, { key: 'systems-study' })
