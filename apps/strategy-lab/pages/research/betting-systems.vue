@@ -42,6 +42,44 @@
     </LabSection>
 
     <LabSection
+      v-if="benchmark"
+      id="exact-check"
+      class="scroll-mt-24"
+      :title="benchmark.heading"
+      :lead="benchmark.lead"
+      testid="study-exact-check"
+    >
+      <div :class="$style.benchmark">
+        <a href="/research/roulette-check.svg">
+          <img
+            src="/research/roulette-check.svg"
+            :alt="benchmark.alt"
+            width="1200"
+            height="790"
+            loading="lazy"
+          />
+        </a>
+        <div class="flex min-w-0 flex-col gap-4 text-body-md">
+          <p>{{ benchmark.finding }}</p>
+          <p>{{ benchmark.method }}</p>
+          <p>{{ benchmark.check }}</p>
+          <div :class="$style.actions">
+            <a
+              v-for="item in benchmarkFiles"
+              :key="item.path"
+              :href="item.path"
+              class="lab-btn lab-btn--ghost lab-btn--sm"
+              :download="item.download"
+            >
+              {{ benchmark[item.label] }}
+            </a>
+          </div>
+          <p class="text-body-sm">{{ benchmark.source }}</p>
+        </div>
+      </div>
+    </LabSection>
+
+    <LabSection
       v-for="game in study.games"
       :id="game.id"
       :key="game.id"
@@ -162,6 +200,12 @@
   const { track } = useAnalytics()
   const config = useRuntimeConfig()
   const content = await usePageContent(PAGE_ID)
+  const benchmark = locale.value === 'en' ? content.benchmark : undefined
+  const benchmarkFiles = [
+    { download: true, label: 'csv', path: '/research/roulette-check.csv' },
+    { download: true, label: 'code', path: '/research/roulette-check.py.txt' },
+    { download: false, label: 'figure', path: '/research/roulette-check.svg' },
+  ] as const
   const { data } = await useFetch<StudyResult>(`${DATA_PATH}.json`, { key: 'systems-study' })
 
   if (!data.value) {
@@ -370,7 +414,7 @@
       {
         '@type': 'Dataset',
         creator: getOrganization(siteUrl, SITE_NAME),
-        dateModified: settings.date,
+        dateModified: benchmark ? content.updated : settings.date,
         datePublished: settings.date,
         description: content.description,
         distribution: [
@@ -380,11 +424,22 @@
             contentUrl: `${siteUrl}${DATA_PATH}.json`,
             encodingFormat: 'application/json',
           },
+          ...(benchmark
+            ? [
+                {
+                  '@type': 'DataDownload',
+                  contentUrl: siteUrl + benchmarkFiles[0].path,
+                  encodingFormat: 'text/csv',
+                },
+              ]
+            : []),
         ],
         isAccessibleForFree: true,
         keywords: ['betting systems', 'Martingale', 'roulette', 'crash game', 'Monte Carlo simulation'],
         license: 'https://creativecommons.org/licenses/by/4.0/',
-        measurementTechnique: 'Monte Carlo simulation',
+        measurementTechnique: benchmark
+          ? ['Monte Carlo simulation', 'Finite-horizon path counting for two roulette systems']
+          : 'Monte Carlo simulation',
         name: content.h1,
         url: pageUrl.value,
         variableMeasured: [
@@ -456,6 +511,23 @@
 
     p {
       color: var(--lab-muted);
+    }
+  }
+
+  .benchmark {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 1024px) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

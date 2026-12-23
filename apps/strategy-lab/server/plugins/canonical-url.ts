@@ -17,6 +17,12 @@ import { getLowercasePath, isJsonResource } from '../utils/url'
 /** Hosts that must answer as they are: local runs, the prerender fetches and the Railway healthcheck. */
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'healthcheck.railway.app', 'localhost'])
 
+const RESEARCH_FILES = new Set([
+  '/research/plinko-slot-odds.csv',
+  '/research/roulette-check.csv',
+  '/research/roulette-check.py.txt',
+])
+
 export default defineNitroPlugin((nitroApp) => {
   const config = useRuntimeConfig()
   const isIndexing = isFlagOn(config.public.indexing)
@@ -30,7 +36,7 @@ export default defineNitroPlugin((nitroApp) => {
 
       if (!isIndexing) {
         setResponseHeader(event, 'x-robots-tag', 'noindex, nofollow')
-      } else if (isJsonResource(url.pathname) || url.pathname === '/research/plinko-slot-odds.csv') {
+      } else if (isJsonResource(url.pathname) || RESEARCH_FILES.has(url.pathname)) {
         setResponseHeader(event, 'x-robots-tag', 'noindex')
       }
 

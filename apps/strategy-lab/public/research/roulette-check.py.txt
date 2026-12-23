@@ -1,0 +1,62 @@
+"""Exact single-zero roulette benchmark for two rows of the ProbaFrame study.
+
+Run with Python 3.9+ (no packages, network, or random numbers)
+    python3 roulette-check.py.txt > roulette-check.csv
+
+Each row evaluates a separate stopping horizon. Stop at zero, at 150 dollars,
+or at the indicated round limit, whichever comes first. Start at 100 dollars.
+Red wins 18 of 37 independent spins and pays even money. Stake one dollar
+every time for Flat, or double after a loss and reset after a win for
+Martingale. A stake is capped at the balance and the 500 dollar table limit.
+A goal on the final spin counts as reaching the goal. Active sessions at
+the limit include sessions with a profit below the target.
+
+goal, bust and unfinished are probabilities (0 to 1). mean_net_usd is the
+unconditional mean final balance minus 100, including stopped sessions.
+mean_wagered_usd includes all dollars staked up to stopping.
+Source and simulation settings: https://probaframe.com/research/betting-systems
+"""
+from collections import defaultdict
+
+
+def horizons(double):
+    # Integer path counts share the denominator 37 ** rounds. An absorbed
+    # state gets 37 indistinguishable continuations with no new stake.
+    active = {(100, 1): 1}
+    goal = bust = turnover = total = 0
+    for rounds in range(1, 201):
+        total = 37 ** rounds
+        goal *= 37
+        bust *= 37
+        following = defaultdict(int)
+        stakes = 0
+        for (balance, wanted), paths in active.items():
+            bet = min(balance, wanted, 500)
+            stakes += paths * bet
+            if balance + bet >= 150:
+                assert balance + bet == 150
+                goal += paths * 18
+            else:
+                following[balance + bet, 1] += paths * 18
+            if balance == bet:
+                bust += paths * 19
+            else:
+                following[balance - bet, wanted * 2 if double else 1] += paths * 19
+        active = following
+        turnover = 37 * (turnover + stakes)
+        unfinished = sum(active.values())
+        net = 150 * goal + sum(b * n for (b, _), n in active.items()) - 100 * total
+        assert goal + bust + unfinished == total
+        assert 37 * net == -turnover
+        if rounds < 50:
+            assert goal == 0
+        if rounds == 7 and double:
+            assert bust == 19 ** 7
+        yield rounds, [n / total for n in (goal, bust, unfinished, net, turnover)]
+
+
+if __name__ == "__main__":
+    print("system,round_limit,goal,bust,unfinished,mean_net_usd,mean_wagered_usd")
+    for name in ("Flat", "Martingale"):
+        for limit, measures in horizons(name == "Martingale"):
+            print(name, limit, *(format(x, ".12g") for x in measures), sep=",")

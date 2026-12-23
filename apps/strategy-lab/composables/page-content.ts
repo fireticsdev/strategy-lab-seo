@@ -19,6 +19,18 @@ export interface LocalizedPageContent extends PageContent {
 }
 
 export interface PageContent {
+  benchmark?: {
+    alt: string
+    check: string
+    code: string
+    csv: string
+    figure: string
+    finding: string
+    heading: string
+    lead: string
+    method: string
+    source: string
+  }
   comparison?: ComparisonCopy
   description: string
   example?: ComparisonCopy & { input: string }
