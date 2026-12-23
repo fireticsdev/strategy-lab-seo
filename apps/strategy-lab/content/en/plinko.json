@@ -20,7 +20,7 @@
       "body": [
         "The eight-row example above has 256 equally likely paths. From left to right the path counts are 1, 8, 28, 56, 70, 56, 28, 8 and 1. Multiply each count by its payout and add the products. The total is 252, giving a return of 252 ÷ 256 = 98.4375%.",
         "Change only the centre from 0.4× to 0.3×. The return falls to 245 ÷ 256 = 95.703125%. A cut of 0.1× on just the far left affects one path instead of 70. That same cut in the centre has 70 times the effect on average return.",
-        "To check in a spreadsheet, filter the CSV to eight rows. Place your nine multipliers in column F next to the probabilities in column E. With the original row order, =SUMPRODUCT(E2:E10,F2:F10) gives the expected gross return. Format the result as a percentage."
+        "To check in a spreadsheet, keep the nine slots with 8 in the first column of the CSV. Place your nine multipliers in column F next to the probabilities in column E. With the original row order, =SUMPRODUCT(E2:E10,F2:F10) gives the expected gross return. Format the result as a percentage."
       ]
     },
     {
@@ -95,5 +95,10 @@
       "Drops for a 50% chance"
     ],
     "note": "The centre counts once. The last row gives the smallest number of independent drops with at least a 50% chance of hitting the selection. A hit can pay less than the stake."
+  },
+  "sourceCopy": {
+    "action": "Copy result and link",
+    "done": "Copied",
+    "manual": "Select and copy this text"
   }
 }

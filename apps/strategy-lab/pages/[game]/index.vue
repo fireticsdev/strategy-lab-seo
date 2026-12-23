@@ -72,6 +72,7 @@
             :comparison="content.comparison"
             :wheel="content.wheel"
             :series="content.series"
+            :sourceCopy="locale === 'en' ? content.sourceCopy : undefined"
             :lang="content.lang"
           />
           <a
@@ -190,7 +191,7 @@
   })
 
   const route = useRoute()
-  const { localePath, t } = useLocale()
+  const { locale, localePath, t } = useLocale()
   const game = getLabGame(String(route.params.game))
 
   if (!game) {

@@ -87,5 +87,10 @@
     "csv": "400 rows by spin limit (CSV)",
     "code": "Check the calculation (Python)",
     "figure": "Open full chart (SVG)"
+  },
+  "sourceCopy": {
+    "action": "Copy citation",
+    "done": "Copied",
+    "manual": "Select and copy this text"
   }
 }

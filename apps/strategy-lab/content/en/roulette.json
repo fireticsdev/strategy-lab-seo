@@ -11,8 +11,8 @@
         "Including the stake, those bets pay 2×, 3× and 36× respectively. Multiply each payout by its probability and all three give the same expected return of 36/37, about 97.30%."
       ],
       "link": {
-        "label": "See the roulette results for eight systems over 10,000 sessions each",
-        "path": "/research/betting-systems"
+        "label": "Compare exact Martingale probabilities with 10,000 simulated sessions",
+        "path": "/research/betting-systems#exact-check"
       }
     },
     {
@@ -71,5 +71,10 @@
       "Finish behind"
     ],
     "note": "Same number of spins and payouts as above. Both 0 and 00 lose on these bets. A return of 36/38 means a house edge of 5.26%. The strategy simulator below uses the European wheel as its reference."
+  },
+  "sourceCopy": {
+    "action": "Copy result and link",
+    "done": "Copied",
+    "manual": "Select and copy this text"
   }
 }

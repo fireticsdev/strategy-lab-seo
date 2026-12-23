@@ -1,5 +1,6 @@
 <template>
   <section
+    ref="root"
     :class="$style.root"
     data-testid="chance-calculator"
   >
@@ -263,6 +264,11 @@
       </dl>
       <p class="text-body-xs">{{ comparison.note }}</p>
     </section>
+    <LabSourceCopy
+      v-if="sourceCopy && sourceText"
+      :labels="sourceCopy"
+      :text="sourceText"
+    />
     <p
       v-if="series"
       class="text-body-xs"
@@ -324,11 +330,12 @@
   // k safe tiles (utils/sim/draw.ts). Plinko: the chance of every slot is exact, C(rows, k) ÷ 2^rows for a ball that
   // goes left or right with equal chance at each peg; the payouts are the model table (getPlinkoTable) scaled to the
   // page game's RTP, not the paytable of a specific game, and the text says so.
-  import type { ComparisonCopy, SeriesCopy, WheelCopy } from '@/composables/page-content'
+  import type { ComparisonCopy, SeriesCopy, SourceLabels, WheelCopy } from '@/composables/page-content'
 
   import { getPrimary, LAB_GAMES, type LabGameId } from '@/data/lab'
   import { getPercentDigits } from '@/utils/format'
   import { fixedStakeBalance, flightOutcomes, nextTile, pairedSlots } from '@/utils/odds-comparison'
+  import { oddsFragment, readOddsFragment } from '@/utils/odds-link'
   import { rouletteBalance, trialOdds } from '@/utils/series-odds'
   import { drawProbability } from '@/utils/sim/draw'
   import { getCashoutChance, getPlinkoTable, type PlinkoRisk, type PlinkoRows } from '@/utils/sim/games'
@@ -339,6 +346,7 @@
     game: LabGameId
     lang?: string
     series?: SeriesCopy
+    sourceCopy?: SourceLabels
     wheel?: WheelCopy
   }>()
 
@@ -384,9 +392,13 @@
   const risk = ref<PlinkoRisk>('medium')
   const rows = ref<PlinkoRows>(12)
   const slotIndex = ref(6)
-  watch(rows, (count) => {
-    slotIndex.value = count / 2
-  })
+  watch(
+    rows,
+    (count) => {
+      slotIndex.value = count / 2
+    },
+    { flush: 'sync' },
+  )
   // Only the safe tiles can be opened: more mines lower the most tiles to open.
   watch(mines, (value) => {
     tiles.value = Math.min(tiles.value, 25 - value)
@@ -395,11 +407,43 @@
     ([8, 12, 16] as const).map((value) => ({ label: t('%s rows', [value]), value })),
   )
 
+  const route = useRoute()
+  const { siteUrl } = useRuntimeConfig().public
+  const root = ref<HTMLElement | null>(null)
+  let restoring = false
+
+  function restore(hash: string): void {
+    const preset = props.sourceCopy && readOddsFragment(props.game, hash)
+    if (!preset) {
+      return
+    }
+    // Flush row changes before applying the saved slot. Opening a link is not a user edit.
+    restoring = true
+    if (preset.game === 'plinko') {
+      rows.value = preset.rows
+      risk.value = preset.risk
+      slotIndex.value = preset.slot - 1
+    } else {
+      payout.value = preset.payout
+    }
+    trials.value = preset.trials
+    restoring = false
+    nextTick(() => root.value?.closest('#calculator')?.scrollIntoView({ block: 'start' }))
+  }
+  onMounted(() => restore(route.hash))
+  watch(() => route.hash, restore)
+
   // The first change of any input is the "used the calculator" signal for this page and visit.
   const { trackOnce } = useAnalytics()
-  watch([multiplier, secondExit, streak, mines, tiles, risk, rows, slotIndex, trials, payout], () => {
-    trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
-  })
+  watch(
+    [multiplier, secondExit, streak, mines, tiles, risk, rows, slotIndex, trials, payout],
+    () => {
+      if (!restoring) {
+        trackOnce({ calculator: props.game, event: 'calculator_use' }, props.game)
+      }
+    },
+    { flush: 'sync' },
+  )
   const riskOptions = computed(() => [
     { label: t('Low risk'), value: 'low' as const },
     { label: t('Medium risk'), value: 'medium' as const },
@@ -534,6 +578,31 @@
       default:
         return []
     }
+  })
+
+  const sourceText = computed(() => {
+    const count = trials.value
+    if (props.game === 'plinko') {
+      const slot = slotIndex.value + 1
+      const hash = oddsFragment({ game: 'plinko', risk: risk.value, rows: rows.value, slot, trials: count })
+      return [
+        `ProbaFrame · Plinko · ${rows.value} rows · ${risk.value} risk`,
+        `Slot ${slot} from the left has ${selectedSlot.value.paths} of ${2 ** rows.value} equally likely paths per drop.`,
+        `Chance of hitting this slot at least once in ${count} independent ${count === 1 ? 'drop' : 'drops'} is ${probability(seriesResult.value.hit)}.`,
+        `${siteUrl}/plinko${hash}`,
+      ].join('\n')
+    }
+    if (props.game === 'roulette' && props.wheel) {
+      const hash = oddsFragment({ game: 'roulette', payout: payout.value, trials: count })
+      const bet = props.wheel.options[[2, 3, 36].indexOf(payout.value)]
+      return [
+        `ProbaFrame · Roulette · ${bet} · ${count} independent ${count === 1 ? 'spin' : 'spins'}`,
+        'Chance of finishing ahead at one unit per spin, with all green outcomes losing.',
+        `Single zero ${probability(balance.value.ahead)} · Double zero ${comparisonValues.value[0]}`,
+        `${siteUrl}/roulette${hash}`,
+      ].join('\n')
+    }
+    return ''
   })
 
   const predictorNote = computed(() =>

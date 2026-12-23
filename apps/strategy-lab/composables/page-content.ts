@@ -44,6 +44,7 @@ export interface PageContent {
   sections?: PageSection[]
   series?: SeriesCopy
   shortcuts?: { game: string; label: string }[]
+  sourceCopy?: SourceLabels
   title: string
   wager?: { contribution: string; limit: string; update: string }
   wheel?: WheelCopy
@@ -99,6 +100,12 @@ export interface SeriesCopy {
   miss: string
   note: string
   outcome: string
+}
+
+export interface SourceLabels {
+  action: string
+  done: string
+  manual: string
 }
 
 export interface WheelCopy {

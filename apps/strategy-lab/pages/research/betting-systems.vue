@@ -75,6 +75,11 @@
             </a>
           </div>
           <p class="text-body-sm">{{ benchmark.source }}</p>
+          <LabSourceCopy
+            v-if="content.sourceCopy"
+            :labels="content.sourceCopy"
+            :text="`${benchmark.source}\n${pageUrl}#exact-check\nhttps://creativecommons.org/licenses/by/4.0/`"
+          />
         </div>
       </div>
     </LabSection>

@@ -24,6 +24,7 @@ export type AnalyticsEvent =
   | { event: 'game_pick'; strategy: string }
   | { event: 'game_sheet_open'; game: string }
   | { event: 'odds_csv_click'; game: 'plinko' }
+  | { event: 'source_copy' }
   /** `game`: the Spinarium game the link opens (its alias). */
   | { event: 'spinarium_click'; game: string; page_id: string; target: string }
   | { event: 'strategy_pick'; game: string }
